@@ -57,6 +57,38 @@ final class DayCinemaStore {
         applyMonth(records, entries: entries, month: month)
     }
 
+    func monthTheaterDiary(_ month: DiaryMonth) async throws -> DiaryRecord? {
+        let entries = diaryIndex.records(in: month)
+            .filter { $0.isPublished && $0.readySceneCount > 0 }
+            .sorted {
+                if $0.day != $1.day { return $0.day < $1.day }
+                if $0.sortDate != $1.sortDate { return ($0.sortDate ?? .distantPast) < ($1.sortDate ?? .distantPast) }
+                return $0.id.uuidString < $1.id.uuidString
+            }
+        guard !entries.isEmpty else { return nil }
+        let urls = entries.map(persistence.recordURL)
+        let reader = Task.detached(priority: .userInitiated) {
+            try urls.map { url in
+                try Task.checkCancellation()
+                return try Data(contentsOf: url)
+            }
+        }
+        let data = try await withTaskCancellationHandler {
+            try await reader.value
+        } onCancel: {
+            reader.cancel()
+        }
+        try Task.checkCancellation()
+        guard entries.allSatisfy({ diaryFiles[$0.id]?.revision == $0.revision }) else {
+            throw DiaryStorageError.invalidIndex
+        }
+        let records = try zip(data, entries).map { try persistence.decodeRecord($0.0, entry: $0.1) }
+        var result = DiaryRecord(character: nil, date: month.days[0].date() ?? Date())
+        result.title = String(localized: "\(month.displayTitle) 모아보기")
+        result.scenes = records.flatMap(\.readyScenes)
+        return result.scenes.isEmpty ? nil : result
+    }
+
     func releaseMonth() {
         monthRequest += 1
         library.diaries = []

@@ -4,6 +4,7 @@ import AVFoundation
 struct TheaterView: View {
     let diary: DiaryRecord
     let directory: URL
+    let isMonth: Bool
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @State private var session: TheaterPlaybackSession
@@ -13,9 +14,10 @@ struct TheaterView: View {
     @State private var loading = true
     @State private var narration = TheaterNarrationPlayer()
 
-    init(diary: DiaryRecord, directory: URL) {
+    init(diary: DiaryRecord, directory: URL, isMonth: Bool = false) {
         self.diary = diary
         self.directory = directory
+        self.isMonth = isMonth
         _session = State(initialValue: TheaterPlaybackSession(scenes: diary.scenes))
     }
 
@@ -25,7 +27,7 @@ struct TheaterView: View {
             ZStack {
                 TheaterAuditorium()
                 VStack(spacing: 0) {
-                    TheaterHeader(title: diary.displayTitle, date: diary.date, compact: compact, close: { dismiss() })
+                    TheaterHeader(title: diary.displayTitle, date: isMonth ? nil : diary.date, compact: compact, close: { dismiss() })
                     if loading {
                         ProgressView("장면을 준비하는 중")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -123,16 +125,18 @@ struct TheaterView: View {
 
 private struct TheaterHeader: View {
     let title: String
-    let date: Date
+    let date: Date?
     let compact: Bool
     let close: () -> Void
 
     var body: some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(date, format: .dateTime.year().month().day())
-                    .font(.caption2.weight(.medium))
-                    .foregroundStyle(ReelStyle.theaterAccent)
+                if let date {
+                    Text(date, format: .dateTime.year().month().day())
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(ReelStyle.theaterAccent)
+                }
                 Text(title)
                     .font(.headline)
                     .lineLimit(1)

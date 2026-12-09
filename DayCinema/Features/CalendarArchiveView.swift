@@ -174,7 +174,7 @@ struct ArchiveYearGrid: View {
     let year: Int
     let index: DiaryCalendarIndex
     let directory: URL
-    let select: (DiaryMonth) -> Void
+    let play: (DiaryMonth) -> Void
     private var months: [DiaryMonth] { (1...12).map { DiaryMonth(year: year, month: $0) } }
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -192,8 +192,9 @@ struct ArchiveYearGrid: View {
                 ForEach(months) { month in
                     ArchiveMonthTile(
                         month: month, records: index.records(in: month), dayCount: index.recordedDays(in: month),
-                        directory: directory
-                    ) { select(month) }
+                        directory: directory,
+                        play: { play(month) }
+                    )
                 }
             }
         }
@@ -205,46 +206,51 @@ private struct ArchiveMonthTile: View {
     let records: [DiaryFileEntry]
     let dayCount: Int
     let directory: URL
-    let select: () -> Void
-    private var cover: String? { records.lazy.compactMap(\.coverFile).first }
+    let play: () -> Void
+    private var cover: String? { records.lazy.filter(\.isPublished).compactMap(\.coverFile).first }
+    private var canPlay: Bool { records.contains { $0.isPublished && $0.readySceneCount > 0 } }
     var body: some View {
-        Button(action: select) {
-            VStack(alignment: .leading, spacing: 9) {
-                Text(month.shortTitle)
-                    .font(.headline)
-                Group {
-                    if let cover {
-                        ReelImage(url: directory.appending(path: cover), fill: true)
-                    } else {
-                        ZStack {
-                            records.isEmpty ? Color.gray.opacity(0.08) : ReelStyle.paper
-                            Circle()
-                                .fill(records.isEmpty ? Color.gray.opacity(0.08) : ReelStyle.accent.opacity(0.08))
-                                .frame(width: 42, height: 42)
-                            Image(systemName: "ticket")
-                                .font(.system(size: 19, weight: .medium))
-                                .foregroundStyle(records.isEmpty ? Color.gray.opacity(0.5) : ReelStyle.accent.opacity(0.7))
+        VStack(spacing: 0) {
+            Button(action: play) {
+                VStack(alignment: .leading, spacing: 9) {
+                    Text(month.shortTitle)
+                        .font(.headline)
+                    Group {
+                        if let cover {
+                            ReelImage(url: directory.appending(path: cover), fill: true)
+                        } else {
+                            ZStack {
+                                records.isEmpty ? Color.gray.opacity(0.08) : ReelStyle.paper
+                                Circle()
+                                    .fill(records.isEmpty ? Color.gray.opacity(0.08) : ReelStyle.accent.opacity(0.08))
+                                    .frame(width: 42, height: 42)
+                                Image(systemName: "ticket")
+                                    .font(.system(size: 19, weight: .medium))
+                                    .foregroundStyle(records.isEmpty ? Color.gray.opacity(0.5) : ReelStyle.accent.opacity(0.7))
+                            }
+                            .accessibilityHidden(true)
                         }
-                        .accessibilityHidden(true)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .frame(height: records.isEmpty ? 90 : 64)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    if !records.isEmpty {
+                        Text("\(dayCount)일 · \(records.count)편")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                     }
                 }
-                .frame(maxWidth: .infinity)
-                .frame(height: records.isEmpty ? 90 : 64)
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-                if !records.isEmpty {
-                    Text("\(dayCount)일 · \(records.count)편")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .foregroundStyle(records.isEmpty ? ReelStyle.ink.opacity(0.55) : ReelStyle.ink)
+                .background(records.isEmpty ? ReelStyle.surface.opacity(0.55) : ReelStyle.surface, in: RoundedRectangle(cornerRadius: 18))
             }
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .foregroundStyle(records.isEmpty ? ReelStyle.ink.opacity(0.55) : ReelStyle.ink)
-            .background(records.isEmpty ? ReelStyle.surface.opacity(0.55) : ReelStyle.surface, in: RoundedRectangle(cornerRadius: 18))
+            .buttonStyle(.plain)
+            .disabled(!canPlay)
+            .accessibilityValue(records.isEmpty ? Text("기록 없음") : Text("\(dayCount)일 · \(records.count)편"))
+            .accessibilityHint(canPlay ? Text("이 달의 장면을 이어서 상영합니다.") : Text(""))
+            .accessibilityIdentifier("archive-month-\(month.id)")
         }
-        .buttonStyle(.plain)
-        .accessibilityValue(records.isEmpty ? Text("기록 없음") : Text("\(dayCount)일 · \(records.count)편"))
-        .accessibilityIdentifier("archive-month-\(month.id)")
     }
 }
 

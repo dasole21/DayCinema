@@ -35,6 +35,7 @@ struct WelcomeView: View {
 struct DiaryRoute: Identifiable { let id: UUID }
 struct TheaterRoute: Identifiable {
     let diary: DiaryRecord
+    var isMonth = false
     var id: UUID { diary.id }
 }
 
@@ -50,6 +51,7 @@ struct DayCinemaHomeView: View {
     @State private var selectedDay = DiaryDay.today
     @State private var mode = ArchiveDisplayMode.month
     @State private var selectingDate = false
+    @State private var loadingTheaterMonth: DiaryMonth?
 
     var body: some View {
         NavigationStack {
@@ -115,12 +117,27 @@ struct DayCinemaHomeView: View {
                         }
                     } else {
                         ArchiveYearGrid(
-                            year: selectedDay.year, index: store.diaryIndex, directory: store.imagesDirectory
-                        ) { month in
-                            selectedDay =
-                                store.diaryIndex.records(in: month).first?.calendarDay
-                                ?? month.selecting(day: month.id == DiaryDay.today.monthKey.id ? DiaryDay.today.day : 1)
-                            mode = .month
+                            year: selectedDay.year,
+                            index: store.diaryIndex,
+                            directory: store.imagesDirectory,
+                            play: { month in
+                                guard loadingTheaterMonth == nil else { return }
+                                loadingTheaterMonth = month
+                                Task {
+                                    defer { loadingTheaterMonth = nil }
+                                    do {
+                                        if let diary = try await store.monthTheaterDiary(month) {
+                                            theater = TheaterRoute(diary: diary, isMonth: true)
+                                        }
+                                    } catch {
+                                        store.errorMessage = error.localizedDescription
+                                    }
+                                }
+                            }
+                        )
+                        if loadingTheaterMonth != nil {
+                            ProgressView("장면을 준비하는 중")
+                                .frame(maxWidth: .infinity)
                         }
                     }
                 }
@@ -172,7 +189,9 @@ struct DayCinemaHomeView: View {
                     creatingDiary = false
                 }
             ) { route in DiaryEditorView(store: store, diaryID: route.id, isNew: creatingDiary) }
-            .reelTheater(item: $theater) { TheaterView(diary: $0.diary, directory: store.imagesDirectory) }
+            .reelTheater(item: $theater) {
+                TheaterView(diary: $0.diary, directory: store.imagesDirectory, isMonth: $0.isMonth)
+            }
             .sheet(isPresented: $characterSetup) { CharacterSetupView(store: store) }
             .sheet(isPresented: $settings) { SettingsView(store: store) }
             .sheet(isPresented: $selectingDate) {
