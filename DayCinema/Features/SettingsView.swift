@@ -67,6 +67,8 @@ struct SettingsView: View {
                 Section("DayCinema") {
                     NavigationLink("권리 및 이용 안내") { ContentRightsGuide() }
                         .accessibilityIdentifier("settings-content-rights")
+                    Link("개인정보 처리방침", destination: URL(string: "https://app.notion.com/p/DayCinema-4311de27cfae80c091b0ca5800b1d427")!)
+                        .accessibilityIdentifier("settings-privacy-policy")
                     Text("오늘을 한 편으로.")
                         .font(.system(.title3, design: .serif))
                     Text("장면 이미지는 OS 이미지 생성 기능으로 만들어요. 생성 가능 여부와 처리 방식은 기기·언어·지역과 시스템 설정에 따라 달라질 수 있어요.")
