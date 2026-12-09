@@ -76,6 +76,10 @@ struct SettingsView: View {
                 }
                 #endif
             }
+            .scrollContentBackground(.hidden)
+            .background(ReelStyle.paper)
+            .listRowBackground(Color.white)
+            .tint(ReelStyle.accent)
             .navigationTitle("설정")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("완료") { dismiss() } } }
             .sheet(isPresented: $characterSetup) { CharacterSetupView(store: store) }

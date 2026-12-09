@@ -130,17 +130,9 @@ private struct TheaterHeader: View {
     var body: some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 10) {
-                    Text("NOW SHOWING")
-                        .font(.caption2.weight(.medium))
-                        .tracking(2)
-                        .foregroundStyle(ReelStyle.theaterAccent)
-                    if !compact {
-                        Text(date, format: .dateTime.year().month().day())
-                            .font(.caption2)
-                            .foregroundStyle(.white.opacity(0.5))
-                    }
-                }
+                Text(date, format: .dateTime.year().month().day())
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(ReelStyle.theaterAccent)
                 Text(title)
                     .font(.headline)
                     .lineLimit(1)
@@ -255,22 +247,27 @@ private struct TheaterEnding: View {
         ZStack {
             Color.black
                 .opacity(0.65)
-            ScrollView {
-                VStack(spacing: 24) {
-                    Image(systemName: "film.stack")
-                        .font(.system(size: 36, weight: .ultraLight))
-                    Text("오늘도, 한 편의 이야기.")
-                        .font(.system(.title2, design: .serif))
-                    if !summary.isEmpty {
-                        Text(summary)
-                            .font(.body)
-                            .lineSpacing(6)
+            GeometryReader { geometry in
+                ScrollView {
+                    VStack(spacing: 24) {
+                        Image(systemName: "film.stack")
+                            .font(.system(size: 36, weight: .ultraLight))
+                        Text("오늘도, 한 편의 이야기.")
+                            .font(.system(.title2, design: .serif))
                             .multilineTextAlignment(.center)
+                        if !summary.isEmpty {
+                            Text(summary)
+                                .font(.body)
+                                .lineSpacing(6)
+                                .multilineTextAlignment(.center)
+                        }
+                        Button("다시 보기", systemImage: "arrow.counterclockwise", action: replay)
+                            .buttonStyle(.bordered)
                     }
-                    Button("다시 보기", systemImage: "arrow.counterclockwise", action: replay)
-                        .buttonStyle(.bordered)
+                    .padding(32)
+                    .frame(maxWidth: .infinity)
+                    .frame(minHeight: geometry.size.height)
                 }
-                .padding(32)
             }
         }
     }

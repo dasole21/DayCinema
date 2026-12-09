@@ -9,7 +9,12 @@ struct ArchiveNavigation: View {
     var body: some View {
         VStack(spacing: 16) {
             HStack {
-                ReelSectionHeading(eyebrow: "MY LITTLE THEATER", title: "나의 하루들")
+                HStack(spacing: 6) {
+                    ArchivePopcornAnimation()
+                    Text("MY LITTLE THEATER")
+                        .font(.headline.weight(.semibold))
+                        .foregroundStyle(ReelStyle.ink)
+                }
                 Spacer()
                 Button(action: selectYear) {
                     HStack(spacing: 6) {
@@ -31,6 +36,43 @@ struct ArchiveNavigation: View {
             }
             .pickerStyle(.segmented)
             .accessibilityIdentifier("archive-mode")
+        }
+    }
+}
+
+private struct ArchivePopcornAnimation: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var popping = false
+
+    var body: some View {
+        ZStack {
+            Image("PopcornWatercolor")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 27, height: 27)
+            ForEach(0..<3) { index in
+                Image(systemName: "circle.hexagongrid.fill")
+                    .font(.system(size: 3))
+                    .foregroundStyle(ReelStyle.gold)
+                    .offset(x: CGFloat(index - 1) * 5, y: popping ? -17 - CGFloat(index % 2) * 3 : -10)
+                    .opacity(reduceMotion || popping ? 0 : 0.9)
+            }
+        }
+        .frame(width: 27, height: 27)
+        .accessibilityHidden(true)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeOut(duration: 1.1).repeatForever(autoreverses: false)) {
+                popping = true
+            }
+        }
+        .onChange(of: reduceMotion) { _, reduced in
+            popping = false
+            if !reduced {
+                withAnimation(.easeOut(duration: 1.1).repeatForever(autoreverses: false)) {
+                    popping = true
+                }
+            }
         }
     }
 }
@@ -109,8 +151,10 @@ private struct ArchiveDayCell: View {
             VStack(spacing: 3) {
                 Text(day.day, format: .number.grouping(.never))
                     .font(.subheadline.weight(selected ? .semibold : .regular))
-                Text(count > 0 ? "\(count)편" : " ")
+                Image(systemName: "ticket.fill")
                     .font(.caption2)
+                    .opacity(count > 0 ? 1 : 0)
+                    .accessibilityHidden(true)
             }
             .frame(maxWidth: .infinity, minHeight: 46)
             .foregroundStyle(selected ? Color.white : ReelStyle.ink)
@@ -135,7 +179,7 @@ struct ArchiveYearGrid: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 5) {
-                Text("\(year.formatted(.number.grouping(.never).locale(AppLanguage.locale)))년의 나")
+                Text("\(year.formatted(.number.grouping(.never).locale(AppLanguage.locale)))년")
                     .font(
                         .title3
                             .bold())
@@ -172,22 +216,34 @@ private struct ArchiveMonthTile: View {
                     if let cover {
                         ReelImage(url: directory.appending(path: cover), fill: true)
                     } else {
-                        Image(systemName: "film")
-                            .frame(maxWidth: .infinity)
-                            .background(ReelStyle.soft)
+                        ZStack {
+                            records.isEmpty ? Color.gray.opacity(0.08) : ReelStyle.paper
+                            Circle()
+                                .fill(records.isEmpty ? Color.gray.opacity(0.08) : ReelStyle.accent.opacity(0.08))
+                                .frame(width: 42, height: 42)
+                            Image(systemName: "ticket")
+                                .font(.system(size: 19, weight: .medium))
+                                .foregroundStyle(records.isEmpty ? Color.gray.opacity(0.5) : ReelStyle.accent.opacity(0.7))
+                        }
+                        .accessibilityHidden(true)
                     }
                 }
-                .frame(height: 64)
+                .frame(maxWidth: .infinity)
+                .frame(height: records.isEmpty ? 90 : 64)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
-                Text(records.isEmpty ? "기록 없음" : "\(dayCount)일 · \(records.count)편")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                if !records.isEmpty {
+                    Text("\(dayCount)일 · \(records.count)편")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.white, in: RoundedRectangle(cornerRadius: 18))
+            .foregroundStyle(records.isEmpty ? ReelStyle.ink.opacity(0.55) : ReelStyle.ink)
+            .background(records.isEmpty ? Color.white.opacity(0.55) : Color.white, in: RoundedRectangle(cornerRadius: 18))
         }
         .buttonStyle(.plain)
+        .accessibilityValue(records.isEmpty ? Text("기록 없음") : Text("\(dayCount)일 · \(records.count)편"))
         .accessibilityIdentifier("archive-month-\(month.id)")
     }
 }

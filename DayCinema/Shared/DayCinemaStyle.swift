@@ -2,12 +2,12 @@ import SwiftUI
 
 enum ReelStyle {
     static let paper = Color(red: 0.98, green: 0.96, blue: 0.92)
-    static let ink = Color(red: 0.17, green: 0.09, blue: 0.11)
-    static let accent = Color(red: 0.64, green: 0.12, blue: 0.20)
+    static let ink = Color(red: 0.086, green: 0.075, blue: 0.086)
+    static let accent = Color(red: 0.898, green: 0.035, blue: 0.078)
     static let soft = Color(red: 0.96, green: 0.89, blue: 0.87)
     static let amber = Color(red: 0.57, green: 0.35, blue: 0.10)
-    static let theater = Color(red: 0.08, green: 0.035, blue: 0.05)
-    static let theaterAccent = Color(red: 1, green: 0.125, blue: 0.22)
+    static let theater = Color(red: 0.086, green: 0.075, blue: 0.086)
+    static let theaterAccent = accent
     static let theaterRed = theaterAccent
     static let gold = Color(red: 0.94, green: 0.78, blue: 0.48)
 }
@@ -27,6 +27,7 @@ struct ReelButtonStyle: ButtonStyle {
 struct ReelImage: View {
     let url: URL?
     var fill = false
+    var showPlaceholderText = true
     @State private var image: Image?
 
     var body: some View {
@@ -48,8 +49,10 @@ struct ReelImage: View {
                 VStack(spacing: 10) {
                     Image(systemName: "film.stack")
                         .font(.system(size: 30, weight: .light))
-                    Text("기억이 장면이 되는 곳")
-                        .font(.caption)
+                    if showPlaceholderText {
+                        Text("기억이 장면이 되는 곳")
+                            .font(.caption)
+                    }
                 }
                 .foregroundStyle(
                     ReelStyle.accent
