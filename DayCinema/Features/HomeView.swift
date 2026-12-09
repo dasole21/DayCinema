@@ -1,0 +1,311 @@
+import SwiftUI
+
+struct WelcomeView: View {
+    let store: DayCinemaStore
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 30) {
+                Text("DayCinema")
+                    .font(.system(.title2, design: .serif, weight: .semibold))
+                Spacer(minLength: 10)
+                CinemaStageArtwork()
+                    .frame(height: 235)
+                ReelSectionHeading(eyebrow: "YOUR EVERYDAY, ON SCREEN", title: "오늘을\n한 편으로.")
+                Text("작은 순간들을 장면으로 남겨 보세요.\n하루의 기억이 이어져,\n나만의 영화가 됩니다.")
+                    .font(.body)
+                    .lineSpacing(6)
+                    .foregroundStyle(.secondary)
+                Button("나의 첫 하루 시작하기", systemImage: "arrow.right") { store.perform { try store.finishWelcome() } }
+                    .buttonStyle(ReelButtonStyle())
+                    .accessibilityIdentifier("welcome-start")
+                Text("회원가입 없이, 이 기기에 소중히 보관해요.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity)
+            }
+            .padding(28)
+            .frame(maxWidth: 650)
+        }
+        .frame(maxWidth: .infinity)
+        .background(ReelStyle.paper)
+    }
+}
+
+
+struct DiaryRoute: Identifiable { let id: UUID }
+struct TheaterRoute: Identifiable {
+    let diary: DiaryRecord
+    var id: UUID { diary.id }
+}
+
+struct DayCinemaHomeView: View {
+    let store: DayCinemaStore
+    @State private var editor: DiaryRoute?
+    @State private var editingDiaryID: UUID?
+    @State private var theater: TheaterRoute?
+    @State private var characterSetup = false
+    @State private var settings = false
+    @State private var deleting: DiaryRoute?
+    @State private var selectedDay = DiaryDay.today
+    @State private var mode = ArchiveDisplayMode.month
+    @State private var selectingDate = false
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    CinemaArchiveBanner()
+                    ArchiveNavigation(year: selectedDay.year, mode: $mode) { selectingDate = true }
+                    if store.library.character == nil {
+                        Button {
+                            store.perform {
+                                try store.beginCharacterSetup()
+                                characterSetup = true
+                            }
+                        } label: {
+                            Label("이야기의 주인공을 만들어 볼까요?", systemImage: "person.crop.circle.badge.plus")
+                                .font(.subheadline)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(15)
+                                .background(ReelStyle.soft, in: RoundedRectangle(cornerRadius: 16))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("setup-character")
+                    }
+                    if mode == .month {
+                        ArchiveMonthCalendar(
+                            month: selectedDay.monthKey,
+                            selectedDay: selectedDay,
+                            index: store.diaryIndex,
+                            selectDay: { selectedDay = $0 },
+                            changeMonth: { selectedDay = selectedDay.monthKey.shifted(by: $0).selecting(day: 1) },
+                            today: { selectedDay = .today }
+                        )
+                        Divider()
+                        if let message = store.monthLoadError {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("이 달의 기록을 불러오지 못했어요")
+                                    .font(.headline)
+                                Text(message)
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                                Button("다시 불러오기") {
+                                    Task { await store.selectMonth(selectedDay.monthKey) }
+                                }
+                                .accessibilityIdentifier("archive-month-retry")
+                            }
+                        } else if store.loadedMonth != selectedDay.monthKey {
+                            ProgressView("이 달의 기록을 불러오는 중")
+                                .frame(maxWidth: .infinity)
+                                .padding(24)
+                                .accessibilityIdentifier("archive-month-loading")
+                        } else {
+                            ArchiveDayRecords(
+                                day: selectedDay, records: store.records(on: selectedDay),
+                                directory: store.imagesDirectory,
+                                open: { diary in
+                                    if diary.isPublished && !diary.readyScenes.isEmpty {
+                                        theater = TheaterRoute(diary: diary)
+                                    } else {
+                                        openEditor(diary.id)
+                                    }
+                                }, edit: { openEditor($0.id) }, play: { theater = TheaterRoute(diary: $0) },
+                                delete: { deleting = DiaryRoute(id: $0.id) })
+                        }
+                    } else {
+                        ArchiveYearGrid(
+                            year: selectedDay.year, index: store.diaryIndex, directory: store.imagesDirectory
+                        ) { month in
+                            selectedDay =
+                                store.diaryIndex.records(in: month).first?.calendarDay
+                                ?? month.selecting(day: month.id == DiaryDay.today.monthKey.id ? DiaryDay.today.day : 1)
+                            mode = .month
+                        }
+                    }
+                }
+                .padding(24)
+                .frame(maxWidth: 760)
+            }
+            .task(id: mode == .month ? selectedDay.monthKey : nil) {
+                if mode == .month { await store.selectMonth(selectedDay.monthKey) } else { store.releaseMonth() }
+            }
+            .accessibilityIdentifier("archive-scroll")
+            .frame(maxWidth: .infinity)
+            .background(ReelStyle.paper)
+            .navigationTitle("DayCinema")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .safeAreaInset(edge: .top) { ReelErrorBanner(store: store) }
+            .toolbar { Button("설정", systemImage: "slider.horizontal.3") { settings = true } }
+            .safeAreaInset(edge: .bottom) {
+                Button("\(selectedDay.displayTitle) 기록하기", systemImage: "plus") {
+                    store.perform { openEditor(try store.createDiary(on: selectedDay)) }
+                }
+                .buttonStyle(ReelButtonStyle())
+                .disabled(store.loadingMonth != nil)
+                .accessibilityIdentifier("new-diary")
+                .padding(.horizontal, 24)
+                .padding(.vertical, 12)
+                .frame(maxWidth: 760)
+                .background(
+                    ReelStyle.paper
+                        .opacity(0.96))
+            }
+            .sheet(
+                item: $editor,
+                onDismiss: {
+                    if let id = editingDiaryID, let record = store.diary(id) {
+                        selectedDay = record.calendarDay
+                        mode = .month
+                    }
+                    editingDiaryID = nil
+                }
+            ) { route in DiaryEditorView(store: store, diaryID: route.id) }
+            .reelTheater(item: $theater) { TheaterView(diary: $0.diary, directory: store.imagesDirectory) }
+            .sheet(isPresented: $characterSetup) { CharacterSetupView(store: store) }
+            .sheet(isPresented: $settings) { SettingsView(store: store) }
+            .sheet(isPresented: $selectingDate) {
+                let years = Array(Set(store.diaryIndex.years + [DiaryDay.today.year, selectedDay.year])).sorted(by: >)
+                ArchiveDateSelectionView(
+                    selected: selectedDay, years: years, index: store.diaryIndex,
+                    selectYear: {
+                        selectedDay = DiaryMonth(year: $0, month: selectedDay.month).selecting(day: selectedDay.day)
+                    },
+                    selectDate: {
+                        selectedDay = $0
+                        mode = .month
+                    })
+            }
+            .alert("이 하루를 삭제할까요?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })) {
+                Button("취소", role: .cancel) { deleting = nil }
+                Button("삭제", role: .destructive) {
+                    if let deleting { store.perform { try store.deleteDiary(deleting.id) } }
+                    deleting = nil
+                }
+            } message: {
+                Text("일기와 장면을 이 기기에서 삭제합니다. 되돌릴 수 없어요.")
+            }
+        }
+    }
+
+    private func openEditor(_ id: UUID) {
+        editingDiaryID = id
+        editor = DiaryRoute(id: id)
+    }
+}
+
+private struct ArchiveDayRecords: View {
+    let day: DiaryDay
+    let records: [DiaryRecord]
+    let directory: URL
+    let open: (DiaryRecord) -> Void
+    let edit: (DiaryRecord) -> Void
+    let play: (DiaryRecord) -> Void
+    let delete: (DiaryRecord) -> Void
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Text("\(day.displayTitle)의 기록")
+                    .font(.headline)
+                Spacer()
+                Text("\(records.count)편")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .accessibilityIdentifier("archive-day-summary")
+            if records.isEmpty {
+                VStack(spacing: 12) {
+                    CinemaPopcornMark()
+                    Text("아직 남긴 장면이 없어요")
+                        .font(.subheadline)
+                    Text("이날의 기억을 기록해 보세요.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(24)
+                .background(.white, in: RoundedRectangle(cornerRadius: 20))
+                .accessibilityIdentifier("archive-empty-cinema")
+            } else {
+                LazyVStack(spacing: 16) {
+                    ForEach(records) { diary in
+                        VStack(spacing: 0) {
+                            Button {
+                                open(diary)
+                            } label: {
+                                DiaryPoster(diary: diary, directory: directory)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("archive-record-\(diary.id)")
+                            HStack {
+                                Label(
+                                    diary.isPublished ? "나의 기록" : "작성 중 · 이어서 쓰기",
+                                    systemImage: diary.isPublished ? "checkmark.circle" : "pencil.line"
+                                )
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                Spacer()
+                                if !diary.readyScenes.isEmpty {
+                                    Button("상영", systemImage: "play.fill") { play(diary) }
+                                        .font(
+                                            .caption
+                                                .bold())
+                                }
+                                Menu {
+                                    Button("수정", systemImage: "pencil") { edit(diary) }
+                                    Button("삭제", systemImage: "trash", role: .destructive) { delete(diary) }
+                                } label: {
+                                    Image(systemName: "ellipsis")
+                                        .frame(width: 44, height: 44)
+                                }
+                            }
+                            .padding(.horizontal, 16)
+                        }
+                        .background(.white, in: RoundedRectangle(cornerRadius: 22))
+                    }
+                }
+            }
+        }
+    }
+}
+
+struct DiaryPoster: View {
+    let diary: DiaryRecord
+    let directory: URL
+    var featured = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if featured {
+                ReelImage(
+                    url: diary.readyScenes.first?.image.map { directory.appending(path: $0.filename) }, fill: true
+                )
+                .frame(height: 240)
+                .clipShape(RoundedRectangle(cornerRadius: 20))
+            }
+            HStack(spacing: 16) {
+                if !featured {
+                    ReelImage(url: diary.readyScenes.first?.image.map { directory.appending(path: $0.filename) })
+                        .frame(width: 82, height: 100)
+                        .clipShape(RoundedRectangle(cornerRadius: 13))
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(diary.calendarDay.date() ?? diary.date, format: .dateTime.year().month().day())
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text(diary.displayTitle)
+                        .font(.system(featured ? .title2 : .headline, design: .serif, weight: .semibold))
+                        .foregroundStyle(ReelStyle.ink)
+                    Text("\(DiaryMood.title(diary.mood)) · \(diary.readyScenes.count)/\(diary.scenes.count) 장면")
+                        .font(.caption)
+                        .foregroundStyle(ReelStyle.accent)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: featured ? "play.circle.fill" : "chevron.right")
+                    .font(featured ? .title : .footnote)
+            }
+        }
+        .padding(16)
+        .background(.white, in: RoundedRectangle(cornerRadius: 24))
+    }
+}

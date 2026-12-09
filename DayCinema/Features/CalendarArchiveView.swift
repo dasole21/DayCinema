@@ -1,0 +1,256 @@
+import SwiftUI
+
+enum ArchiveDisplayMode: Hashable { case month, year }
+
+struct ArchiveNavigation: View {
+    let year: Int
+    @Binding var mode: ArchiveDisplayMode
+    let selectYear: () -> Void
+    var body: some View {
+        VStack(spacing: 16) {
+            HStack {
+                ReelSectionHeading(eyebrow: "MY LITTLE THEATER", title: "나의 하루들")
+                Spacer()
+                Button(action: selectYear) {
+                    HStack(spacing: 6) {
+                        Text("\(year.formatted(.number.grouping(.never).locale(AppLanguage.locale)))년")
+                        Image(systemName: "chevron.down")
+                            .font(.caption)
+                    }
+                    .padding(12)
+                    .background(ReelStyle.soft, in: RoundedRectangle(cornerRadius: 12))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("archive-select-year")
+            }
+            Picker("보관함 보기", selection: $mode) {
+                Text("월별")
+                    .tag(ArchiveDisplayMode.month)
+                Text("연간")
+                    .tag(ArchiveDisplayMode.year)
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("archive-mode")
+        }
+    }
+}
+
+struct ArchiveMonthCalendar: View {
+    let month: DiaryMonth
+    let selectedDay: DiaryDay
+    let index: DiaryCalendarIndex
+    let selectDay: (DiaryDay) -> Void
+    let changeMonth: (Int) -> Void
+    let today: () -> Void
+
+    private var leadingSpaces: Int {
+        guard let date = month.days.first?.date() else { return 0 }
+        let calendar = DiaryDay.calendar
+        return (calendar.component(.weekday, from: date) - calendar.firstWeekday + 7) % 7
+    }
+    var body: some View {
+        VStack(spacing: 14) {
+            HStack {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(month.displayTitle)
+                        .font(
+                            .title3
+                                .bold())
+                    Text("\(index.recordedDays(in: month))일의 기록 · \(index.records(in: month).count)편")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("archive-month-summary")
+                }
+                Spacer(minLength: 4)
+                Button("오늘", action: today)
+                    .font(.subheadline)
+                    .accessibilityIdentifier("archive-today")
+                Button("이전 달", systemImage: "chevron.left") { changeMonth(-1) }
+                    .labelStyle(.iconOnly)
+                    .frame(width: 36, height: 44)
+                    .accessibilityIdentifier("archive-previous-month")
+                Button("다음 달", systemImage: "chevron.right") { changeMonth(1) }
+                    .labelStyle(.iconOnly)
+                    .frame(width: 36, height: 44)
+                    .accessibilityIdentifier("archive-next-month")
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 3), count: 7), spacing: 4) {
+                ForEach(0..<7) { offset in
+                    let weekday = (DiaryDay.calendar.firstWeekday - 1 + offset) % 7
+                    Text(DiaryDay.calendar.veryShortStandaloneWeekdaySymbols[weekday])
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity)
+                        .accessibilityHidden(true)
+                }
+                ForEach(0..<leadingSpaces, id: \.self) { _ in
+                    Color.clear
+                        .frame(height: 46)
+                        .accessibilityHidden(true)
+                }
+                ForEach(month.days) { day in
+                    ArchiveDayCell(
+                        day: day, count: index.records(on: day).count, selected: day == selectedDay,
+                        select: { selectDay(day) })
+                }
+            }
+            .id(month.id)
+        }
+    }
+}
+
+private struct ArchiveDayCell: View {
+    let day: DiaryDay
+    let count: Int
+    let selected: Bool
+    let select: () -> Void
+    var body: some View {
+        Button(action: select) {
+            VStack(spacing: 3) {
+                Text(day.day, format: .number.grouping(.never))
+                    .font(.subheadline.weight(selected ? .semibold : .regular))
+                Text(count > 0 ? "\(count)편" : " ")
+                    .font(.caption2)
+            }
+            .frame(maxWidth: .infinity, minHeight: 46)
+            .foregroundStyle(selected ? Color.white : ReelStyle.ink)
+            .background(
+                selected ? ReelStyle.accent : day == .today ? ReelStyle.soft : .clear,
+                in: RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(day.displayTitle), \(count)편")
+        .accessibilityValue(day == .today ? "오늘" : "")
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("archive-day-\(day.id)")
+    }
+}
+
+struct ArchiveYearGrid: View {
+    let year: Int
+    let index: DiaryCalendarIndex
+    let directory: URL
+    let select: (DiaryMonth) -> Void
+    private var months: [DiaryMonth] { (1...12).map { DiaryMonth(year: year, month: $0) } }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text("\(year.formatted(.number.grouping(.never).locale(AppLanguage.locale)))년의 나")
+                    .font(
+                        .title3
+                            .bold())
+                Text("\(index.recordedDays(in: year))일의 기록 · \(index.records(in: year).count)편")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("archive-year-summary")
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 12) {
+                ForEach(months) { month in
+                    ArchiveMonthTile(
+                        month: month, records: index.records(in: month), dayCount: index.recordedDays(in: month),
+                        directory: directory
+                    ) { select(month) }
+                }
+            }
+        }
+    }
+}
+
+private struct ArchiveMonthTile: View {
+    let month: DiaryMonth
+    let records: [DiaryFileEntry]
+    let dayCount: Int
+    let directory: URL
+    let select: () -> Void
+    private var cover: String? { records.lazy.compactMap(\.coverFile).first }
+    var body: some View {
+        Button(action: select) {
+            VStack(alignment: .leading, spacing: 9) {
+                Text(month.shortTitle)
+                    .font(.headline)
+                Group {
+                    if let cover {
+                        ReelImage(url: directory.appending(path: cover), fill: true)
+                    } else {
+                        Image(systemName: "film")
+                            .frame(maxWidth: .infinity)
+                            .background(ReelStyle.soft)
+                    }
+                }
+                .frame(height: 64)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                Text(records.isEmpty ? "기록 없음" : "\(dayCount)일 · \(records.count)편")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.white, in: RoundedRectangle(cornerRadius: 18))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("archive-month-\(month.id)")
+    }
+}
+
+struct ArchiveDateSelectionView: View {
+    let years: [Int]
+    let index: DiaryCalendarIndex
+    let selectYear: (Int) -> Void
+    let selectDate: (DiaryDay) -> Void
+    @State private var date: Date
+    @Environment(\.dismiss) private var dismiss
+
+    init(
+        selected: DiaryDay, years: [Int], index: DiaryCalendarIndex, selectYear: @escaping (Int) -> Void,
+        selectDate: @escaping (DiaryDay) -> Void
+    ) {
+        self.years = years
+        self.index = index
+        self.selectYear = selectYear
+        self.selectDate = selectDate
+        _date = State(initialValue: selected.date() ?? Date())
+    }
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text("기록한 연도")
+                        .font(.headline)
+                    ForEach(years, id: \.self) { year in
+                        Button {
+                            selectYear(year)
+                            dismiss()
+                        } label: {
+                            HStack {
+                                Text("\(year.formatted(.number.grouping(.never).locale(AppLanguage.locale)))년")
+                                Spacer()
+                                Text("\(index.records(in: year).count)편")
+                                    .foregroundStyle(.secondary)
+                            }
+                            .padding(16)
+                            .background(.white, in: RoundedRectangle(cornerRadius: 14))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("archive-year-\(year)")
+                    }
+                    DatePicker("다른 날짜로 이동", selection: $date, displayedComponents: .date)
+                        .datePickerStyle(.graphical)
+                        .environment(\.calendar, DiaryDay.calendar)
+                        .accessibilityIdentifier("archive-date-picker")
+                    Button("이 날짜로 이동") {
+                        selectDate(DiaryDay(date: date))
+                        dismiss()
+                    }
+                    .buttonStyle(ReelButtonStyle())
+                    .accessibilityIdentifier("archive-go-to-date")
+                }
+                .padding(24)
+                .frame(maxWidth: 600)
+            }
+            .frame(maxWidth: .infinity)
+            .background(ReelStyle.paper)
+            .navigationTitle("연도와 날짜 선택")
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("닫기") { dismiss() } } }
+        }
+    }
+}
