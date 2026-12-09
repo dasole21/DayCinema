@@ -151,15 +151,22 @@ struct DayCinemaHomeView: View {
             .frame(maxWidth: .infinity)
             .background(ReelStyle.paper)
             .navigationTitle("")
-            #if os(iOS)
+#if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
-            #endif
+#endif
             .safeAreaInset(edge: .top) { ReelErrorBanner(store: store) }
             .toolbar {
+#if os(macOS)
+                ToolbarItem(placement: .automatic) {
+                    DayCinemaWordmark(height: 22)
+                }
+                .sharedBackgroundVisibility(.hidden)
+#else
                 ToolbarItem(placement: .navigationBarLeading) {
                     DayCinemaWordmark(height: 22)
                 }
                 .sharedBackgroundVisibility(.hidden)
+#endif
                 ToolbarItem(placement: .primaryAction) {
                     Button("설정", systemImage: "slider.horizontal.3") { settings = true }
                 }
