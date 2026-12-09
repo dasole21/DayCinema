@@ -218,9 +218,11 @@ struct GenerationLabView: View {
                         } catch { errorMessage = error.localizedDescription }
                     }
                 }
-                Button("기준 캐릭터 생성", systemImage: "sparkles") { begin() }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(!supportsImagePlayground || !store.isLoaded || loadingPhoto)
+                if supportsImagePlayground {
+                    Button("기준 캐릭터 생성", systemImage: "sparkles") { begin() }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(!store.isLoaded || loadingPhoto)
+                }
             } else {
                 Text("외형과 기준 이미지를 고정했습니다. 바꾸려면 결과를 내보낸 후 새 실험을 시작하세요.")
                     .font(.caption)
@@ -265,10 +267,12 @@ private struct SceneComparisonView: View {
                         HStack { comparisons(result, width: 260) }
                         VStack { comparisons(result, width: 280) }
                     }
-                    Button(result.imageFile == nil ? "이 장면 생성" : "다시 생성", systemImage: "sparkles", action: generate)
-                        .buttonStyle(.borderedProminent)
-                        .disabled(!supportsImagePlayground || store.experiment.characterImageFile == nil)
-                    if store.experiment.characterImageFile == nil { Text("먼저 기준 캐릭터를 생성해 주세요.") }
+                    if supportsImagePlayground {
+                        Button(result.imageFile == nil ? "이 장면 생성" : "다시 생성", systemImage: "sparkles", action: generate)
+                            .buttonStyle(.borderedProminent)
+                            .disabled(store.experiment.characterImageFile == nil)
+                        if store.experiment.characterImageFile == nil { Text("먼저 기준 캐릭터를 생성해 주세요.") }
+                    }
                     if result.imageFile != nil {
                         Text("기준 캐릭터와 직접 비교해 판정하세요.")
                             .font(.headline)

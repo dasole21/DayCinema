@@ -10,6 +10,7 @@ struct CharacterSetupView: View {
     @Environment(\.supportsImagePlayground) private var supportsGeneration
     @State private var generation: ImageGenerationInput?
     @State private var confirmingExit = false
+    @State private var generationError: String?
 
     private var profile: Binding<CharacterProfile> {
         Binding(
@@ -64,11 +65,17 @@ struct CharacterSetupView: View {
                             .font(.headline)
                         CharacterReferencePhotos(store: store, editingCharacterID: editingCharacterID)
                         CharacterProfileFields(profile: profile)
-                        Button(draft.candidate == nil ? "주인공 이미지 만들기" : "다른 모습으로 다시 만들기", systemImage: "sparkles") {
-                            store.perform { generation = try store.characterInput(characterID: editingCharacterID) }
+                        if supportsGeneration {
+                            Button(draft.candidate == nil ? "주인공 이미지 만들기" : "다른 모습으로 다시 만들기", systemImage: "sparkles") {
+                                do {
+                                    generation = try store.characterInput(characterID: editingCharacterID)
+                                } catch {
+                                    generationError = error.localizedDescription
+                                }
+                            }
+                            .buttonStyle(ReelButtonStyle(secondary: draft.candidate != nil))
+                            .disabled(!store.importingReferences.isEmpty)
                         }
-                        .buttonStyle(ReelButtonStyle(secondary: draft.candidate != nil))
-                        .disabled(!supportsGeneration || !store.importingReferences.isEmpty)
                         if editingCharacterID != nil {
                             Text("기존 이미지를 유지한 채 저장할 수 있어요. 외형을 바꿨다면 이미지를 다시 만들거나 직접 선택해 주세요.")
                                 .font(.footnote)
@@ -110,12 +117,20 @@ struct CharacterSetupView: View {
             } message: {
                 Text("입력한 내용은 저장돼요. 나중에 이어서 만들 수 있어요.")
             }
+            .alert("이미지 생성 안내", isPresented: Binding(
+                get: { generationError != nil },
+                set: { if !$0 { generationError = nil } }
+            )) {
+                Button("확인", role: .cancel) { generationError = nil }
+            } message: {
+                Text(generationError ?? "")
+            }
             .modifier(
                 GenerationPresenter(
                     input: $generation, directory: store.imagesDirectory,
                     onImage: { url, input in
                         try store.stageCharacterImage(url, input: input, characterID: editingCharacterID)
-                    }, onError: { store.errorMessage = $0.localizedDescription }))
+                    }, onError: { generationError = $0.localizedDescription }))
         }
     }
 }

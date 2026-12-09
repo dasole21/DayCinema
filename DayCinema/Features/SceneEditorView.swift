@@ -72,19 +72,21 @@ struct SceneEditorView: View {
                                 comparing = true
                             }, onError: { store.errorMessage = $0.localizedDescription })
                         if !supportsGeneration { GenerationUnavailableNotice() }
-                        if diary.character(for: scene) == nil {
-                            Text("이 장면의 주인공을 선택하면 이미지를 만들 수 있어요.")
+                        if supportsGeneration {
+                            if diary.character(for: scene) == nil {
+                                Text("이 장면의 주인공을 선택하면 이미지를 만들 수 있어요.")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Button(scene.image == nil ? "이 장면 이미지 만들기" : "이미지 다시 만들기", systemImage: "sparkles") {
+                                store.perform { generation = try store.sceneInput(diaryID: diaryID, sceneID: sceneID) }
+                            }
+                            .buttonStyle(ReelButtonStyle(secondary: scene.candidate != nil))
+                            .disabled(!scene.content.isReady || diary.character(for: scene) == nil)
+                            Text("만들어진 이미지는 기준 캐릭터와 비교한 뒤 사용해 주세요. 기존 이미지는 새 장면을 확정할 때까지 유지돼요.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
-                        Button(scene.image == nil ? "이 장면 이미지 만들기" : "이미지 다시 만들기", systemImage: "sparkles") {
-                            store.perform { generation = try store.sceneInput(diaryID: diaryID, sceneID: sceneID) }
-                        }
-                        .buttonStyle(ReelButtonStyle(secondary: scene.candidate != nil))
-                        .disabled(!supportsGeneration || !scene.content.isReady || diary.character(for: scene) == nil)
-                        Text("만들어진 이미지는 기준 캐릭터와 비교한 뒤 사용해 주세요. 기존 이미지는 새 장면을 확정할 때까지 유지돼요.")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
                     }
                     .padding(24)
                     .frame(maxWidth: 650)
