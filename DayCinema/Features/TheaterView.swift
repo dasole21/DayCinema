@@ -252,9 +252,6 @@ private struct TheaterEnding: View {
                     VStack(spacing: 24) {
                         Image(systemName: "film.stack")
                             .font(.system(size: 36, weight: .ultraLight))
-                        Text("오늘도, 한 편의 이야기.")
-                            .font(.system(.title2, design: .serif))
-                            .multilineTextAlignment(.center)
                         if !summary.isEmpty {
                             Text(summary)
                                 .font(.body)
