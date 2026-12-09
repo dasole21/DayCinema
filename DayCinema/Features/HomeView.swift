@@ -5,8 +5,8 @@ struct WelcomeView: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 30) {
-                Text("DayCinema")
-                    .font(.system(.title2, design: .serif, weight: .semibold))
+                DayCinemaWordmark(height: 28)
+                    .accessibilityIdentifier("welcome-brand-logo")
                 Spacer(minLength: 10)
                 CinemaStageArtwork()
                     .frame(height: 235)
@@ -159,11 +159,13 @@ struct DayCinemaHomeView: View {
 #if os(macOS)
                 ToolbarItem(placement: .automatic) {
                     DayCinemaWordmark(height: 22)
+                        .accessibilityIdentifier("home-brand-logo")
                 }
                 .sharedBackgroundVisibility(.hidden)
 #else
                 ToolbarItem(placement: .navigationBarLeading) {
                     DayCinemaWordmark(height: 22)
+                        .accessibilityIdentifier("home-brand-logo")
                 }
                 .sharedBackgroundVisibility(.hidden)
 #endif

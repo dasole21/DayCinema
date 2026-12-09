@@ -64,7 +64,7 @@ struct SettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
-                Section("DayCinema") {
+                Section {
                     NavigationLink("권리 및 이용 안내") { ContentRightsGuide() }
                         .accessibilityIdentifier("settings-content-rights")
                     Link("개인정보 처리방침", destination: URL(string: "https://app.notion.com/p/DayCinema-4311de27cfae80c091b0ca5800b1d427")!)
@@ -74,6 +74,11 @@ struct SettingsView: View {
                     Text("장면 이미지는 OS 이미지 생성 기능으로 만들어요. 생성 가능 여부와 처리 방식은 기기·언어·지역과 시스템 설정에 따라 달라질 수 있어요.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                } header: {
+                    DayCinemaWordmark(height: 20)
+                        .textCase(nil)
+                        .padding(.vertical, 4)
+                        .accessibilityIdentifier("settings-brand-logo")
                 }
                 #if DEBUG
                 Section("개발 도구") {

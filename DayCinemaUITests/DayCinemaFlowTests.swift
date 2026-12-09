@@ -435,12 +435,12 @@ final class DayCinemaFlowTests: XCTestCase {
             app.launchEnvironment["DAYCINEMA_TEST_SESSION"] = UUID().uuidString
             app.launch()
             XCTAssertTrue(app.buttons["welcome-start"].waitForExistence(timeout: 15))
-            XCTAssertTrue(app.staticTexts["DayCinema"].exists)
+            assertBrandLogo(app, identifier: "welcome-brand-logo")
             XCTAssertFalse(app.staticTexts["DayReel"].exists)
             capture(app, "DayCinema-\(language)-Welcome")
             app.buttons["welcome-start"].tap()
             XCTAssertTrue(app.buttons["new-diary"].waitForExistence(timeout: 5))
-            XCTAssertTrue(app.navigationBars["DayCinema"].exists)
+            assertBrandLogo(app, identifier: "home-brand-logo")
             XCTAssertFalse(app.staticTexts["DayReel"].exists)
             capture(app, "DayCinema-\(language)-Monthly")
             app.buttons[settings].tap()
@@ -449,7 +449,7 @@ final class DayCinemaFlowTests: XCTestCase {
                 if settingsLink.isHittable { break }
                 app.swipeUp()
             }
-            XCTAssertTrue(app.staticTexts["DayCinema"].exists)
+            assertBrandLogo(app, identifier: "settings-brand-logo")
             XCTAssertFalse(app.staticTexts["DayReel"].exists)
             capture(app, "DayCinema-\(language)-Settings")
             settingsLink.tap()
@@ -460,8 +460,28 @@ final class DayCinemaFlowTests: XCTestCase {
             capture(app, "DayCinema-\(language)-Rights")
             app.navigationBars.buttons["BackButton"].tap()
             XCTAssertTrue(app.buttons["settings-content-rights"].waitForExistence(timeout: 5))
+            if language == "ko" {
+                let lab = app.buttons["이미지 일관성 실험"]
+                for _ in 0..<6 {
+                    if lab.isHittable { break }
+                    app.swipeUp()
+                }
+                XCTAssertTrue(lab.isHittable)
+                lab.tap()
+                assertBrandLogo(app, identifier: "lab-brand-logo")
+                let reset = app.buttons["새 실험"]
+                XCTAssertTrue(reset.waitForExistence(timeout: 5))
+                XCTAssertTrue(reset.isHittable)
+                XCTAssertTrue(reset.isEnabled)
+                capture(app, "DayCinema-ko-Lab")
+                reset.tap()
+                XCTAssertTrue(app.alerts["새 실험을 시작할까요?"].waitForExistence(timeout: 5))
+                app.alerts.buttons["취소"].tap()
+                app.navigationBars.buttons["BackButton"].firstMatch.tap()
+                XCTAssertTrue(app.buttons["settings-content-rights"].waitForExistence(timeout: 5))
+            }
             app.navigationBars.buttons[done].tap()
-            XCTAssertTrue(app.navigationBars["DayCinema"].waitForExistence(timeout: 5))
+            assertBrandLogo(app, identifier: "home-brand-logo")
             if language == "ko" {
                 app.scrollViews["archive-scroll"].swipeUp()
                 capture(app, "DayCinema-ko-Empty-Day")
@@ -471,6 +491,16 @@ final class DayCinemaFlowTests: XCTestCase {
             }
             app.terminate()
         }
+    }
+
+    private func assertBrandLogo(_ app: XCUIApplication, identifier: String) {
+        let logo = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+        XCTAssertTrue(logo.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertEqual(logo.label, "DayCinema")
+        XCTAssertGreaterThan(logo.frame.width, logo.frame.height)
+        XCTAssertGreaterThan(logo.frame.height, 0)
+        XCTAssertGreaterThanOrEqual(logo.frame.minX, app.windows.firstMatch.frame.minX)
+        XCTAssertLessThanOrEqual(logo.frame.maxX, app.windows.firstMatch.frame.maxX)
     }
 
     func testSavedCharacterEditingAndSceneOutfit() throws {

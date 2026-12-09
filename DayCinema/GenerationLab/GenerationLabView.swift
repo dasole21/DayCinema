@@ -86,10 +86,20 @@ struct GenerationLabView: View {
                 }
                 .padding(24)
             }
-            .navigationTitle("DayCinema Lab")
+            .navigationTitle("이미지 일관성 실험")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
             .toolbar {
-                Button("새 실험", systemImage: "arrow.counterclockwise") { confirmingReset = true }
-                    .disabled(!store.isLoaded || showingPlayground || loadingPhoto)
+                ToolbarItem(placement: .principal) {
+                    DayCinemaWordmark(height: 22)
+                        .accessibilityIdentifier("lab-brand-logo")
+                }
+                .sharedBackgroundVisibility(.hidden)
+                ToolbarItem(placement: .primaryAction) {
+                    Button("새 실험", systemImage: "arrow.counterclockwise") { confirmingReset = true }
+                        .disabled(!store.isLoaded || showingPlayground || loadingPhoto)
+                }
             }
             .task {
                 guard !store.isLoaded else { return }
