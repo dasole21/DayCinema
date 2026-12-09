@@ -8,17 +8,11 @@ struct SplashView: View {
 
     var body: some View {
         ZStack {
-            CinemaCurtainBackdrop()
+            Color.black
                 .ignoresSafeArea()
             VStack(spacing: 30) {
-                SplashFilmMark()
-                    .scaleEffect(appeared || reduceMotion ? 1 : 0.94)
-                    .rotationEffect(.degrees(appeared || reduceMotion ? -7 : -11))
+                DayCinemaWordmark(height: 42, animated: true)
                 VStack(spacing: 12) {
-                    Text("DayCinema")
-                        .font(.system(.largeTitle, design: .serif, weight: .semibold))
-                        .tracking(-1)
-                        .foregroundStyle(ReelStyle.gold)
                     Text("오늘을 한 편으로.")
                         .font(.subheadline)
                         .foregroundStyle(

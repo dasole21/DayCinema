@@ -138,7 +138,15 @@ struct DayCinemaHomeView: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .safeAreaInset(edge: .top) { ReelErrorBanner(store: store) }
-            .toolbar { Button("설정", systemImage: "slider.horizontal.3") { settings = true } }
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    DayCinemaWordmark(height: 22)
+                }
+                .sharedBackgroundVisibility(.hidden)
+                ToolbarItem(placement: .primaryAction) {
+                    Button("설정", systemImage: "slider.horizontal.3") { settings = true }
+                }
+            }
             .safeAreaInset(edge: .bottom) {
                 Button("\(selectedDay.displayTitle) 기록하기", systemImage: "plus") {
                     store.perform { openEditor(try store.beginNewDiary(on: selectedDay), isNew: true) }

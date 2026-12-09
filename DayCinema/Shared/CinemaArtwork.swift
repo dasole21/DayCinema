@@ -1,4 +1,68 @@
 import SwiftUI
+import CoreImage
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
+
+private enum WordmarkImages {
+    static let day = transparent("LogoDay")
+    static let filmC = transparent("LogoFilmC")
+    static let inema = transparent("LogoInema")
+
+    private static func transparent(_ name: String) -> Image {
+        #if canImport(UIKit)
+        guard let source = UIImage(named: name)?.cgImage else { return Image(name) }
+        #elseif canImport(AppKit)
+        guard let source = NSImage(named: name)?.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
+            return Image(name)
+        }
+        #else
+        return Image(name)
+        #endif
+        #if canImport(UIKit) || canImport(AppKit)
+        let input = CIImage(cgImage: source)
+        guard let filter = CIFilter(name: "CIColorMatrix") else { return Image(name) }
+        filter.setValue(input, forKey: kCIInputImageKey)
+        filter.setValue(CIVector(x: 1, y: 0, z: 0, w: 0), forKey: "inputAVector")
+        guard let output = filter.outputImage,
+            let result = CIContext().createCGImage(output, from: input.extent)
+        else { return Image(name) }
+        return Image(decorative: result, scale: 1)
+        #endif
+    }
+}
+
+struct DayCinemaWordmark: View {
+    var height: CGFloat
+    var animated = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var animating = false
+
+    var body: some View {
+        HStack(spacing: 0) {
+            WordmarkImages.day
+                .resizable()
+                .frame(width: height * 518 / 280, height: height)
+            WordmarkImages.filmC
+                .resizable()
+                .frame(width: height * 240 / 280, height: height)
+                .scaleEffect(animating && !reduceMotion ? 0.88 : 1)
+            WordmarkImages.inema
+                .resizable()
+                .frame(width: height * 744 / 280, height: height)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("DayCinema")
+        .onAppear {
+            guard animated && !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 0.48).repeatCount(2, autoreverses: true)) {
+                animating = true
+            }
+        }
+    }
+}
 
 // 정적인 벡터 장식으로 커튼과 필름을 표현한다. 스크롤·상영 중 반복 애니메이션은 사용하지 않는다.
 struct CinemaCurtainBackdrop: View {
