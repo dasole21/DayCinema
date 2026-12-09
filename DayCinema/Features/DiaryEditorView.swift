@@ -47,7 +47,7 @@ struct DiaryEditorView: View {
                         .buttonStyle(ReelButtonStyle(secondary: true))
                         .disabled(diary.scenes.count >= 8)
                         DiaryMetadataFields(store: store, diaryID: diaryID)
-                        Text(isNew ? "기록 완료 또는 초안 저장을 선택하면 기록을 보관해요." : "작성한 내용은 자동으로 저장돼요.")
+                        Text(isNew ? "기록 완료를 선택하면 기록을 보관해요." : "작성한 내용은 자동으로 저장돼요.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                         if !diary.readyScenes.isEmpty {
@@ -82,14 +82,6 @@ struct DiaryEditorView: View {
             .alert("작성을 그만하고 나갈까요?", isPresented: $confirmingExit) {
                 Button("계속 작성", role: .cancel) {}
                 if isNew {
-                    Button("초안 저장") {
-                        do {
-                            try store.saveNewDiary(diaryID)
-                            dismiss()
-                        } catch {
-                            store.errorMessage = error.localizedDescription
-                        }
-                    }
                     Button("저장하지 않고 나가기", role: .destructive) {
                         do {
                             try store.discardNewDiary(diaryID)
@@ -102,7 +94,7 @@ struct DiaryEditorView: View {
                     Button("나가기") { dismiss() }
                 }
             } message: {
-                Text(isNew ? "초안으로 저장하거나 작성한 내용을 삭제하고 나갈 수 있어요." : "작성한 내용은 초안으로 저장돼요. 나중에 이어서 작성할 수 있어요.")
+                Text(isNew ? "나가면 작성한 내용이 저장되지 않아요." : "작성한 내용은 초안으로 저장돼요. 나중에 이어서 작성할 수 있어요.")
             }
             .alert(
                 "이 장면을 삭제할까요?",
