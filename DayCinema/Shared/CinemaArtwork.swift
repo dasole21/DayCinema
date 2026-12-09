@@ -132,14 +132,9 @@ struct CinemaStageArtwork: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: 8)
                         .fill(ReelStyle.ivory)
-                    VStack(spacing: 14) {
-                        Image(systemName: "play.rectangle.fill")
-                            .font(.system(size: 48, weight: .light))
-                        Text("a day to remember")
-                            .font(.system(.caption, design: .serif))
-                            .tracking(1)
-                    }
-                    .foregroundStyle(ReelStyle.accent)
+                    Image(systemName: "film.stack")
+                        .font(.system(size: 48, weight: .light))
+                        .foregroundStyle(ReelStyle.accent)
                 }
                 .frame(width: 205, height: 133)
                 .shadow(color: ReelStyle.gold.opacity(0.15), radius: 22)
