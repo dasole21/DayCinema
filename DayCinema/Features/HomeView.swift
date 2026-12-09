@@ -3,7 +3,7 @@ import SwiftUI
 struct WelcomeView: View {
     let store: DayCinemaStore
     var body: some View {
-        ScrollView {
+        ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 30) {
                 Text("DayCinema")
                     .font(.system(.title2, design: .serif, weight: .semibold))
@@ -53,7 +53,7 @@ struct DayCinemaHomeView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
+            ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 22) {
                     CinemaArchiveBanner()
                     ArchiveNavigation(year: selectedDay.year, mode: $mode) { selectingDate = true }
@@ -228,7 +228,7 @@ private struct ArchiveDayRecords: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(24)
-                .background(.white, in: RoundedRectangle(cornerRadius: 20))
+                .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 20))
                 .accessibilityIdentifier("archive-empty-cinema")
             } else {
                 LazyVStack(spacing: 16) {
@@ -264,7 +264,7 @@ private struct ArchiveDayRecords: View {
                             }
                             .padding(.horizontal, 16)
                         }
-                        .background(.white, in: RoundedRectangle(cornerRadius: 22))
+                        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 22))
                     }
                 }
             }
@@ -309,7 +309,14 @@ struct DiaryPoster: View {
                     Text(diary.displayTitle)
                         .font(.system(featured ? .title2 : .headline, design: .serif, weight: .semibold))
                         .foregroundStyle(ReelStyle.ink)
-                    Text("\(DiaryMood.title(diary.mood)) · \(diary.readyScenes.count)/\(diary.scenes.count) 장면")
+                        .lineLimit(2)
+                    if !diary.summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        Text(diary.summary)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(5)
+                    }
+                    Text("\(DiaryMood.title(diary.mood)) · \(diary.readyScenes.count)장면")
                         .font(.caption)
                         .foregroundStyle(ReelStyle.accent)
                 }
@@ -319,6 +326,6 @@ struct DiaryPoster: View {
             }
         }
         .padding(16)
-        .background(.white, in: RoundedRectangle(cornerRadius: 24))
+        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 24))
     }
 }
