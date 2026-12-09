@@ -12,6 +12,8 @@ struct SceneReorderingTests {
         let store = DayCinemaStore(directory: fixture.root.appending(path: "order"))
         try store.load()
         let diaryID = try store.createDiary()
+        try store.addScene(to: diaryID)
+        try store.addScene(to: diaryID)
         let initial = try #require(store.diary(diaryID)).scenes
         try store.reorderScenes(diaryID: diaryID, movingIDs: [initial[0].id], before: nil)
         #expect(store.diary(diaryID)?.scenes == [initial[1], initial[2], initial[0]])
@@ -52,6 +54,8 @@ struct SceneReorderingTests {
         try store.stageCharacterImage(fixture.image, input: store.characterInput())
         try store.confirmCharacter()
         let id = try store.createDiary()
+        try store.addScene(to: id)
+        try store.addScene(to: id)
         let scenes = try #require(store.diary(id)).scenes
         for scene in scenes {
             try store.editScene(diaryID: id, sceneID: scene.id) {

@@ -32,6 +32,7 @@ struct MultipleCharacterTests {
         let first = try createCharacter("첫째", store: store, fixture: fixture)
         let second = try createCharacter("둘째", store: store, fixture: fixture)
         let diaryID = try store.createDiary()
+        try store.addScene(to: diaryID)
         try store.selectCharacter(first.id, diaryID: diaryID)
         let diary = try #require(store.diary(diaryID))
         for scene in diary.scenes {
@@ -64,6 +65,8 @@ struct MultipleCharacterTests {
         let second = try createCharacter("둘째", store: store, fixture: fixture)
         let third = try createCharacter("셋째", store: store, fixture: fixture)
         let id = try store.createDiary()
+        try store.addScene(to: id)
+        try store.addScene(to: id)
         try store.selectCharacter(first.id, diaryID: id)
         let scenes = try #require(store.diary(id)).scenes
         try store.selectSceneCharacter(second.id, diaryID: id, sceneID: scenes[1].id)

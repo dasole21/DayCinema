@@ -160,7 +160,7 @@ final class DayCinemaFlowTests: XCTestCase {
         reveal(review, in: app)
         review.tap()
         XCTAssertTrue(app.navigationBars["상영 준비 확인"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["3개 중 0개 장면 상영"].exists, app.debugDescription)
+        XCTAssertTrue(app.staticTexts["1개 중 0개 장면 상영"].exists, app.debugDescription)
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "readiness-summary").firstMatch.exists)
         XCTAssertTrue(app.buttons["readiness-scene-1"].exists)
         capture(app, "Completion-Review-Text-Only")

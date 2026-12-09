@@ -13,6 +13,7 @@ final class DayCinemaStore {
     var monthLoadError: String?
     private var monthRequest = 0
     private var diaryFiles: [UUID: DiaryFileEntry] = [:]
+    private var transientDiaryID: UUID?
     private var persistence: DiaryFileStorage { DiaryFileStorage(directory: directory) }
     var errorMessage: String?
     var importingReferences: Set<ReferenceAngle> = []
@@ -119,7 +120,13 @@ final class DayCinemaStore {
     }
 
     private func commit(_ candidate: DayCinemaLibrary, deleting: Set<UUID> = []) throws {
-        let files = try persistence.save(candidate, previous: library, entries: diaryFiles, deleting: deleting)
+        var persistedCandidate = candidate
+        var persistedPrevious = library
+        if let transientDiaryID {
+            persistedCandidate.diaries.removeAll { $0.id == transientDiaryID }
+            persistedPrevious.diaries.removeAll { $0.id == transientDiaryID }
+        }
+        let files = try persistence.save(persistedCandidate, previous: persistedPrevious, entries: diaryFiles, deleting: deleting)
         library = candidate
         diaryFiles = files
         diaryIndex = DiaryCalendarIndex(entries: Array(files.values))
@@ -331,6 +338,34 @@ final class DayCinemaStore {
         return record.id
     }
 
+    @discardableResult func beginNewDiary(on day: DiaryDay) throws -> UUID {
+        guard transientDiaryID == nil, day.isValid, let date = day.date() else { throw DiaryStorageError.invalidIndex }
+        var record = DiaryRecord(character: library.character, date: date)
+        record.recordedDay = day
+        record.migrateLegacyCastBindings()
+        transientDiaryID = record.id
+        library.diaries.insert(record, at: 0)
+        return record.id
+    }
+
+    func saveNewDiary(_ id: UUID) throws {
+        guard transientDiaryID == id, diary(id) != nil else { throw DayCinemaError.missingRecord }
+        var previous = library
+        previous.diaries.removeAll { $0.id == id }
+        let files = try persistence.save(library, previous: previous, entries: diaryFiles, deleting: [])
+        diaryFiles = files
+        diaryIndex = DiaryCalendarIndex(entries: Array(files.values))
+        transientDiaryID = nil
+    }
+
+    func discardNewDiary(_ id: UUID) throws {
+        guard transientDiaryID == id else { throw DayCinemaError.missingRecord }
+        var candidate = library
+        candidate.diaries.removeAll { $0.id == id }
+        try commit(candidate)
+        transientDiaryID = nil
+    }
+
     func setDiaryDay(_ day: DiaryDay, diaryID: UUID) throws {
         guard day.isValid, let date = day.date() else { throw DiaryStorageError.invalidIndex }
         try editDiary(diaryID) {
@@ -354,7 +389,11 @@ final class DayCinemaStore {
             candidate.diaries[index].recordedDay = DiaryDay(date: candidate.diaries[index].date)
         }
         candidate.diaries[index].updatedAt = Date()
-        try commit(candidate)
+        if transientDiaryID == id {
+            library = candidate
+        } else {
+            try commit(candidate)
+        }
     }
 
     func attachCharacter(to id: UUID) throws {

@@ -101,6 +101,7 @@ struct CharacterEditingAndOutfitTests {
         let first = CharacterSnapshot(id: UUID(), profile: firstProfile, imageFile: "first.png")
         let second = CharacterSnapshot(id: UUID(), profile: secondProfile, imageFile: "second.png")
         var diary = DiaryRecord(character: first)
+        diary.scenes.append(DiaryScene())
         diary.outfit = "Recorded default"
         diary.scenes[0].content.action = "Walk"
         diary.scenes[0].content.background = "Park"

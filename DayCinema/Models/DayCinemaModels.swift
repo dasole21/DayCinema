@@ -145,7 +145,7 @@ struct DiaryRecord: Codable, Equatable, Identifiable {
         updatedAt = createdAt ?? date
         self.character = character
         outfit = character?.profile.outfit ?? ""
-        scenes = (0..<3).map { _ in DiaryScene() }
+        scenes = [DiaryScene()]
     }
 
     var displayTitle: String { title.isEmpty ? String(localized: "아직 이름 없는 하루") : title }

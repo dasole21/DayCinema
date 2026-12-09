@@ -42,6 +42,7 @@ struct DayCinemaHomeView: View {
     let store: DayCinemaStore
     @State private var editor: DiaryRoute?
     @State private var editingDiaryID: UUID?
+    @State private var creatingDiary = false
     @State private var theater: TheaterRoute?
     @State private var characterSetup = false
     @State private var settings = false
@@ -132,7 +133,7 @@ struct DayCinemaHomeView: View {
             .accessibilityIdentifier("archive-scroll")
             .frame(maxWidth: .infinity)
             .background(ReelStyle.paper)
-            .navigationTitle("DayCinema")
+            .navigationTitle("")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -140,7 +141,7 @@ struct DayCinemaHomeView: View {
             .toolbar { Button("설정", systemImage: "slider.horizontal.3") { settings = true } }
             .safeAreaInset(edge: .bottom) {
                 Button("\(selectedDay.displayTitle) 기록하기", systemImage: "plus") {
-                    store.perform { openEditor(try store.createDiary(on: selectedDay)) }
+                    store.perform { openEditor(try store.beginNewDiary(on: selectedDay), isNew: true) }
                 }
                 .buttonStyle(ReelButtonStyle())
                 .disabled(store.loadingMonth != nil)
@@ -160,8 +161,9 @@ struct DayCinemaHomeView: View {
                         mode = .month
                     }
                     editingDiaryID = nil
+                    creatingDiary = false
                 }
-            ) { route in DiaryEditorView(store: store, diaryID: route.id) }
+            ) { route in DiaryEditorView(store: store, diaryID: route.id, isNew: creatingDiary) }
             .reelTheater(item: $theater) { TheaterView(diary: $0.diary, directory: store.imagesDirectory) }
             .sheet(isPresented: $characterSetup) { CharacterSetupView(store: store) }
             .sheet(isPresented: $settings) { SettingsView(store: store) }
@@ -189,8 +191,9 @@ struct DayCinemaHomeView: View {
         }
     }
 
-    private func openEditor(_ id: UUID) {
+    private func openEditor(_ id: UUID, isNew: Bool = false) {
         editingDiaryID = id
+        creatingDiary = isNew
         editor = DiaryRoute(id: id)
     }
 }
@@ -239,12 +242,11 @@ private struct ArchiveDayRecords: View {
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("archive-record-\(diary.id)")
                             HStack {
-                                Label(
-                                    diary.isPublished ? "나의 기록" : "작성 중 · 이어서 쓰기",
-                                    systemImage: diary.isPublished ? "checkmark.circle" : "pencil.line"
-                                )
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                                if !diary.isPublished {
+                                    Label("작성 중 · 이어서 쓰기", systemImage: "pencil.line")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
                                 Spacer()
                                 if !diary.readyScenes.isEmpty {
                                     Button("상영", systemImage: "play.fill") { play(diary) }
@@ -283,11 +285,22 @@ struct DiaryPoster: View {
                 .frame(height: 240)
                 .clipShape(RoundedRectangle(cornerRadius: 20))
             }
-            HStack(spacing: 16) {
+            HStack(alignment: .top, spacing: 16) {
                 if !featured {
-                    ReelImage(url: diary.readyScenes.first?.image.map { directory.appending(path: $0.filename) })
-                        .frame(width: 82, height: 100)
-                        .clipShape(RoundedRectangle(cornerRadius: 13))
+                    Group {
+                        if let image = diary.readyScenes.first?.image {
+                            ReelImage(url: directory.appending(path: image.filename))
+                        } else {
+                            Image(systemName: "film.stack")
+                                .font(.system(size: 30, weight: .light))
+                                .foregroundStyle(ReelStyle.accent.opacity(0.65))
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .background(ReelStyle.soft)
+                                .accessibilityLabel("이미지 준비 전")
+                        }
+                    }
+                    .frame(width: 82, height: 100)
+                    .clipShape(RoundedRectangle(cornerRadius: 13))
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     Text(diary.calendarDay.date() ?? diary.date, format: .dateTime.year().month().day())

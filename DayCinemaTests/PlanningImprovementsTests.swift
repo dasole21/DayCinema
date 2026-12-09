@@ -5,6 +5,31 @@ import Testing
 @Suite("기획 개선: 상속·완료 확인·녹음 구간")
 @MainActor
 struct PlanningImprovementsTests {
+    @Test("새 일기는 장면 하나로 시작한다")
+    func newDiaryStartsWithOneScene() {
+        let diary = DiaryRecord(character: nil)
+        #expect(diary.scenes.count == 1)
+    }
+
+    @Test("새 기록은 명시적으로 저장하기 전까지 보관함에 남지 않는다")
+    func newDiaryRequiresSave() throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let directory = fixture.root.appending(path: "unsaved-diary")
+        let store = DayCinemaStore(directory: directory)
+        try store.load()
+        let id = try store.beginNewDiary(on: .today)
+        try store.editDiary(id) { $0.title = "임시 기록" }
+        let beforeSave = DayCinemaStore(directory: directory)
+        try beforeSave.load()
+        #expect(beforeSave.diaryIndex.count == 0)
+        try store.saveNewDiary(id)
+        let afterSave = DayCinemaStore(directory: directory)
+        try afterSave.load()
+        #expect(afterSave.diaryIndex.count == 1)
+        #expect(try afterSave.loadDiary(id).title == "임시 기록")
+    }
+
     private func character(_ name: String) -> CharacterSnapshot {
         var profile = CharacterProfile()
         profile.name = name
@@ -26,6 +51,7 @@ struct PlanningImprovementsTests {
             cast.append(try #require(store.library.character))
         }
         let id = try store.createDiary()
+        try store.addScene(to: id)
         try store.selectCharacter(cast[0].id, diaryID: id)
         let scenes = try #require(store.diary(id)).scenes
         try store.selectSceneCast(
@@ -57,6 +83,7 @@ struct PlanningImprovementsTests {
     func legacyMigration() throws {
         let main = character("기본"), extra = character("추가"), next = character("변경")
         var diary = DiaryRecord(character: main)
+        diary.scenes.append(DiaryScene())
         diary.scenes[0].charactersOverride = [main, extra]
         diary.scenes[0].image = GeneratedSceneImage(
             filename: "saved.image", input: ImageGenerationInput(concepts: [], sourceFile: nil))
@@ -76,6 +103,7 @@ struct PlanningImprovementsTests {
     @Test("완료 확인은 상영 제외 녹음과 미확정 후보·오래된 이미지를 함께 집계한다")
     func readiness() {
         var diary = DiaryRecord(character: nil)
+        diary.scenes.append(contentsOf: [DiaryScene(), DiaryScene()])
         let image = GeneratedSceneImage(filename: "ready", input: ImageGenerationInput(concepts: [], sourceFile: nil))
         diary.scenes[0].image = image
         diary.scenes[1].candidate = image

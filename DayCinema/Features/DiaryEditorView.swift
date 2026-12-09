@@ -3,6 +3,7 @@ import SwiftUI
 struct DiaryEditorView: View {
     let store: DayCinemaStore
     let diaryID: UUID
+    var isNew = false
     @Environment(\.dismiss) private var dismiss
     @State private var selection: DiaryRoute?
     @State private var theater: TheaterRoute?
@@ -46,7 +47,7 @@ struct DiaryEditorView: View {
                         .buttonStyle(ReelButtonStyle(secondary: true))
                         .disabled(diary.scenes.count >= 8)
                         DiaryMetadataFields(store: store, diaryID: diaryID)
-                        Text("작성한 내용은 자동으로 저장돼요.")
+                        Text(isNew ? "기록 완료 또는 초안 저장을 선택하면 기록을 보관해요." : "작성한 내용은 자동으로 저장돼요.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                         if !diary.readyScenes.isEmpty {
@@ -80,9 +81,28 @@ struct DiaryEditorView: View {
             .confirmInteractiveExit { confirmingExit = true }
             .alert("작성을 그만하고 나갈까요?", isPresented: $confirmingExit) {
                 Button("계속 작성", role: .cancel) {}
-                Button("나가기") { dismiss() }
+                if isNew {
+                    Button("초안 저장") {
+                        do {
+                            try store.saveNewDiary(diaryID)
+                            dismiss()
+                        } catch {
+                            store.errorMessage = error.localizedDescription
+                        }
+                    }
+                    Button("저장하지 않고 나가기", role: .destructive) {
+                        do {
+                            try store.discardNewDiary(diaryID)
+                            dismiss()
+                        } catch {
+                            store.errorMessage = error.localizedDescription
+                        }
+                    }
+                } else {
+                    Button("나가기") { dismiss() }
+                }
             } message: {
-                Text("작성한 내용은 초안으로 저장돼요. 나중에 이어서 작성할 수 있어요.")
+                Text(isNew ? "초안으로 저장하거나 작성한 내용을 삭제하고 나갈 수 있어요." : "작성한 내용은 초안으로 저장돼요. 나중에 이어서 작성할 수 있어요.")
             }
             .alert(
                 "이 장면을 삭제할까요?",
@@ -121,6 +141,9 @@ struct DiaryEditorView: View {
                     store: store, diaryID: diaryID, editScene: { sceneAfterReview = $0 },
                     complete: {
                         try store.editDiary(diaryID) { $0.isPublished = true }
+                        if isNew {
+                            try store.saveNewDiary(diaryID)
+                        }
                         completionConfirmed = true
                     })
             }
@@ -217,7 +240,10 @@ private struct SceneThumbnail: View {
     let directory: URL
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            ReelImage(url: (scene.candidate ?? scene.image).map { directory.appending(path: $0.filename) })
+            ReelImage(
+                url: (scene.candidate ?? scene.image).map { directory.appending(path: $0.filename) },
+                showPlaceholderText: false
+            )
                 .frame(width: 218, height: 155)
                 .overlay(alignment: .bottom) {
                     CinemaFilmEdge()
