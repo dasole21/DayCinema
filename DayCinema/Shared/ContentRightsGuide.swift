@@ -76,6 +76,7 @@ struct ContentRightsGuide: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .scrollIndicators(.hidden)
         .navigationTitle("권리 및 이용 안내")
         .accessibilityIdentifier("content-rights-guide")
     }

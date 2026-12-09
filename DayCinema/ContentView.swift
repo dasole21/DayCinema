@@ -51,8 +51,9 @@ struct ContentView: View {
             ReelStyle.ink
         )
         .environment(\.locale, AppLanguage.locale)
+        .scrollIndicators(.hidden)
         .preferredColorScheme(
-            .light
+            .dark
         )
         .background(
             ReelStyle.paper

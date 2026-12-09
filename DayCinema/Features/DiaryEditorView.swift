@@ -17,7 +17,7 @@ struct DiaryEditorView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
+            ScrollView(showsIndicators: false) {
                 if let diary = store.diary(diaryID) {
                     VStack(alignment: .leading, spacing: 26) {
                         ReelSectionHeading(eyebrow: "TODAY'S REEL", title: "오늘은 어떤 장면이었나요?")
@@ -162,7 +162,7 @@ private struct SceneCarousel: View {
                 Button("순서", systemImage: "arrow.up.arrow.down", action: reorder)
                     .font(.subheadline)
             }
-            ScrollView(.horizontal) {
+            ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 14) {
                     ForEach(diary.scenes) { scene in
                         let index = diary.scenes.firstIndex(where: { $0.id == scene.id }) ?? 0
@@ -232,10 +232,7 @@ private struct SceneThumbnail: View {
     let directory: URL
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            ReelImage(
-                url: (scene.candidate ?? scene.image).map { directory.appending(path: $0.filename) },
-                showPlaceholderText: false
-            )
+            ReelImage(url: (scene.candidate ?? scene.image).map { directory.appending(path: $0.filename) })
                 .frame(width: 218, height: 155)
                 .overlay(alignment: .bottom) {
                     CinemaFilmEdge()
@@ -255,7 +252,7 @@ private struct SceneThumbnail: View {
         }
         .frame(width: 218, alignment: .leading)
         .padding(14)
-        .background(.white, in: RoundedRectangle(cornerRadius: 22))
+        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 22))
     }
 }
 
@@ -284,7 +281,7 @@ private struct DiaryMetadataFields: View {
             .environment(\.calendar, DiaryDay.calendar)
             .accessibilityIdentifier("diary-date")
             .padding(16)
-            .background(.white, in: RoundedRectangle(cornerRadius: 14))
+            .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 14))
             ReelField(
                 title: "오늘의 제목", placeholder: "이 하루에 이름을 붙여 주세요", text: binding(\.title, default: ""),
                 identifier: "diary-title")
@@ -303,7 +300,7 @@ private struct MoodSelector: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("오늘의 기분")
                 .font(.subheadline.weight(.medium))
-            ScrollView(.horizontal) {
+            ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 9) {
                     ForEach(moods, id: \.self) { mood in
                         Button {
@@ -313,7 +310,7 @@ private struct MoodSelector: View {
                                 .font(.subheadline)
                                 .padding(.horizontal, 16)
                                 .padding(.vertical, 12)
-                                .background(selection == mood ? ReelStyle.accent : .white, in: Capsule())
+                                .background(selection == mood ? ReelStyle.action : ReelStyle.surface, in: Capsule())
                                 .foregroundStyle(selection == mood ? .white : ReelStyle.ink)
                         }
                         .buttonStyle(.plain)
@@ -366,6 +363,7 @@ private struct SceneOrderView: View {
             #if !os(macOS)
             .environment(\.editMode, .constant(.active))
             #endif
+            .scrollIndicators(.hidden)
             .navigationTitle("장면 순서")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("완료") { dismiss() } } }
             .safeAreaInset(edge: .top) { ReelErrorBanner(store: store) }

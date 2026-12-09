@@ -67,7 +67,7 @@ struct CinemaStageArtwork: View {
                 CinemaFilmPerforations()
                 ZStack {
                     RoundedRectangle(cornerRadius: 8)
-                        .fill(ReelStyle.paper)
+                        .fill(ReelStyle.ivory)
                     VStack(spacing: 14) {
                         Image(systemName: "play.rectangle.fill")
                             .font(.system(size: 48, weight: .light))
@@ -111,7 +111,7 @@ struct CinemaArchiveBanner: View {
                     .foregroundStyle(ReelStyle.gold)
                 Text("기억이 장면이 되는 곳")
                     .font(.system(.subheadline, design: .serif))
-                    .foregroundStyle(ReelStyle.paper)
+                    .foregroundStyle(ReelStyle.ivory)
             }
             Spacer(minLength: 0)
             Image(systemName: "ticket")
@@ -154,7 +154,7 @@ struct CinemaFilmEdge: View {
             let count = max(1, Int(size.width / 15))
             for index in 0..<count {
                 let hole = CGRect(x: CGFloat(index) * 15 + 4, y: 4, width: 7, height: 5)
-                context.fill(Path(roundedRect: hole, cornerRadius: 1), with: .color(ReelStyle.paper.opacity(0.8)))
+                context.fill(Path(roundedRect: hole, cornerRadius: 1), with: .color(ReelStyle.ivory.opacity(0.8)))
             }
         }
         .accessibilityHidden(true)

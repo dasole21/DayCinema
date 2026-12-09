@@ -9,7 +9,7 @@ struct DiaryCompletionReview: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
+            ScrollView(showsIndicators: false) {
                 if let diary = store.diary(diaryID) {
                     let report = DiaryReadinessReport(diary: diary)
                     VStack(alignment: .leading, spacing: 22) {
@@ -107,6 +107,6 @@ private struct ReadinessSceneRow: View {
                 .font(.caption)
         }
         .padding(16)
-        .background(.white, in: RoundedRectangle(cornerRadius: 16))
+        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 16))
     }
 }

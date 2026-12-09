@@ -31,7 +31,7 @@ struct ImageUploadPicker: View {
             if loading { ProgressView("이미지를 가져오는 중") }
         }
         .padding(18)
-        .background(.white, in: RoundedRectangle(cornerRadius: 18))
+        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 18))
         .fileImporter(isPresented: $importing, allowedContentTypes: [.image]) { result in
             switch result {
             case .success(let url):

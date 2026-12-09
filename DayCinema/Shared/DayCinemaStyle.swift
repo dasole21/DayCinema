@@ -1,11 +1,14 @@
 import SwiftUI
 
 enum ReelStyle {
-    static let paper = Color(red: 0.98, green: 0.96, blue: 0.92)
-    static let ink = Color(red: 0.086, green: 0.075, blue: 0.086)
-    static let accent = Color(red: 0.898, green: 0.035, blue: 0.078)
-    static let soft = Color(red: 0.96, green: 0.89, blue: 0.87)
-    static let amber = Color(red: 0.57, green: 0.35, blue: 0.10)
+    static let paper = Color(red: 0.055, green: 0.047, blue: 0.055)
+    static let surface = Color(red: 0.12, green: 0.11, blue: 0.12)
+    static let ivory = Color(red: 0.98, green: 0.96, blue: 0.92)
+    static let ink = Color(red: 0.96, green: 0.94, blue: 0.92)
+    static let accent = Color(red: 1, green: 0.38, blue: 0.40)
+    static let action = Color(red: 0.75, green: 0.02, blue: 0.07)
+    static let soft = Color(red: 0.18, green: 0.18, blue: 0.19)
+    static let amber = Color(red: 1, green: 0.75, blue: 0.35)
     static let theater = Color(red: 0.086, green: 0.075, blue: 0.086)
     static let theaterAccent = accent
     static let theaterRed = theaterAccent
@@ -18,8 +21,8 @@ struct ReelButtonStyle: ButtonStyle {
         configuration.label
             .font(.body.weight(.semibold))
             .frame(maxWidth: .infinity, minHeight: 52)
-            .foregroundStyle(secondary ? ReelStyle.accent : .white)
-            .background(secondary ? ReelStyle.soft : ReelStyle.accent, in: RoundedRectangle(cornerRadius: 14))
+            .foregroundStyle(secondary ? ReelStyle.ink : .white)
+            .background(secondary ? ReelStyle.soft : ReelStyle.action, in: RoundedRectangle(cornerRadius: 14))
             .opacity(configuration.isPressed ? 0.75 : 1)
     }
 }
@@ -27,7 +30,6 @@ struct ReelButtonStyle: ButtonStyle {
 struct ReelImage: View {
     let url: URL?
     var fill = false
-    var showPlaceholderText = true
     @State private var image: Image?
 
     var body: some View {
@@ -46,17 +48,9 @@ struct ReelImage: View {
                         .scaledToFit()
                 }
             } else {
-                VStack(spacing: 10) {
-                    Image(systemName: "film.stack")
-                        .font(.system(size: 30, weight: .light))
-                    if showPlaceholderText {
-                        Text("기억이 장면이 되는 곳")
-                            .font(.caption)
-                    }
-                }
-                .foregroundStyle(
-                    ReelStyle.accent
-                        .opacity(0.65))
+                Image(systemName: "film.stack")
+                    .font(.system(size: 30, weight: .light))
+                    .foregroundStyle(ReelStyle.accent.opacity(0.65))
             }
         }
         .clipped()
@@ -95,7 +89,7 @@ struct ReelField: View {
             TextField(placeholder, text: $text, axis: multiline ? .vertical : .horizontal)
                 .lineLimit(multiline ? 3...6 : 1...1)
                 .padding(15)
-                .background(.white, in: RoundedRectangle(cornerRadius: 14))
+                .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 14))
                 .accessibilityLabel(Text(title))
                 .accessibilityIdentifier(identifier)
         }
@@ -104,7 +98,7 @@ struct ReelField: View {
 
 struct GenerationUnavailableNotice: View {
     var body: some View {
-        Label("이 기기에서는 이미지 생성이 준비되지 않았어요. 글로 하루를 기록하거나 이미지를 직접 선택해 사용할 수 있어요.", systemImage: "info.circle")
+        Label("현재 기기 환경에서는 이미지 생성을 지원하지 않아 사용할 수 없어요. 글로 하루를 기록하거나 이미지를 직접 선택해 사용할 수 있어요.", systemImage: "info.circle")
             .font(.footnote)
             .foregroundStyle(.secondary)
             .padding(14)

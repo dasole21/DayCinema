@@ -248,7 +248,7 @@ private struct TheaterEnding: View {
             Color.black
                 .opacity(0.65)
             GeometryReader { geometry in
-                ScrollView {
+                ScrollView(showsIndicators: false) {
                     VStack(spacing: 24) {
                         Image(systemName: "film.stack")
                             .font(.system(size: 36, weight: .ultraLight))
@@ -324,7 +324,7 @@ private struct TheaterControls: View {
                             Image(systemName: playback.isPlaying ? "pause.fill" : "play.fill")
                                 .font(.title3)
                                 .frame(width: compact ? 44 : 52, height: compact ? 44 : 52)
-                                .foregroundStyle(ReelStyle.paper)
+                                .foregroundStyle(ReelStyle.ivory)
                                 .background(ReelStyle.theaterRed, in: Circle())
                                 .overlay {
                                     Circle()

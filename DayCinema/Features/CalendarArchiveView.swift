@@ -159,7 +159,7 @@ private struct ArchiveDayCell: View {
             .frame(maxWidth: .infinity, minHeight: 46)
             .foregroundStyle(selected ? Color.white : ReelStyle.ink)
             .background(
-                selected ? ReelStyle.accent : day == .today ? ReelStyle.soft : .clear,
+                selected ? ReelStyle.action : day == .today ? ReelStyle.soft : .clear,
                 in: RoundedRectangle(cornerRadius: 12))
         }
         .buttonStyle(.plain)
@@ -240,7 +240,7 @@ private struct ArchiveMonthTile: View {
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(records.isEmpty ? ReelStyle.ink.opacity(0.55) : ReelStyle.ink)
-            .background(records.isEmpty ? Color.white.opacity(0.55) : Color.white, in: RoundedRectangle(cornerRadius: 18))
+            .background(records.isEmpty ? ReelStyle.surface.opacity(0.55) : ReelStyle.surface, in: RoundedRectangle(cornerRadius: 18))
         }
         .buttonStyle(.plain)
         .accessibilityValue(records.isEmpty ? Text("기록 없음") : Text("\(dayCount)일 · \(records.count)편"))
@@ -268,7 +268,7 @@ struct ArchiveDateSelectionView: View {
     }
     var body: some View {
         NavigationStack {
-            ScrollView {
+            ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 18) {
                     Text("기록한 연도")
                         .font(.headline)
@@ -284,7 +284,7 @@ struct ArchiveDateSelectionView: View {
                                     .foregroundStyle(.secondary)
                             }
                             .padding(16)
-                            .background(.white, in: RoundedRectangle(cornerRadius: 14))
+                            .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 14))
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("archive-year-\(year)")

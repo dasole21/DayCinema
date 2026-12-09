@@ -60,6 +60,7 @@ struct CharacterSelectionView: View {
                     }
                 }
             }
+            .scrollIndicators(.hidden)
             .navigationTitle("주인공 선택")
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("닫기") { dismiss() } } }
             .safeAreaInset(edge: .top) { ReelErrorBanner(store: store) }
@@ -170,6 +171,7 @@ struct SceneCastSelectionView: View {
                     )
                 }
             }
+            .scrollIndicators(.hidden)
             .navigationTitle("장면의 주인공들")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("취소") { dismiss() } }

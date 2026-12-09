@@ -22,7 +22,7 @@ struct SplashView: View {
                     Text("오늘을 한 편으로.")
                         .font(.subheadline)
                         .foregroundStyle(
-                            ReelStyle.paper
+                            ReelStyle.ivory
                                 .opacity(0.85))
                 }
                 .opacity(appeared ? 1 : 0)
@@ -98,7 +98,7 @@ private struct SplashFilmPerforations: View {
         VStack(spacing: 9) {
             ForEach(0..<6) { _ in
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(ReelStyle.paper)
+                    .fill(ReelStyle.ivory)
                     .frame(width: 6, height: 10)
             }
         }
@@ -116,7 +116,7 @@ private struct SplashLoadError: View {
                 .foregroundStyle(ReelStyle.gold)
             Text(message)
                 .font(.footnote)
-                .foregroundStyle(ReelStyle.paper)
+                .foregroundStyle(ReelStyle.ivory)
             Button("다시 불러오기", action: retry)
                 .buttonStyle(ReelButtonStyle())
                 .accessibilityIdentifier("startup-retry")

@@ -29,7 +29,7 @@ struct GenerationLabView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
+            ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 24) {
                     Text("이미지 일관성 실험")
                         .font(
@@ -49,7 +49,7 @@ struct GenerationLabView: View {
                                 .bold())
                     Text("모든 장면은 최초 확정 캐릭터를 참고합니다. Image Playground에서는 참고 이미지와 같은 얼굴·체형이 보장되지 않습니다.")
                         .foregroundStyle(.secondary)
-                    ScrollView(.horizontal) {
+                    ScrollView(.horizontal, showsIndicators: false) {
                         HStack(alignment: .top, spacing: 16) {
                             ForEach(store.experiment.scenes) { scene in
                                 NavigationLink {
@@ -257,7 +257,7 @@ private struct SceneComparisonView: View {
     private var result: SceneResult? { store.experiment.scenes.first { $0.id == sceneID } }
 
     var body: some View {
-        ScrollView {
+        ScrollView(showsIndicators: false) {
             if let result {
                 VStack(alignment: .leading, spacing: 18) {
                     Text(result.scenario.background)
@@ -388,6 +388,7 @@ private struct ProfileEditor: View {
                 TextField("특징·안경", text: $profile.accessories)
                 TextField("기본 의상", text: $profile.outfit)
             }
+            .scrollIndicators(.hidden)
             .navigationTitle("캐릭터 외형")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("취소") { dismiss() } }
