@@ -22,31 +22,25 @@ struct CharacterSetupView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
+            ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 24) {
                     ReelSectionHeading(
                         eyebrow: "THE MAIN CHARACTER", title: editingCharacterID == nil ? "이야기의 주인공은, 나" : "주인공 편집")
                     Text(
                         editingCharacterID == nil
-                            ? "사진을 참고하거나 원하는 모습으로 만들어 보세요.\n저장한 주인공을 장면마다 선택할 수 있어요."
+                            ? (supportsGeneration
+                                ? "사진을 참고하거나 원하는 모습으로 만들어 보세요.\n저장한 주인공을 장면마다 선택할 수 있어요."
+                                : "사진이나 파일을 선택해 주인공을 만들 수 있어요.")
                             : "이름·외형·이미지를 수정할 수 있어요. 기존 일기와 장면의 주인공은 그대로 유지돼요."
                     )
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .lineSpacing(4)
                     if let draft = store.characterDraft(for: editingCharacterID) {
+                        ReelField(title: "주인공의 이름", placeholder: "어떻게 부를까요?", text: profile.name, identifier: "character-name")
                         CharacterPreview(draft: draft, directory: store.imagesDirectory)
                         if !supportsGeneration { GenerationUnavailableNotice() }
                         if draft.candidate != nil || draft.baseImageFile != nil {
-                            Button(editingCharacterID == nil ? "이 주인공으로 시작하기" : "변경사항 저장", systemImage: "checkmark") {
-                                store.perform {
-                                    try store.confirmCharacter(characterID: editingCharacterID)
-                                    dismiss()
-                                }
-                            }
-                            .buttonStyle(ReelButtonStyle())
-                            .disabled(!store.importingReferences.isEmpty)
-                            .accessibilityIdentifier("character-save")
                             Text(
                                 draft.candidate == nil && draft.baseImageFile != nil
                                     ? "저장된 이미지를 유지해요."
@@ -61,11 +55,13 @@ struct CharacterSetupView: View {
                                 try store.stageUploadedCharacterImage(
                                     data, draftID: draft.id, characterID: editingCharacterID)
                             }, onError: { store.errorMessage = $0.localizedDescription })
-                        Text("AI로 새롭게 만들고 싶다면")
-                            .font(.headline)
-                        CharacterReferencePhotos(store: store, editingCharacterID: editingCharacterID)
-                        CharacterProfileFields(profile: profile)
                         if supportsGeneration {
+                            Text("AI로 새롭게 만들고 싶다면")
+                                .font(.headline)
+                            CharacterReferencePhotos(store: store, editingCharacterID: editingCharacterID)
+                        }
+                        if supportsGeneration {
+                            CharacterProfileFields(profile: profile)
                             Button(draft.candidate == nil ? "주인공 이미지 만들기" : "다른 모습으로 다시 만들기", systemImage: "sparkles") {
                                 do {
                                     generation = try store.characterInput(characterID: editingCharacterID)
@@ -76,14 +72,16 @@ struct CharacterSetupView: View {
                             .buttonStyle(ReelButtonStyle(secondary: draft.candidate != nil))
                             .disabled(!store.importingReferences.isEmpty)
                         }
-                        if editingCharacterID != nil {
+                        if editingCharacterID != nil && supportsGeneration {
                             Text("기존 이미지를 유지한 채 저장할 수 있어요. 외형을 바꿨다면 이미지를 다시 만들거나 직접 선택해 주세요.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
-                        Text("참고 이미지는 외형을 안내하는 데 사용돼요. 완전히 같은 얼굴이나 체형이 보장되지는 않아요.")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                        if supportsGeneration {
+                            Text("참고 이미지는 외형을 안내하는 데 사용돼요. 완전히 같은 얼굴이나 체형이 보장되지는 않아요.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
                 .padding(24)
@@ -95,20 +93,26 @@ struct CharacterSetupView: View {
             .background(ReelStyle.paper)
             .navigationTitle(editingCharacterID == nil ? "나의 주인공" : "주인공 편집")
             .safeAreaInset(edge: .top) { ReelErrorBanner(store: store) }
+            .safeAreaInset(edge: .bottom) {
+                if let draft = store.characterDraft(for: editingCharacterID) {
+                    Button(editingCharacterID == nil ? "이 주인공으로 시작하기" : "변경사항 저장", systemImage: "checkmark") {
+                        store.perform {
+                            try store.confirmCharacter(characterID: editingCharacterID)
+                            dismiss()
+                        }
+                    }
+                    .buttonStyle(ReelButtonStyle())
+                    .disabled((draft.candidate == nil && draft.baseImageFile == nil) || !store.importingReferences.isEmpty)
+                    .accessibilityIdentifier(editingCharacterID == nil ? "character-save" : "character-save-toolbar")
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 12)
+                    .frame(maxWidth: 650)
+                    .frame(maxWidth: .infinity)
+                    .background(ReelStyle.paper)
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("닫기") { confirmingExit = true } }
-                if let editingCharacterID {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("변경사항 저장") {
-                            store.perform {
-                                try store.confirmCharacter(characterID: editingCharacterID)
-                                dismiss()
-                            }
-                        }
-                        .disabled(!store.importingReferences.isEmpty)
-                        .accessibilityIdentifier("character-save-toolbar")
-                    }
-                }
             }
             .confirmInteractiveExit { confirmingExit = true }
             .alert(editingCharacterID == nil ? "주인공 만들기를 나갈까요?" : "주인공 편집을 나갈까요?", isPresented: $confirmingExit) {
@@ -171,7 +175,6 @@ struct CharacterProfileFields: View {
     @Binding var profile: CharacterProfile
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            ReelField(title: "주인공의 이름", placeholder: "어떻게 부를까요?", text: $profile.name, identifier: "character-name")
             ReelField(title: "머리와 헤어스타일", placeholder: "예: 검은색 단발", text: $profile.hair)
             ReelField(title: "기억할 만한 특징", placeholder: "예: 둥근 안경, 주근깨", text: $profile.accessories)
             ReelField(title: "기본 의상", placeholder: "예: 크림색 니트와 청바지", text: $profile.outfit)
@@ -187,7 +190,7 @@ struct CharacterProfileFields: View {
                 .padding(.top, 16)
             }
             .padding(16)
-            .background(.white, in: RoundedRectangle(cornerRadius: 16))
+            .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 16))
         }
     }
 }
@@ -254,7 +257,7 @@ private struct ReferencePhotoSlot: View {
             Spacer(minLength: 0)
         }
         .padding(14)
-        .background(.white, in: RoundedRectangle(cornerRadius: 18))
+        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 18))
         .accessibilityIdentifier("reference-\(angle.rawValue)")
         .fileImporter(isPresented: $importing, allowedContentTypes: [.image]) { result in
             if case .success(let url) = result {

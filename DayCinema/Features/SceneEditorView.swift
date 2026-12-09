@@ -21,7 +21,7 @@ struct SceneEditorView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
+            ScrollView(showsIndicators: false) {
                 if let diary = store.diary(diaryID), let scene = diary.scenes.first(where: { $0.id == sceneID }) {
                     VStack(alignment: .leading, spacing: 24) {
                         ReelImage(url: (scene.candidate ?? scene.image).map { store.imageURL($0.filename) })
@@ -33,7 +33,9 @@ struct SceneEditorView: View {
                                 .buttonStyle(ReelButtonStyle())
                         }
                         if diary.needsImageUpdate(scene) {
-                            Text("장면 설명이 바뀌었어요. 새 이미지를 만들거나 기존 이미지로 기록을 이어갈 수 있어요.")
+                            Text(supportsGeneration
+                                ? "장면 설명이 바뀌었어요. 새 이미지를 만들거나 기존 이미지로 기록을 이어갈 수 있어요."
+                                : "장면 설명이 바뀌었어요. 기존 이미지로 기록을 이어가거나 이미지를 직접 선택할 수 있어요.")
                                 .font(.footnote)
                                 .foregroundStyle(ReelStyle.amber)
                         }
@@ -151,14 +153,14 @@ private struct SceneContentFields: View {
                 .padding(.top, 16)
             }
             .padding(16)
-            .background(.white, in: RoundedRectangle(cornerRadius: 16))
+            .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 16))
             ReelSectionHeading(eyebrow: "ON THE SCREEN", title: "상영할 때는 이렇게")
             ReelField(title: "화면 자막", placeholder: "예: 잠깐 쉬어가도 괜찮았다", text: $content.caption, multiline: true)
             Stepper(value: $content.duration, in: 3...12, step: 1) {
                 Text("장면 재생 시간 · \(Int(content.duration))초")
             }
             .padding(16)
-            .background(.white, in: RoundedRectangle(cornerRadius: 16))
+            .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 16))
             Text("자막과 재생 시간만 바꿀 때는 이미지를 다시 만들지 않아도 돼요.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
@@ -173,7 +175,7 @@ private struct SceneImageReview: View {
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         NavigationStack {
-            ScrollView {
+            ScrollView(showsIndicators: false) {
                 if let diary = store.diary(diaryID), let scene = diary.scenes.first(where: { $0.id == sceneID }),
                     let candidate = scene.candidate
                 {

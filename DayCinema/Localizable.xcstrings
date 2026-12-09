@@ -164,6 +164,7 @@
       }
     },
     "%@ · %lld/%lld 장면" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -199,6 +200,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ · 場景：%lld/%lld"
+          }
+        }
+      }
+    },
+    "%@ · %lld장면" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld scenes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld escenas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lldシーン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld장면"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld个场景"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld個場景"
           }
         }
       }
@@ -5316,6 +5357,46 @@
         }
       }
     },
+    "사진이나 파일을 선택해 주인공을 만들 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a photo or file to create your character."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una foto o un archivo para crear tu personaje."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真やファイルを選んで主人公を作れます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진이나 파일을 선택해 주인공을 만들 수 있어요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择照片或文件来创建主角。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇照片或檔案來建立主角。"
+          }
+        }
+      }
+    },
     "삭제" : {
       "localizations" : {
         "en" : {
@@ -6319,6 +6400,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設置與生成時不同，請重新創建圖片。"
+          }
+        }
+      }
+    },
+    "선택 안 됨" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not selected"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No seleccionado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택 안 됨"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未选择"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未選取"
+          }
+        }
+      }
+    },
+    "선택됨" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleccionado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택됨"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已选择"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已選取"
           }
         }
       }
@@ -9135,6 +9296,7 @@
       }
     },
     "이 기기에서는 이미지 생성이 준비되지 않았어요. 글로 하루를 기록하거나 이미지를 직접 선택해 사용할 수 있어요." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -12025,6 +12187,46 @@
         }
       }
     },
+    "장면 설명이 바뀌었어요. 기존 이미지로 기록을 이어가거나 이미지를 직접 선택할 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The scene description has changed. You can keep the existing image or choose another one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La descripción de la escena ha cambiado. Puedes conservar la imagen o elegir otra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シーンの説明が変わりました。現在の画像を使うか、別の画像を選べます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "장면 설명이 바뀌었어요. 기존 이미지로 기록을 이어가거나 이미지를 직접 선택할 수 있어요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "场景描述已更改。你可以保留现有图片或选择其他图片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場景描述已更改。你可以保留現有圖片或選擇其他圖片。"
+          }
+        }
+      }
+    },
     "장면 설명이 바뀌었어요. 새 이미지를 만들거나 기존 이미지로 기록을 이어갈 수 있어요." : {
       "localizations" : {
         "en" : {
@@ -13075,6 +13277,7 @@
     },
     "주인공 더보기" : {
       "comment" : "Character editing and per-scene outfit selection.",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -14286,6 +14489,7 @@
     },
     "캐릭터를 누르면 편집할 수 있어요. 더보기 메뉴에서 새 일기의 기본 주인공을 설정할 수 있어요." : {
       "comment" : "Character editing and per-scene outfit selection.",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -14321,6 +14525,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "點按角色即可編輯。透過選項選單可設定新日記的預設主角。"
+          }
+        }
+      }
+    },
+    "캐릭터를 누르면 편집할 수 있어요. 체크박스로 새 일기의 기본 주인공을 선택해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a character to edit. Use the checkbox to choose the default for new diaries."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca un personaje para editarlo. Usa la casilla para elegir el predeterminado para nuevos diarios."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャラクターをタップして編集できます。チェックボックスで新しい日記の主人公を選んでください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "캐릭터를 누르면 편집할 수 있어요. 체크박스로 새 일기의 기본 주인공을 선택해 주세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击角色进行编辑。使用复选框选择新日记的默认主角。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選角色進行編輯。使用核取方塊選擇新日記的預設主角。"
           }
         }
       }
@@ -15047,6 +15291,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "當前結果將從頁面清除，請先導出需要的結果。"
+          }
+        }
+      }
+    },
+    "현재 기기 환경에서는 이미지 생성을 지원하지 않아 사용할 수 없어요. 글로 하루를 기록하거나 이미지를 직접 선택해 사용할 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image generation is not supported in the current device environment. You can still write about your day or choose an image directly."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La generación de imágenes no es compatible con el entorno actual del dispositivo. Puedes escribir sobre tu día o elegir una imagen directamente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在のデバイス環境では画像生成に対応していないため、利用できません。文章で記録するか、画像を直接選択できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현재 기기 환경에서는 이미지 생성을 지원하지 않아 사용할 수 없어요. 글로 하루를 기록하거나 이미지를 직접 선택해 사용할 수 있어요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前设备环境不支持图像生成。你仍可以用文字记录一天，或直接选择图片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前的裝置環境不支援影像生成。你仍可用文字記錄一天，或直接選擇圖片。"
           }
         }
       }

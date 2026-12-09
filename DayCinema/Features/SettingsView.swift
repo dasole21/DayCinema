@@ -19,19 +19,22 @@ struct SettingsView: View {
                             } label: {
                                 CharacterChoiceRow(
                                     character: character, directory: store.imagesDirectory,
-                                    selected: store.library.character?.id == character.id)
+                                    selected: false)
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("edit-character-\(character.id)")
-                            Menu {
-                                Button("새 일기의 기본 주인공으로 설정", systemImage: "checkmark.circle") {
-                                    store.perform { try store.setDefaultCharacter(character.id) }
-                                }
+                            Button {
+                                store.perform { try store.setDefaultCharacter(character.id) }
                             } label: {
-                                Image(systemName: "ellipsis")
+                                Image(systemName: store.library.character?.id == character.id ? "checkmark.circle.fill" : "circle")
+                                    .font(.title3)
+                                    .foregroundStyle(store.library.character?.id == character.id ? ReelStyle.accent : ReelStyle.ink)
                                     .frame(width: 44, height: 44)
                             }
-                            .accessibilityLabel("주인공 더보기")
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel("새 일기의 기본 주인공으로 설정")
+                            .accessibilityValue(store.library.character?.id == character.id ? Text("선택됨") : Text("선택 안 됨"))
+                            .accessibilityIdentifier("default-character-\(character.id)")
                         }
                     }
                     Button(store.library.characterDraft == nil ? "새 캐릭터 만들기" : "캐릭터 만들기 이어서 하기") {
@@ -40,7 +43,7 @@ struct SettingsView: View {
                             characterSetup = true
                         }
                     }
-                    Text("캐릭터를 누르면 편집할 수 있어요. 더보기 메뉴에서 새 일기의 기본 주인공을 설정할 수 있어요.")
+                    Text("캐릭터를 누르면 편집할 수 있어요. 체크박스로 새 일기의 기본 주인공을 선택해 주세요.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -78,8 +81,9 @@ struct SettingsView: View {
             }
             .scrollContentBackground(.hidden)
             .background(ReelStyle.paper)
-            .listRowBackground(Color.white)
+            .listRowBackground(ReelStyle.surface)
             .tint(ReelStyle.accent)
+            .scrollIndicators(.hidden)
             .navigationTitle("설정")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("완료") { dismiss() } } }
             .sheet(isPresented: $characterSetup) { CharacterSetupView(store: store) }
