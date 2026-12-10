@@ -42,14 +42,14 @@ Debug에서 실제 앱 ID로 UMP를 검증할 때는 Debug의 `ADMOB_APP_ID`만 
 - 실제 계정 ID, 메시지 게시, 지역별 동의/거부·설정 변경, 광고 로드 실패, 회전, App Store 개인정보 보고서를 배포 전 확인합니다. 이번 소스 작업만으로 계정 승인을 확인하거나 웹 설정을 완료하지는 않습니다.
 
 ## 이번 작업에서 확인한 결과
-+
-+- iOS Debug·Release 빌드 성공, Mac Release 아카이브 성공.
-+- 기존 테스트와 광고 설정 테스트를 포함하여 단위 테스트 89개 통과.
-+- iPhone·iPad 시뮬레이터에서 실제 Google 테스트 배너 표시, 세로·가로의 화면 내 배치, 기록하기·편집 진입·이탈·설정 동작 확인. UI 검증은 초기 크기 측정이 끝난 뒤 화면 내 배치를 검사합니다.
-+- Release의 빈 앱 ID로 발생하던 `GADInvalidInitializationException`을 재현했습니다. 기본값을 유효한 예제 앱 ID로 수정한 뒤 Release 앱이 정상 실행되고 20초 이상 유지되는 것을 확인했습니다. Release의 광고 요청 차단은 유지됩니다.
-+- 실제 계정 ID·지역별 동의 양식·실광고 및 App Store 서버 업로드 검증은 수행하지 않았습니다.
-+
-+## Mac 업로드 오류 수정
+
+- iOS Debug·Release 빌드 성공, Mac Release 아카이브 성공.
+- 기존 테스트와 광고 설정 테스트를 포함하여 단위 테스트 89개 통과.
+- iPhone·iPad 시뮬레이터에서 실제 Google 테스트 배너 표시, 세로·가로의 화면 내 배치, 기록하기·편집 진입·이탈·설정 동작 확인. UI 검증은 초기 크기 측정이 끝난 뒤 화면 내 배치를 검사합니다.
+- Release의 빈 앱 ID로 발생하던 `GADInvalidInitializationException`을 재현했습니다. 기본값을 유효한 예제 앱 ID로 수정한 뒤 Release 앱이 정상 실행되고 20초 이상 유지되는 것을 확인했습니다. Release의 광고 요청 차단은 유지됩니다.
+- 실제 계정 ID·지역별 동의 양식·실광고 및 App Store 서버 업로드 검증은 수행하지 않았습니다.
+
+## Mac 업로드 오류 수정
 
 - 앱 카테고리: `public.app-category.lifestyle`.
 - `Configuration/macOS-Info.plist`의 `CFBundleIconFile`은 `DayCinemaMac`을 지정합니다.

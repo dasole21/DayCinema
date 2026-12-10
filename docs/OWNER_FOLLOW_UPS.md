@@ -79,3 +79,37 @@ StoreKit 통합 단위 테스트는 scheme을 `DayCinema-Purchases`, 선택 대�
 Mac 업로드 오류의 앱 카테고리와 ICNS(1024px 포함)는 수정되었습니다. 이전 Archive는 바뀌지 않으므로 새 Archive로 업로드합니다. App Store 서버에서 재업로드/검증에 통과했는지는 아직 운영자 확인이 필요합니다.
 
 공식 근거: [인앱결제 구성](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases/), [인앱결제 제출](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/), [구매 복원](https://developer.apple.com/documentation/storekit/appstore/sync()), [현재 구매 권한](https://developer.apple.com/documentation/storekit/transaction/currententitlements), [Google 광고 설치](https://developers.google.com/admob/ios/quick-start).
+
+
+## 7. 광고·상품 판매 출시 설정 재점검 (2026-12-10)
+
+### 저장소에서 확인한 현재 상태
+
+- Release `ADMOB_APP_ID`는 Google 예제 값 `ca-app-pub-3940256099942544~1458002511`, `ADMOB_BANNER_UNIT_ID`는 빈 문자열입니다. 실제 운영 광고 초기화·요청은 아직 차단됩니다. 두 실제 ID 반영 후 새 Archive가 필요합니다.
+- 구매 상품 ID는 `com.kangdasol.daycinema.removeads`, 선택한 미국 가격과 로컬 테스트 값은 $1.99입니다. App Store Connect의 실제 상품·가격·심사 승인 완료는 저장소만으로 확인할 수 없습니다.
+- 설정의 공개 개인정보 처리방침 링크는 Notion 주소를 사용합니다. 비로그인 상태에서 열리는지와 광고 SDK·구매 처리 안내가 실제 공개 문서에 반영됐는지 운영자가 확인해야 합니다. 저장소 초안 수정은 Notion을 갱신하지 않습니다.
+- GoogleMobileAds 13.13.0의 배포 SDK privacy manifest를 확인했습니다. 대략적 위치, 기기 ID, 광고 데이터, 제품 상호작용, 충돌·성능·기타 진단 데이터 선언이 있으며 기기 ID 선언에는 추적 용도가 포함됩니다. 이 선언만으로 실제 운영 앱의 최종 데이터 처리 여부를 단정하거나 App Store 답변을 자동 확정하지 않습니다.
+- 앱에 ATT 권한 요청은 구현하지 않았습니다. UMP 동의와 ATT는 별개입니다. 추적 여부·IDFA 사용 등 최종 광고 운영 방식을 먼저 정하고, 추적이 필요한 구성이라면 웹 설정뿐 아니라 ATT 등 앱 구현도 검토해야 합니다.
+
+### App Store Connect 추가 입력·확인
+
+- [ ] 비즈니스: 유료 앱 계약 유효, Apple에서 요구하는 세금 정보와 은행/예금주 정보 완료. 앱 자체 가격은 무료, 광고 영구 제거만 비소모성 유료 상품으로 유지.
+- [ ] 상품 상세: 정확한 상품 ID·비소모성 유형·미국 $1.99·국가별 가격/판매 지역·세금 카테고리 확인. `App Store 현지화`에 최소 한 언어의 표시 이름과 설명을 추가하고 상품 페이지 저장. 앱 내 번역/식별 정보/심사 메모는 상품 현지화를 대체하지 않음.
+- [ ] 심사 제출: 심사용 캡처와 설명을 등록하고, 첫 비소모성 상품은 광고 제거 기능이 포함된 iOS 앱 버전 및 해당 업로드 빌드와 함께 제출. TestFlight 업로드만으로 심사 제출 항목에 앱 버전이 자동 추가되지는 않음.
+- [ ] 앱 개인정보: Google 광고 SDK를 활성화할 실제 배포에 맞춰 수집 항목·용도·사용자 연결·추적 여부를 검토. 기존 ‘데이터 수집하지 않음’ 답변을 그대로 사용하지 않음. `docs/app-store-privacy-review-ko.md`와 Google 공개 자료, 최종 Archive 개인정보 보고서 대조.
+- [ ] 개인정보 처리방침 URL: 비로그인 접근 확인, 운영자 연락처·Google 광고 데이터 처리·이용자 선택·StoreKit 구매 안내 반영.
+- [ ] 앱 정보/연령 등급: 광고 포함 등 관련 설문 답변을 실제 앱과 일치하도록 갱신.
+- [ ] EU에도 배포하는 경우: DSA 거래자 상태 신고 확인. 거래자에 해당하면 Apple이 요구하는 공개 주소·전화번호·이메일 및 검증 완료. 거래자 여부는 운영자가 실제 사업·배포 상황을 기준으로 결정.
+- [ ] 선택 사항: 자격에 해당한다면 App Store Small Business Program 신청·승인 여부 확인. 가입 완료를 확인하기 전에는 낮은 수수료율 적용을 전제하지 않음.
+
+### AdMob 추가 입력·확인
+
+- [ ] AdMob 앱: iOS DayCinema 등록, 번들 ID 확인, 공개된 App Store 항목과 연결. 미출시 앱으로 등록했으면 공개 후 스토어 연결 확인.
+- [ ] 광고 단위: 보관함 하단용 배너 생성. 앱 ID(`~`)와 광고 단위 ID(`/`)를 구분하여 Release 설정에 반영.
+- [ ] 개인정보 보호 및 메시지: 공개 처리방침 URL과 대상 지역/이용자 정책에 맞는 메시지를 구성·게시. 국가별 동의·거부·설정 재열기 동작 검증.
+- [ ] 개발자 사이트: AdMob의 계정별 판매자 행을 사이트 루트 `/app-ads.txt`에 게시. App Store 마케팅 URL에서 그 개발자 사이트를 연결. 앱용 API 서버는 필요하지 않으며 공개 정적 사이트로도 파일 게시 가능. Notion 처리방침 URL 등록만으로 app-ads.txt 설정이 완료되는 것은 아님.
+- [ ] 앱 확인/준비 상태: app-ads.txt 검증 및 app readiness 심사 승인 상태 확인. 계정/정책 센터에 광고 게재 제한이나 미처리 항목이 없는지 확인.
+- [ ] 지급: AdMob에서 요구하는 지급 프로필·본인 확인·세금·은행 정보 및 표시되는 추가 확인 완료. Apple 정산 정보와 Google 정산 정보는 별개로 관리.
+- [ ] 배포 전 실제 설정 검증: 일반 DayCinema 빌드의 TestFlight에서 운영 상품 조회/구매/복원 확인. 승인된 테스트 기기/테스트 광고로 미구매→구매→복원/재실행 후 광고 차단 및 권한 취소 처리 확인. 웹 설정 완료만으로 이 검증을 완료 처리하지 않음.
+
+공식 확인 자료: [Apple 인앱결제 설정](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases/), [첫 인앱결제 심사](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase), [연령 등급](https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating), [EU 거래자 정보](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements), [Google SDK 데이터 공개](https://developers.google.com/admob/ios/privacy/data-disclosure), [UMP 설정](https://developers.google.com/admob/ios/privacy), [app-ads.txt](https://developers.google.com/admob/ios/app-ads), [AdMob 앱 확인](https://support.google.com/admob/answer/14538460), [AdMob 앱 준비 심사](https://support.google.com/admob/answer/10564477).
