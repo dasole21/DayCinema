@@ -37,3 +37,21 @@ xcodebuild -project DayCinema.xcodeproj -scheme DayCinema \
 Apple 자료:
 - https://developer.apple.com/news/?id=dz9wvq0r
 - https://developer.apple.com/documentation/imageplayground/imageplaygroundviewcontroller/sourceimage
+
+## ATT 네이티브 알림과 거부 후 이용 확인
+
+`TrackingAuthorizationUITests`는 네트워크를 사용하는 선택 실행 UI 테스트입니다. 추적 권한을 아직 선택하지 않은 **새 전용 iOS 시뮬레이터**의 UUID로 아래 명령을 실행합니다. 기존 기기를 재사용하면 시스템이 알림을 다시 표시하지 않을 수 있습니다.
+
+```sh
+TEST_RUNNER_DAYCINEMA_VERIFY_ATT=1 xcodebuild \
+  -project DayCinema.xcodeproj -scheme DayCinema-UI \
+  -configuration Debug \
+  -destination 'platform=iOS Simulator,id=<새 전용 시뮬레이터 UUID>' \
+  -only-testing:DayCinemaUITests/TrackingAuthorizationUITests \
+  ADMOB_APP_ID='ca-app-pub-3940256099942544~1458002511' \
+  CODE_SIGNING_ALLOWED=NO test
+```
+
+App ID는 이 빌드 명령에서만 Google 공식 샘플 값으로 덮어쓰며 프로젝트의 운영 ID를 수정하지 않습니다. 앱은 임시 일기 저장소와 Debug 테스트 광고를 사용합니다. Google UMP 샘플 사전 안내가 표시되면 `Continue`를 누른 다음, 한국어 시스템 ATT 문구를 확인하고 추적을 거부합니다. 이어서 보관함·일기 작성·설정 이동을 확인하고 스크린샷과 UI 계층을 테스트 결과에 남깁니다.
+
+광고 수신 여부는 로그와 화면을 별도로 확인해야 합니다. 이 UI 테스트 자체가 광고 요청의 실제 서버 처리나 맞춤형 광고 분류를 증명하지는 않습니다. 일반 테스트 실행에서는 이 테스트를 건너뜁니다. 검증 후 생성한 전용 시뮬레이터를 정리해 주세요.
