@@ -47,6 +47,9 @@ struct SettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                #if os(iOS)
+                AdRemovalSection()
+                #endif
                 Section("이 기기의 기록") {
                     LabeledContent("보관한 일기") {
                         Text(store.diaryIndex.count, format: .number.locale(AppLanguage.locale))
