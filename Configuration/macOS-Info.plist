@@ -4,7 +4,5 @@
 <dict>
 	<key>CFBundleIconFile</key>
 	<string>DayCinemaMac</string>
-	<key>LSApplicationCategoryType</key>
-	<string>public.app-category.lifestyle</string>
 </dict>
 </plist>
