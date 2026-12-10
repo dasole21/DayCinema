@@ -366,6 +366,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphone*]" = AppIcon;
+				"INFOPLIST_FILE[sdk=macosx*]" = "Configuration/macOS-Info.plist";
+				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.lifestyle";
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphone*]" = DayCinemaMac.icns;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "DayCinema/DayCinema-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
@@ -411,6 +414,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphone*]" = AppIcon;
+				"INFOPLIST_FILE[sdk=macosx*]" = "Configuration/macOS-Info.plist";
+				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.lifestyle";
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphone*]" = DayCinemaMac.icns;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "DayCinema/DayCinema-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
