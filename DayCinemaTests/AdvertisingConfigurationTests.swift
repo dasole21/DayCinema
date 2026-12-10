@@ -5,7 +5,7 @@ import Testing
 struct AdvertisingConfigurationTests {
     @Test("배포 설정의 누락·잘못된 ID와 테스트 앱 ID로는 초기화하지 않음")
     func invalidProductionConfiguration() {
-        for appID in [nil, "", "$(ADMOB_APP_ID)", "ca-app-pub-123/456", AdvertisingConfiguration.sampleAppID] {
+        for appID in [nil, "", "$(ADMOB_APP_ID)", "ca-app-pub-7771687908708101/7038746017", AdvertisingConfiguration.sampleAppID] {
             #expect(!AdvertisingConfiguration.permitsInitialization(
                 appID: appID, allowsSampleID: false, isTesting: false))
         }

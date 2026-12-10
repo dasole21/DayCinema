@@ -387,8 +387,8 @@
 		000000000000000111000000 /* Debug configuration for PBXNativeTarget "DayCinema" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
-				ADMOB_BANNER_UNIT_ID = "";
+				ADMOB_APP_ID = "ca-app-pub-7771687908708101~3923955522";
+				ADMOB_BANNER_UNIT_ID = "ca-app-pub-7771687908708101/7038746017";
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphone*]" = AppIcon;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "DayCinema/DayCinema-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
@@ -439,8 +439,8 @@
 		000000000000000112000000 /* Release configuration for PBXNativeTarget "DayCinema" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
-				ADMOB_BANNER_UNIT_ID = "";
+				ADMOB_APP_ID = "ca-app-pub-7771687908708101~3923955522";
+				ADMOB_BANNER_UNIT_ID = "ca-app-pub-7771687908708101/7038746017";
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphone*]" = AppIcon;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "DayCinema/DayCinema-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
