@@ -17,13 +17,16 @@ enum ReelStyle {
 
 struct ReelButtonStyle: ButtonStyle {
     var secondary = false
+    @Environment(\.isEnabled) private var isEnabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.body.weight(.semibold))
             .frame(maxWidth: .infinity, minHeight: 52)
             .foregroundStyle(secondary ? ReelStyle.ink : .white)
             .background(secondary ? ReelStyle.soft : ReelStyle.action, in: RoundedRectangle(cornerRadius: 14))
-            .opacity(configuration.isPressed ? 0.75 : 1)
+            .contentShape(Rectangle())
+            .saturation(isEnabled ? 1 : 0)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.45)
     }
 }
 
@@ -114,7 +117,7 @@ struct SceneStatusLabel: View {
             scene.candidate != nil
                 ? "새 이미지 확인"
                 : needsUpdate
-                    ? "이미지 업데이트 필요" : scene.image != nil ? "상영 준비 완료" : scene.content.isReady ? "이미지 만들기" : "작성 중"
+                    ? "이미지 업데이트 필요" : scene.image != nil ? "상영 준비 완료" : scene.content.isReady ? "장면 설명 입력됨" : "작성 중"
         )
         .font(.caption.weight(.medium))
         .foregroundStyle(needsUpdate ? ReelStyle.amber : ReelStyle.accent)

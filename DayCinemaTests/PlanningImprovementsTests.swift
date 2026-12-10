@@ -5,6 +5,35 @@ import Testing
 @Suite("기획 개선: 상속·완료 확인·녹음 구간")
 @MainActor
 struct PlanningImprovementsTests {
+    @Test("완료에는 실제 기록 내용이 필요하며 제목 없이 글·이미지·녹음으로 완료할 수 있다")
+    func completionRequiresContent() {
+        var diary = DiaryRecord(character: nil)
+        #expect(!diary.hasEntryContent)
+        diary.title = "  "
+        diary.summary = "\n "
+        diary.scenes[0].content.action = "\t "
+        #expect(!diary.hasEntryContent)
+        diary.summary = "기억하고 싶은 하루"
+        #expect(diary.hasEntryContent)
+        diary.summary = ""
+        diary.title = "하루"
+        #expect(diary.hasEntryContent)
+        diary.title = ""
+        diary.scenes[0].content.action = "산책"
+        #expect(diary.hasEntryContent)
+        diary.scenes[0].content.action = ""
+        diary.scenes[0].narration = SceneNarration(filename: "voice.m4a", duration: 2)
+        #expect(diary.hasEntryContent)
+        diary.scenes[0].narration = nil
+        let image = GeneratedSceneImage(
+            filename: "photo.png", input: ImageGenerationInput(concepts: [], sourceFile: nil), origin: .uploaded)
+        diary.scenes[0].image = image
+        #expect(diary.hasEntryContent)
+        diary.scenes[0].image = nil
+        diary.scenes[0].candidate = image
+        #expect(diary.hasEntryContent)
+    }
+
     @Test("새 일기는 장면 하나로 시작한다")
     func newDiaryStartsWithOneScene() {
         let diary = DiaryRecord(character: nil)

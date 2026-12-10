@@ -46,7 +46,14 @@ struct DiaryEditorView: View {
                             reviewingCompletion = true
                         }
                         .buttonStyle(ReelButtonStyle())
+                        .disabled(!diary.hasEntryContent)
                         .accessibilityIdentifier("review-diary")
+                        if !diary.hasEntryContent {
+                            Text("내용을 적거나 이미지·녹음을 추가하면 기록을 완료할 수 있어요.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .accessibilityIdentifier("diary-completion-help")
+                        }
                     }
                     .padding(24)
                     .frame(maxWidth: 760)

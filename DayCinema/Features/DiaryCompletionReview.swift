@@ -56,6 +56,7 @@ struct DiaryCompletionReview: View {
                             }
                         }
                         .buttonStyle(ReelButtonStyle())
+                        .disabled(!diary.hasEntryContent)
                         .accessibilityIdentifier("complete-diary")
                         Text("완료해도 나중에 장면과 이미지를 수정할 수 있어요.")
                             .font(.caption)
