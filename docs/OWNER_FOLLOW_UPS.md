@@ -17,14 +17,14 @@
 
 ## 2. 광고 제거 인앱결제 설정 — 미완료
 
-**선택한 판매 가격: 미국 기준 $1.99, 광고 영구 제거 1회 구매(2026-12-10 사용자 결정).** App Store Connect에서 실제 가격 설정이 완료됐는지는 별도 확인이 필요합니다. 한국 등 다른 국가의 가격은 App Store Connect 가격표에서 확인합니다. 로컬 테스트용 원본 설정의 4.99와 운영 판매 가격을 혼동하지 않습니다.
+**선택한 판매 가격: 미국 기준 $1.99, 광고 영구 제거 1회 구매(2026-12-10 사용자 결정).** App Store Connect에서 실제 가격 설정이 완료됐는지는 별도 확인이 필요합니다. 한국 등 다른 국가의 가격은 App Store Connect 가격표에서 확인합니다. 로컬 StoreKit 테스트 가격도 $1.99로 맞췄습니다. 로컬 설정 변경은 App Store Connect의 운영 가격에 자동 반영되지 않습니다.
 
 심사용 영문 캡처: [DayCinema_AdRemoval_Review_en-US.png](../output/design/DayCinema_AdRemoval_Review_en-US.png). iPhone 시뮬레이터의 로컬 StoreKit $1.99 상품 화면을 실제 캡처한 1206×2622 원본 PNG입니다. 운영 상품 조회나 가격 설정 완료를 증명하는 자료는 아닙니다.
 
 - [ ] App Store Connect **비즈니스**에서 Paid Apps Agreement 수락 및 세금·은행 정보 확인. 앱 자체는 무료로 두고 광고 제거 상품만 유료로 설정합니다.
 - [ ] DayCinema 앱의 **수익화 → 앱 내 구입**에서 **비소모성(Non-Consumable)** 상품 생성.
 - [ ] 상품 ID를 **`com.kangdasol.daycinema.removeads`**로 등록. 코드 `AdRemovalStore.productID` 및 로컬 StoreKit 설정과 정확히 일치해야 합니다.
-- [ ] 참조 이름(예: DayCinema Remove Ads), 판매 국가·지역, 세금 카테고리, 실제 판매 가격 확정. `Configuration/DayCinema.storekit`의 4.99는 로컬 테스트 값이며 판매 가격 제안이나 운영 설정이 아닙니다.
+- [ ] 참조 이름(예: DayCinema Remove Ads), 판매 국가·지역, 세금 카테고리, 실제 판매 가격 확정. `Configuration/DayCinema.storekit`의 1.99는 선택한 미국 가격과 맞춘 로컬 테스트 값입니다. App Store Connect에서도 별도로 $1.99를 설정해야 합니다.
 - [ ] 상품 표시 이름·설명 등록(영어·한국어·스페인어·일본어·중국어 간체·번체). 예: “광고 제거” / “한 번 구매하고 광고 없이 하루를 기록하세요.”
 - [ ] 가족 공유 허용 여부 결정. 현재 로컬 테스트 상품은 가족 공유를 켜지 않았으며, 운영 설정은 아직 확정하지 않았습니다.
 - [ ] 심사 정보에 설정의 광고 제거 화면 스크린샷과 동작 설명 등록. Mac은 광고가 없으므로 Mac에 광고 제거 판매 UI를 제공하지 않는다는 점도 필요한 경우 안내.

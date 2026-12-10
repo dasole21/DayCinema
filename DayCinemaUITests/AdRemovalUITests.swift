@@ -33,7 +33,7 @@ final class AdRemovalUITests: XCTestCase {
         launchSettings()
         let purchase = app.buttons["purchase-ad-removal"]
         waitForEnabled(purchase)
-        XCTAssertTrue(purchase.label.contains("4.99"))
+        XCTAssertTrue(purchase.label.contains("1.99"))
         capture("Purchase-Available")
         purchase.tap()
         let purchased = app.descendants(matching: .any).matching(identifier: "ad-removal-purchased").firstMatch
