@@ -15122,6 +15122,132 @@
           }
         }
       }
+    },
+    "오늘의 제목 (선택)" : {
+      "comment" : "Day Entry: input order and optional fields.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's title (optional)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Título del día (opcional)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のタイトル（任意）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘의 제목 (선택)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日标题（可选）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日標題（選填）"
+          }
+        }
+      }
+    },
+    "보관함의 일기 본문과 상영이 끝난 뒤 엔딩 화면에 표시돼요. 이미지 생성에는 사용되지 않아요." : {
+      "comment" : "Day Entry: input order and optional fields.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shown in your diary in the library and on the ending screen after playback. It is not used to generate images."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se muestra en el texto del diario en tu biblioteca y en la pantalla final de la reproducción. No se usa para generar imágenes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリの日記本文と上映後のエンディング画面に表示されます。画像生成には使われません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함의 일기 본문과 상영이 끝난 뒤 엔딩 화면에 표시돼요. 이미지 생성에는 사용되지 않아요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示在资料库的日记正文和播放结束后的片尾画面中，不用于生成图片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示在資料庫的日記內文與播放結束後的片尾畫面中，不用於生成圖片。"
+          }
+        }
+      }
+    },
+    "사진은 주인공을 선택하지 않아도 사용할 수 있어요." : {
+      "comment" : "Day Entry: input order and optional fields.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can use photos without choosing a main character."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes usar fotos sin elegir un protagonista."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主人公を選ばなくても写真を使えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진은 주인공을 선택하지 않아도 사용할 수 있어요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不选择主角也可以使用照片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不選擇主角也可以使用照片。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

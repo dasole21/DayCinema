@@ -20,27 +20,10 @@ struct DiaryEditorView: View {
             ScrollView(showsIndicators: false) {
                 if let diary = store.diary(diaryID) {
                     VStack(alignment: .leading, spacing: 26) {
-                        ReelSectionHeading(eyebrow: "TODAY'S REEL", title: "오늘은 어떤 장면이었나요?")
-                        Button {
-                            selectingCharacter = true
-                        } label: {
-                            HStack {
-                                Label(
-                                    diary.character?.displayName ?? String(localized: "기본 주인공 선택"),
-                                    systemImage: "person.crop.circle")
-                                Spacer()
-                                Image(systemName: "chevron.down")
-                            }
-                            .padding(16)
-                            .background(ReelStyle.soft, in: RoundedRectangle(cornerRadius: 16))
-                        }
-                        .buttonStyle(.plain)
-                        Text("장면에서 별도 선택하지 않으면 이 주인공을 사용해요.")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        DiaryDateField(store: store, diaryID: diaryID)
                         SceneCarousel(
                             store: store, diary: diary, select: { selection = DiaryRoute(id: $0) },
-                            reorder: { reordering = true }, delete: { deletingScene = DiaryRoute(id: $0) })
+                            chooseCharacter: { selectingCharacter = true }, reorder: { reordering = true }, delete: { deletingScene = DiaryRoute(id: $0) })
                         Button("장면 추가", systemImage: "plus") {
                             store.perform { selection = DiaryRoute(id: try store.addScene(to: diaryID)) }
                         }
@@ -74,6 +57,9 @@ struct DiaryEditorView: View {
             .frame(maxWidth: .infinity)
             .background(ReelStyle.paper)
             .navigationTitle("하루 기록")
+#if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+#endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("닫기") { confirmingExit = true } }
             }
@@ -148,6 +134,7 @@ private struct SceneCarousel: View {
     let store: DayCinemaStore
     let diary: DiaryRecord
     let select: (UUID) -> Void
+    let chooseCharacter: () -> Void
     let reorder: () -> Void
     let delete: (UUID) -> Void
     var body: some View {
@@ -161,6 +148,28 @@ private struct SceneCarousel: View {
                 Spacer()
                 Button("순서", systemImage: "arrow.up.arrow.down", action: reorder)
                     .font(.subheadline)
+            }
+            HStack {
+                Button(action: chooseCharacter) {
+                    HStack(spacing: 6) {
+                        Label(
+                            diary.character?.displayName ?? String(localized: "기본 주인공 선택"),
+                            systemImage: "person.crop.circle")
+                        .lineLimit(1)
+                        Image(systemName: "chevron.down")
+                            .font(.caption2)
+                    }
+                    .font(.subheadline)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 44)
+                    .background(ReelStyle.soft, in: Capsule())
+                    .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("기본 주인공 선택")
+                .accessibilityValue(diary.character?.displayName ?? String(localized: "선택 안 됨"))
+                .accessibilityIdentifier("diary-character")
+                Spacer(minLength: 0)
             }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 14) {
@@ -192,6 +201,9 @@ private struct SceneCarousel: View {
             .scrollIndicators(.hidden)
             .accessibilityIdentifier("scene-carousel")
             Text("카드를 길게 눌러 좌우로 옮기면 순서가 바뀌어요. 눌러서 수정할 수도 있어요.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Text("사진은 주인공을 선택하지 않아도 사용할 수 있어요.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -256,6 +268,30 @@ private struct SceneThumbnail: View {
     }
 }
 
+private struct DiaryDateField: View {
+    let store: DayCinemaStore
+    let diaryID: UUID
+
+    var body: some View {
+        DatePicker(
+            "기록하는 날짜",
+            selection: Binding(
+                get: { store.diary(diaryID)?.calendarDay.date() ?? Date() },
+                set: { date in
+                    store.perform { try store.setDiaryDay(DiaryDay(date: date), diaryID: diaryID) }
+                }),
+            displayedComponents: .date
+        )
+        .datePickerStyle(.compact)
+        .environment(\.calendar, DiaryDay.calendar)
+        .font(.subheadline)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 14))
+        .accessibilityIdentifier("diary-date")
+    }
+}
+
 private struct DiaryMetadataFields: View {
     let store: DayCinemaStore
     let diaryID: UUID
@@ -270,25 +306,19 @@ private struct DiaryMetadataFields: View {
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
-            DatePicker(
-                "기록하는 날짜",
-                selection: Binding(
-                    get: {
-                        store.diary(diaryID)?.calendarDay.date() ?? Date()
-                    }, set: { date in store.perform { try store.setDiaryDay(DiaryDay(date: date), diaryID: diaryID) } }),
-                displayedComponents: .date
-            )
-            .environment(\.calendar, DiaryDay.calendar)
-            .accessibilityIdentifier("diary-date")
-            .padding(16)
-            .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 14))
-            ReelField(
-                title: "오늘의 제목", placeholder: "이 하루에 이름을 붙여 주세요", text: binding(\.title, default: ""),
-                identifier: "diary-title")
             ReelField(
                 title: "하루의 이야기", placeholder: "오늘 있었던 일을 짧게 적어 주세요", text: binding(\.summary, default: ""),
                 multiline: true, identifier: "diary-summary")
+            Text("보관함의 일기 본문과 상영이 끝난 뒤 엔딩 화면에 표시돼요. 이미지 생성에는 사용되지 않아요.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("diary-summary-help")
             MoodSelector(selection: binding(\.mood, default: "평온"))
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("diary-mood")
+            ReelField(
+                title: "오늘의 제목 (선택)", placeholder: "이 하루에 이름을 붙여 주세요", text: binding(\.title, default: ""),
+                identifier: "diary-title")
         }
     }
 }
@@ -360,9 +390,9 @@ private struct SceneOrderView: View {
                     }
                 }
             }
-            #if !os(macOS)
+#if !os(macOS)
             .environment(\.editMode, .constant(.active))
-            #endif
+#endif
             .scrollIndicators(.hidden)
             .navigationTitle("장면 순서")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("완료") { dismiss() } } }
