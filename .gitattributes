@@ -1,0 +1,2 @@
+# Generated PDF documents are binary artifacts.
+*.pdf binary
