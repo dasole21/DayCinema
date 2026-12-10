@@ -1,25 +1,38 @@
-# App Store 개인정보 입력 검토
+# App Store 개인정보 신고 안내
 
-이 문서는 현재 소스코드 기준의 검토 초안이며, 배포 전 실제 빌드 및 운영 방식을 확인해야 합니다.
+검토 기준: 2026-12-10, GoogleMobileAds 13.13.0 / UMP 3.1.0. 이 문서는 입력 준비 자료이며 App Store Connect에 저장·게시한 상태가 아닙니다.
 
-## 확인한 사항
+## 입력 순서
 
-- 일기·장면·캐릭터 정보와 선택한 이미지, 음성 녹음은 앱의 Application Support에 저장됩니다.
-- 앱 운영자의 서버로 일기 데이터를 전송하는 코드나 계정 기능은 없습니다. iOS에 Google Mobile Ads 및 UMP SDK가 추가되었습니다. Release 기본값은 예제 앱 ID로 광고 초기화·요청을 차단하며, 운영 ID를 설정하면 동의 확인 후 SDK를 초기화합니다. Mac 앱에서는 광고 SDK를 사용하지 않습니다.
-- 사진은 시스템 사진 선택기로 이용자가 선택합니다. 녹음은 마이크 권한을 요청합니다.
-- 이미지 생성에는 Apple Image Playground를 사용합니다. Apple의 안내에 따르면 이미지 생성 설명은 Private Cloud Compute에서 처리될 수 있습니다. 기기 백업 또한 이용자의 설정에 따라 별도로 이루어질 수 있습니다.
-- 프로젝트 소스 검토만으로 Apple Developer/App Store Connect 설정, 외부 배포 도구, 향후 추가 SDK 또는 운영자의 다른 데이터 수집을 검증할 수는 없습니다.
+1. App Store Connect → DayCinema → 앱 개인정보에서 개인정보 처리방침 URL을 확인합니다. 현재 앱 링크는 [Notion 정책](https://app.notion.com/p/DayCinema-4311de27cfae80c091b0ca5800b1d427)입니다. [정책 본문](privacy-policy-draft-ko.md)을 실제 공개 페이지에 반영하고 비로그인 접근을 확인합니다.
+2. 광고가 활성화되는 배포는 제3자 SDK의 수집을 포함하므로 ‘데이터 수집함’ 기준으로 작성합니다. 서버가 없거나 일부 이용자가 광고 제거를 구매했다고 ‘수집하지 않음’으로 답하지 않습니다.
+3. 아래 SDK 선언을 실제 운영 구성 및 새 Archive의 개인정보 보고서와 대조해 데이터 유형·목적·연결·추적 답변을 입력합니다.
+4. 맞춤형 광고를 제공하는 구성에서는 광고 식별자를 통한 추적을 신고에 반영합니다. ATT 거부 이용자에게 추적을 강제하지 않으며 UMP 동의는 ATT를 대신하지 않습니다.
+5. 입력 내용을 검토한 뒤 저장·게시합니다. 기존 앱 개인정보 답변도 갱신해야 합니다.
 
-## 입력 방향
+## 설치된 SDK의 개인정보 manifest 근거
 
-광고 SDK를 활성화하는 iOS 배포에서는 기존 **수집하지 않음** 가정을 사용할 수 없습니다. Google 문서를 기준으로 대략적 위치(IP에서 파생될 수 있음), 기기 식별자, 광고 데이터, 사용/상호작용 데이터, 진단 및 성능 데이터 등 실제 구성의 수집·사용 목적을 검토하여 App Store Connect에 답해야 합니다. 추적 여부와 사용자 연결 여부도 실제 설정에 따라 확인합니다. 일기·이미지·녹음을 광고 타깃 정보로 전달하는 코드는 없습니다. Mac과 iOS를 함께 배포할 때 앱의 전체 데이터 처리 범위를 확인합니다.
+다음은 SDK가 선언한 처리 범위입니다. 모든 선언이 모든 광고 요청에서 발생한다는 뜻은 아니며, 최종 답변은 실제 광고 파트너·운영 설정을 반영해야 합니다. ‘사용자 연결’과 ‘추적’은 서로 다른 질문입니다.
 
-ATT 요청은 추가하지 않았으며 IDFA 접근 허용을 요청하지 않습니다. UMP는 광고 요청 가능 여부를 확인하는 데 사용하고, 필요하면 설정에서 개인정보 선택을 다시 열 수 있습니다. SDK 자체의 개인정보 manifest가 개발자의 공개 방침과 App Store 답변을 대신하지 않습니다. [Google의 SDK 데이터 공개 안내](https://developers.google.com/admob/ios/privacy/data-disclosure)와 실제 Archive의 개인정보 보고서를 대조합니다. 구체적인 설정 절차는 [ADMOB_SETUP.md](ADMOB_SETUP.md)를 참고합니다.
+| App Store 데이터 유형 | SDK 사용자 연결 선언 | SDK 추적 선언 | SDK 목적 선언 |
+| --- | --- | --- | --- |
+| 대략적인 위치 | Google Ads: 예 / UMP: 아니요 | 아니요 | 타사 광고, 개발자 광고·마케팅, 분석 / UMP: 앱 기능 |
+| 기기 ID | 예 | 예 | 타사 광고, 개발자 광고·마케팅, 분석 |
+| 광고 데이터 | 예 | 아니요 | 타사 광고, 개발자 광고·마케팅, 분석 |
+| 제품 상호작용 | Google Ads: 예 / UMP: 아니요 | 아니요 | 타사 광고, 개발자 광고·마케팅, 분석 / UMP: 앱 기능 |
+| 충돌 데이터 | 아니요 | 아니요 | 분석 |
+| 성능 데이터 | 아니요 | 아니요 | 타사 광고, 개발자 광고·마케팅, 분석 / UMP: 앱 기능 |
+| 기타 진단 데이터 | 아니요 | 아니요 | 타사 광고, 개발자 광고·마케팅, 분석 |
 
-개인정보 처리방침은 운영자와 연락처를 확정한 뒤 누구나 로그인 없이 접근할 수 있는 공개 URL로 게시하고 App Store Connect의 개인정보 처리방침 URL에 입력합니다. 앱 내에서도 동일한 방침에 접근할 수 있도록 연결이 필요합니다. 초안: [privacy-policy-draft-ko.md](privacy-policy-draft-ko.md).
+위 표는 설치된 GoogleMobileAds.framework 및 UserMessagingPlatform.framework의 PrivacyInfo.xcprivacy에서 확인했습니다. 실제 추적에 사용되는 데이터가 추가되면 그 유형도 신고해야 합니다. manifest가 개발자의 신고를 자동 완료하지는 않습니다.
 
-참고: [Apple 앱 개인정보 세부사항](https://developer.apple.com/app-store/app-privacy-details/), [Apple Intelligence 및 개인정보 보호](https://www.apple.com/legal/privacy/data/en/intelligence-engine/), [App Store Connect 개인정보 관리](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/).
+## 앱 자체 데이터와 구분
 
-## 광고 제거 구매 정보
+- 일기·사진·캐릭터·녹음은 기기 저장소에서 사용하며 광고 타깃으로 전달하지 않습니다. 기기 안에서만 처리하는 정보를 광고 SDK 수집 항목과 혼동하지 않습니다.
+- 이미지 생성은 Apple 시스템을 사용하며 Private Cloud Compute 처리가 가능하므로 ‘모든 데이터가 항상 기기를 떠나지 않음’이라고 안내하지 않습니다.
+- 결제는 Apple이 처리하며 StoreKit 거래 검증도 기기에서 수행합니다. 현재 운영자 서버에 구매 내역을 보내는 기능은 없습니다. 광고 SDK나 향후 서버가 구매 정보를 수집하는지 실제 배포 구성을 확인한 뒤 구매 내역 신고 여부를 결정합니다.
+- Mac 앱에는 광고 SDK가 없지만 동일한 앱의 iOS 배포가 수집하는 정보까지 포함해 신고 범위를 확인합니다.
 
-광고 제거 상품은 StoreKit 2가 검증한 거래와 현재 권한을 기기에서 확인합니다. 앱 운영자의 서버나 광고 요청에 거래 내역을 전달하는 코드는 추가하지 않았습니다. 결제는 Apple이 처리하며, 실제 신고는 광고 SDK를 포함한 배포 구성 전체와 공개 방침을 대조하여 확정합니다. 상품·가격·계약·심사 후속 항목은 [OWNER_FOLLOW_UPS.md](OWNER_FOLLOW_UPS.md)를 참고합니다.
+공식 근거: [Apple 앱 개인정보](https://developer.apple.com/app-store/app-privacy-details/), [Google SDK 데이터 공개](https://developers.google.com/admob/ios/privacy/data-disclosure), [UMP](https://developers.google.com/admob/ios/privacy).
+
+웹 설정과 배포 검증의 미완료 항목은 [OWNER_FOLLOW_UPS.md](OWNER_FOLLOW_UPS.md), 동의 메시지 설정은 [ADMOB_PRIVACY_SETUP.md](ADMOB_PRIVACY_SETUP.md)를 확인합니다.

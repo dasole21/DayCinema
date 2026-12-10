@@ -8,7 +8,7 @@
 - 보관함 하단에 화면 너비에 맞는 적응형 배너를 배치했습니다. 기록하기 버튼과 별도 영역이며 작성·상영 화면에 배너를 추가하지 않았습니다. 로드 실패 시 영역을 접습니다. 화면 너비가 바뀌면 새 크기로 요청합니다.
 - UMP에서 요구하는 경우 설정에 ‘광고 개인정보 설정’을 표시합니다. 설정 양식을 여는 동안 배너를 제거하며, 완료 후 현재 동의를 다시 확인합니다.
 - 일기 본문·이미지·캐릭터·녹음은 광고 요청의 타깃 정보로 전달하지 않습니다. 광고 SDK 자체가 처리하는 기기·광고 데이터와는 별개입니다.
-- ATT 권한 요청과 IDFA 설명 문구는 추가하지 않았습니다. IDFA 기반 추적을 도입하려면 ATT 및 관련 동의·신고를 별도로 구현해야 합니다. UMP 동의와 ATT 권한은 서로 대체하지 않습니다.
+- UMP 처리 후 iOS ATT를 요청합니다. 추적 미허용 시 개인화를 제한하며, 허용하더라도 UMP·지역별 동의를 따릅니다. 동의 메시지 게시와 공개 정책 갱신은 [ADMOB_PRIVACY_SETUP.md](ADMOB_PRIVACY_SETUP.md)를 확인하세요.
 
 ## 개발과 배포 ID
 
@@ -16,14 +16,14 @@ Xcode에서 **DayCinema target → Build Settings → User-Defined**를 확인�
 
 | 항목 | Debug | Release |
 | --- | --- | --- |
-| `ADMOB_APP_ID` | Google 예제 앱 ID | Google 예제 앱 ID(광고 비활성). 발급받은 iOS 앱 ID로 교체 |
-| `ADMOB_BANNER_UNIT_ID` | 코드에서 Google 테스트 배너 ID를 항상 사용 | 발급받은 배너 광고 단위 ID 입력 |
+| `ADMOB_APP_ID` | 실제 iOS 앱 ID | 실제 iOS 앱 ID |
+| `ADMOB_BANNER_UNIT_ID` | 코드에서 Google 테스트 배너 ID를 항상 사용 | 실제 배너 광고 단위 ID |
 
 앱 ID는 `ca-app-pub-…~…`, 광고 단위 ID는 `ca-app-pub-…/…` 형식이며 서로 다릅니다. Info.plist는 `Configuration/iOS-Info.plist`에서 두 빌드 설정을 읽습니다. SDK 설치용 GoogleService-Info.plist나 Firebase 프로젝트는 필요하지 않습니다.
 
-Release 앱 ID가 예제 ID이면 앱 코드에서 SDK를 초기화하거나 광고를 요청하지 않습니다. Google SDK는 `start()`를 호출하기 전에도 Info.plist를 검사하므로 **앱 ID를 비우거나 잘못된 문자열을 넣으면 실행 시 크래시가 발생할 수 있습니다.** 광고를 사용하지 않을 때도 기본 예제 ID를 유지하세요. 배너 ID가 없거나 테스트 배너 ID이면 Release 배너를 요청하지 않습니다. **현재 Release는 실제 광고가 꺼진 상태입니다.**
+Release 앱 ID가 예제 ID이면 앱 코드에서 SDK를 초기화하거나 광고를 요청하지 않습니다. Google SDK는 `start()`를 호출하기 전에도 Info.plist를 검사하므로 **앱 ID를 비우거나 잘못된 문자열을 넣으면 실행 시 크래시가 발생할 수 있습니다.** 광고를 사용하지 않을 때도 기본 예제 ID를 유지하세요. 배너 ID가 없거나 테스트 배너 ID이면 Release 배너를 요청하지 않습니다. 현재 Debug·Release 앱 ID는 `ca-app-pub-7771687908708101~3923955522`, Release 배너 ID는 `ca-app-pub-7771687908708101/7038746017`입니다. 서버상 승인·게재 상태는 별도 확인해야 합니다.
 
-Debug에서 실제 앱 ID로 UMP를 검증할 때는 Debug의 `ADMOB_APP_ID`만 실제 ID로 바꾸세요. 광고 단위는 계속 Google 테스트 ID를 사용합니다. Google 예제 앱 ID로는 운영 계정의 메시지 게시 상태를 검증할 수 없습니다.
+현재 Debug도 실제 앱 ID로 UMP를 검증할 수 있도록 설정되어 있습니다. 광고 단위는 계속 Google 테스트 ID를 사용합니다. Google 예제 앱 ID로는 운영 계정의 메시지 게시 상태를 검증할 수 없습니다.
 
 ## 사용자가 웹에서 해야 할 작업
 
@@ -46,7 +46,7 @@ Debug에서 실제 앱 ID로 UMP를 검증할 때는 Debug의 `ADMOB_APP_ID`만 
 - iOS Debug·Release 빌드 성공, Mac Release 아카이브 성공.
 - 기존 테스트와 광고 설정 테스트를 포함하여 단위 테스트 89개 통과.
 - iPhone·iPad 시뮬레이터에서 실제 Google 테스트 배너 표시, 세로·가로의 화면 내 배치, 기록하기·편집 진입·이탈·설정 동작 확인. UI 검증은 초기 크기 측정이 끝난 뒤 화면 내 배치를 검사합니다.
-- Release의 빈 앱 ID로 발생하던 `GADInvalidInitializationException`을 재현했습니다. 기본값을 유효한 예제 앱 ID로 수정한 뒤 Release 앱이 정상 실행되고 20초 이상 유지되는 것을 확인했습니다. Release의 광고 요청 차단은 유지됩니다.
+- 과거 검증 기록: Release의 빈 앱 ID로 발생하던 `GADInvalidInitializationException`을 재현했습니다. 기본값을 유효한 예제 앱 ID로 수정한 뒤 Release 앱이 정상 실행되고 20초 이상 유지되는 것을 확인했습니다. 당시 예제 ID로 광고 요청 차단을 확인했습니다. 현재 운영 ID 설정 이후의 실광고 승인과는 별개입니다.
 - 실제 계정 ID·지역별 동의 양식·실광고 및 App Store 서버 업로드 검증은 수행하지 않았습니다.
 
 ## Mac 업로드 오류 수정

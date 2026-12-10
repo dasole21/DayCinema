@@ -4,16 +4,22 @@
 
 ## 1. 광고 설정 — 미완료
 
+- [x] `https://dasole21.github.io/app-ads.txt` 공개 응답 HTTP 200 및 판매자 코드 `pub-7771687908708101` 일치 확인(2026-12-10). GitHub 저장소 파일 보기 주소와 별개의 실제 Pages 게시 주소입니다. AdMob 검증 완료는 미확인입니다.
+- [x] 후속 공개 점검에서 홈페이지 `https://dasole21.github.io/`와 `/app-ads.txt` 모두 HTTP 200, GitHub Pages 배포 성공 및 판매자 코드 일치를 확인했습니다(2026-12-10).
+- [ ] App Store 마케팅 URL을 `https://dasole21.github.io/`로 연결하고, AdMob의 앱 확인·준비 심사 상태를 확인합니다. App Store 미공개 앱이면 공개 후 스토어 연결과 최종 검증을 마무리합니다.
+
+- [x] 사용자 제공 판매자 코드로 저장소 루트의 [app-ads.txt](../app-ads.txt) 생성: `pub-7771687908708101` (2026-12-10). 웹사이트 게시 완료는 확인했으며, AdMob 검증 완료는 아직 확인하지 않았습니다.
+
 - [ ] AdMob 계정 승인·지급 설정 확인.
 - [ ] iOS 앱 등록: 번들 ID `com.kangdasol.daycinema`.
-- [ ] 앱 ID(`~` 포함)와 보관함 배너 광고 단위 ID(`/` 포함) 발급.
-- [ ] Xcode DayCinema target Build Settings의 Release `ADMOB_APP_ID` 및 `ADMOB_BANNER_UNIT_ID`를 실제 값으로 교체. Debug 배너는 항상 Google 테스트 단위를 사용.
+- [x] 앱 ID(`~` 포함)와 보관함 배너 광고 단위 ID(`/` 포함) 발급 및 프로젝트 입력 확인.
+- [x] Xcode DayCinema target Build Settings의 Release `ADMOB_APP_ID` 및 `ADMOB_BANNER_UNIT_ID`를 실제 값으로 교체. Debug 배너는 항상 Google 테스트 단위를 사용.
 - [ ] AdMob 개인정보 보호 및 메시지에서 대상 지역에 맞는 메시지 구성·게시.
 - [ ] 개발자 사이트 루트 `/app-ads.txt` 게시, App Store 마케팅 URL 연결, AdMob 앱 확인/준비 상태 검토.
 - [ ] 공개 Notion 개인정보 처리방침과 App Store 개인정보 답변에 광고 SDK 처리 정보 반영.
 - [ ] 실제 앱 ID로 지역별 동의·거부·설정 변경과 테스트 기기 동작 확인.
 
-현재 Release는 유효한 Google 예제 앱 ID를 유지하되 앱 코드에서 광고 초기화·요청을 차단합니다. **앱 ID를 빈 문자열로 바꾸면 SDK의 실행 시 검사로 크래시가 발생할 수 있습니다.** 상세 절차: [ADMOB_SETUP.md](ADMOB_SETUP.md).
+현재 프로젝트의 앱 ID는 `ca-app-pub-7771687908708101~3923955522`로 변경됐습니다. `ADMOB_BANNER_UNIT_ID`는 `ca-app-pub-7771687908708101/7038746017`로 입력됐습니다. 앱 ID가 운영 값이어서 SDK 초기화는 동의·구매 상태에 따라 가능하며, 서버상 등록/승인 상태는 별도 확인해야 합니다. **앱 ID를 빈 문자열로 바꾸면 SDK의 실행 시 검사로 크래시가 발생할 수 있습니다.** 상세 절차: [ADMOB_SETUP.md](ADMOB_SETUP.md).
 
 ## 2. 광고 제거 인앱결제 설정 — 미완료
 
@@ -85,11 +91,11 @@ Mac 업로드 오류의 앱 카테고리와 ICNS(1024px 포함)는 수정되었�
 
 ### 저장소에서 확인한 현재 상태
 
-- Release `ADMOB_APP_ID`는 Google 예제 값 `ca-app-pub-3940256099942544~1458002511`, `ADMOB_BANNER_UNIT_ID`는 빈 문자열입니다. 실제 운영 광고 초기화·요청은 아직 차단됩니다. 두 실제 ID 반영 후 새 Archive가 필요합니다.
+- 최신 프로젝트 점검에서 `ADMOB_APP_ID`는 `ca-app-pub-7771687908708101~3923955522`로 입력됐고, `ADMOB_BANNER_UNIT_ID`는 `ca-app-pub-7771687908708101/7038746017`로 입력됐습니다. 변경한 개인정보 처리와 함께 새 Archive가 필요합니다. 실제 AdMob 앱 승인 상태는 미확인입니다.
 - 구매 상품 ID는 `com.kangdasol.daycinema.removeads`, 선택한 미국 가격과 로컬 테스트 값은 $1.99입니다. App Store Connect의 실제 상품·가격·심사 승인 완료는 저장소만으로 확인할 수 없습니다.
 - 설정의 공개 개인정보 처리방침 링크는 Notion 주소를 사용합니다. 비로그인 상태에서 열리는지와 광고 SDK·구매 처리 안내가 실제 공개 문서에 반영됐는지 운영자가 확인해야 합니다. 저장소 초안 수정은 Notion을 갱신하지 않습니다.
 - GoogleMobileAds 13.13.0의 배포 SDK privacy manifest를 확인했습니다. 대략적 위치, 기기 ID, 광고 데이터, 제품 상호작용, 충돌·성능·기타 진단 데이터 선언이 있으며 기기 ID 선언에는 추적 용도가 포함됩니다. 이 선언만으로 실제 운영 앱의 최종 데이터 처리 여부를 단정하거나 App Store 답변을 자동 확정하지 않습니다.
-- 앱에 ATT 권한 요청은 구현하지 않았습니다. UMP 동의와 ATT는 별개입니다. 추적 여부·IDFA 사용 등 최종 광고 운영 방식을 먼저 정하고, 추적이 필요한 구성이라면 웹 설정뿐 아니라 ATT 등 앱 구현도 검토해야 합니다.
+- 2026-12-10 운영 방향: 동의한 이용자에게 맞춤형 광고 제공. UMP 이후 ATT 요청, 미허용 시 개인화 제한, 권한 변경 시 배너 재요청을 구현했습니다. UMP 동의와 ATT는 별개이며 Google 동의가 더 제한적이면 해당 제한을 따릅니다. 지역별 실제 메시지 검증은 미완료입니다.
 
 ### App Store Connect 추가 입력·확인
 
@@ -113,3 +119,30 @@ Mac 업로드 오류의 앱 카테고리와 ICNS(1024px 포함)는 수정되었�
 - [ ] 배포 전 실제 설정 검증: 일반 DayCinema 빌드의 TestFlight에서 운영 상품 조회/구매/복원 확인. 승인된 테스트 기기/테스트 광고로 미구매→구매→복원/재실행 후 광고 차단 및 권한 취소 처리 확인. 웹 설정 완료만으로 이 검증을 완료 처리하지 않음.
 
 공식 확인 자료: [Apple 인앱결제 설정](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases/), [첫 인앱결제 심사](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase), [연령 등급](https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating), [EU 거래자 정보](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements), [Google SDK 데이터 공개](https://developers.google.com/admob/ios/privacy/data-disclosure), [UMP 설정](https://developers.google.com/admob/ios/privacy), [app-ads.txt](https://developers.google.com/admob/ios/app-ads), [AdMob 앱 확인](https://support.google.com/admob/answer/14538460), [AdMob 앱 준비 심사](https://support.google.com/admob/answer/10564477).
+
+## 8. 파일 게시 완료 이후 다음 순서
+
+1. 실제 앱·배너 ID 입력은 확인했습니다. 개인정보 변경을 포함한 새 Archive를 만들고 승인된 테스트 기기로 검증합니다. 테스트 파일의 잘못된 앱 ID 예시와 실제 빌드 설정은 구분합니다.
+2. App Store 마케팅 URL 등록, AdMob 앱의 스토어 연결·app-ads.txt 확인·앱 준비 심사 상태 확인. 웹 파일 공개와 AdMob 검증 완료는 별개이며, 앱이 아직 App Store에 공개되지 않았다면 공개 후 연결 상태를 재확인합니다.
+3. AdMob 동의 메시지 게시, 공개 개인정보 처리방침 및 App Store 개인정보 신고를 실제 광고 운영 구성에 맞춰 확인.
+4. 운영 광고 제거 상품의 $1.99 가격·현지화·계약 상태 확인 후, 일반 DayCinema 빌드로 Sandbox/TestFlight에서 상품 조회·구매·재실행·복원 확인. 광고 차단 결합 동작은 테스트 광고/승인된 테스트 기기로 검증합니다.
+5. 첫 비소모성 구매 상품과 결제 구현이 포함된 iOS 앱 버전·빌드를 같은 제출에 포함하여 심사 진행.
+
+## 9. 개인정보 안내 갱신 현황 (2026-12-10)
+
+- [x] 운영자 표시 이름 **깅디솔**, 개인정보 문의 **dasole21@naver.com** 사용자 확인.
+- [x] 공개 정책 원고 [privacy-policy-draft-ko.md](privacy-policy-draft-ko.md)에 연락처·Google 광고 처리·동의/ATT 선택·StoreKit 구매 안내 반영.
+- [x] [AdMob 메시지 게시 가이드](ADMOB_PRIVACY_SETUP.md)와 [App Store 신고 항목표](app-store-privacy-review-ko.md) 작성.
+- [ ] 공개 Notion 페이지에 원고 게시 및 실제 시행일 표시, 비로그인 접근 확인.
+- [ ] AdMob의 해당 지역 메시지 구성·게시 및 실제 앱 ID로 검증.
+- [ ] App Store Connect 앱 개인정보 답변 저장·게시.
+
+브라우저 연결이 불가능하여 위 외부 세 곳에는 직접 저장하지 않았습니다. 코드·원고 준비와 외부 게시 완료를 구분합니다.
+
+### 이번 개인정보 변경의 로컬 검증
+
+- iOS Debug 시뮬레이터 빌드 및 iOS Release 기기용 빌드 성공.
+- Mac 단위 테스트 90개 / 19개 suite 통과.
+- 컴파일된 추적 권한 문구의 영어·스페인어·일본어·한국어·중국어 간체/번체 리소스 확인.
+- 운영 계정의 지역별 UMP 메시지와 실광고 게재 승인 검증은 별도 필요.
+- 격리된 iPhone 시뮬레이터 UI 테스트 통과: Google 예제 앱 ID의 UMP 안내 → 한국어 시스템 ATT 설명 → 추적 금지 → 보관함·일기 편집·이탈 확인·설정 이동. 새 거부 흐름에서는 배너 컨테이너만 확인했고 실제 광고 소재 표시는 확인하지 못했습니다. 운영 계정의 메시지 게시·실광고·네트워크 개인화 여부를 입증하는 테스트는 아닙니다.
