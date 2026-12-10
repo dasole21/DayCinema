@@ -174,18 +174,23 @@ struct DayCinemaHomeView: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                Button("\(selectedDay.displayTitle) 기록하기", systemImage: "plus") {
-                    store.perform { openEditor(try store.beginNewDiary(on: selectedDay), isNew: true) }
+                VStack(spacing: 16) {
+                    Button("\(selectedDay.displayTitle) 기록하기", systemImage: "plus") {
+                        store.perform { openEditor(try store.beginNewDiary(on: selectedDay), isNew: true) }
+                    }
+                    .buttonStyle(ReelButtonStyle())
+                    .disabled(store.loadingMonth != nil)
+                    .accessibilityIdentifier("new-diary")
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 12)
+                    .frame(maxWidth: 760)
+                    .background(
+                        ReelStyle.paper
+                            .opacity(0.96))
+                    #if os(iOS)
+                    ArchiveBannerView()
+                    #endif
                 }
-                .buttonStyle(ReelButtonStyle())
-                .disabled(store.loadingMonth != nil)
-                .accessibilityIdentifier("new-diary")
-                .padding(.horizontal, 24)
-                .padding(.vertical, 12)
-                .frame(maxWidth: 760)
-                .background(
-                    ReelStyle.paper
-                        .opacity(0.96))
             }
             .sheet(
                 item: $editor,

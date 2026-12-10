@@ -4,6 +4,11 @@ import SwiftUI
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .task {
+                    #if os(iOS)
+                    await AdvertisingManager.shared.prepare()
+                    #endif
+                }
         }
     }
 }

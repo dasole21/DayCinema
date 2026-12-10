@@ -65,6 +65,9 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
                 Section {
+                    #if os(iOS)
+                    AdvertisingPrivacyOptions()
+                    #endif
                     NavigationLink("권리 및 이용 안내") { ContentRightsGuide() }
                         .accessibilityIdentifier("settings-content-rights")
                     Link("개인정보 처리방침", destination: URL(string: "https://app.notion.com/p/DayCinema-4311de27cfae80c091b0ca5800b1d427")!)
