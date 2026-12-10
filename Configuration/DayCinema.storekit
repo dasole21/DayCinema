@@ -1,0 +1,39 @@
+{
+  "identifier": "1E8C276F-A770-4EE2-8F33-7A1DDC000001",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "1357913579",
+      "localizations": [
+        {
+          "description": "One-time ad removal. Local test price only.",
+          "displayName": "Remove ads",
+          "locale": "en_US"
+        },
+        {
+          "description": "한 번 구매하고 광고 없이 기록하세요. 테스트 가격입니다.",
+          "displayName": "광고 제거",
+          "locale": "ko_KR"
+        }
+      ],
+      "productID": "com.kangdasol.daycinema.removeads",
+      "referenceName": "DayCinema Remove Ads",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "",
+    "_developerTeamID": "6DTD8U3GTS",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

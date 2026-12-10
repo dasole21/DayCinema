@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AC0000000000000000000001 /* Configuration/DayCinema.storekit in Resources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000003 /* Configuration/DayCinema.storekit */; };
+		AC0000000000000000000002 /* Configuration/DayCinema.storekit in Resources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000003 /* Configuration/DayCinema.storekit */; };
 		AD0000000000000000000001 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = AD0000000000000000000002 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
@@ -23,6 +25,7 @@
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* DayCinema.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DayCinema.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000003 /* DayCinemaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DayCinemaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC0000000000000000000003 /* Configuration/DayCinema.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Configuration/DayCinema.storekit; sourceTree = "<group>"; };
 		BB0000000000000000000003 /* DayCinemaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DayCinemaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -70,6 +73,7 @@
 				000000000000000000000010 /* DayCinema */,
 				BB0000000000000000000004 /* DayCinemaUITests */,
 				AA0000000000000000000004 /* DayCinemaTests */,
+				AC0000000000000000000003 /* Configuration/DayCinema.storekit */,
 				000000000000000000000020 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -208,11 +212,13 @@
 		AA0000000000000000000009 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				AC0000000000000000000001 /* Configuration/DayCinema.storekit in Resources */,
 			);
 		};
 		BB0000000000000000000009 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				AC0000000000000000000002 /* Configuration/DayCinema.storekit in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */

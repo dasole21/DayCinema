@@ -1,0 +1,28 @@
+{
+  "configurations": [
+    {
+      "id": "bdc6f223-2cad-4c8e-947f-6cebd2540771",
+      "name": "Local StoreKit",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "targetForVariableExpansion": {
+      "containerPath": "container:DayCinema.xcodeproj",
+      "identifier": "000000000000000100000000",
+      "name": "DayCinema"
+    },
+    "storeKitConfiguration": "DayCinema.storekit"
+  },
+  "testTargets": [
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:DayCinema.xcodeproj",
+        "identifier": "AA0000000000000000000005",
+        "name": "DayCinemaTests"
+      }
+    }
+  ],
+  "version": 1
+}
