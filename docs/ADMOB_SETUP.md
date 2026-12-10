@@ -58,3 +58,7 @@ Debug에서 실제 앱 ID로 UMP를 검증할 때는 Debug의 `ADMOB_APP_ID`만 
 - 수정 전 아카이브는 바뀌지 않습니다. **새 Archive**를 만들고 배포해야 합니다. 로컬 서명 없는 아카이브의 메타데이터·아이콘 검증과 App Store 서버의 업로드 검증은 구분합니다.
 
 공식 참고: [SDK 설치](https://developers.google.com/admob/ios/quick-start), [배너](https://developers.google.com/admob/ios/banner), [UMP](https://developers.google.com/admob/ios/privacy), [iOS 개인정보 전략](https://developers.google.com/admob/ios/privacy/strategies), [SDK 데이터 공개](https://developers.google.com/admob/ios/privacy/data-disclosure), [app-ads.txt](https://developers.google.com/admob/ios/app-ads).
+
+## 광고 제거 구매 연동
+
+광고 요청은 StoreKit 현재 구매 권한을 확인한 미구매자에게만 허용합니다. 구매 확인 중·검증 실패·광고 제거 구매자는 배너 영역을 표시하지 않습니다. 상품 등록과 결제 관련 운영 설정은 [OWNER_FOLLOW_UPS.md](OWNER_FOLLOW_UPS.md)를 확인하세요. 과거 광고 검증 기록은 결제 연동 전 결과이며, 결제 연동 검증은 별도로 수행합니다.

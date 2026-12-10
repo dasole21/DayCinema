@@ -143,3 +143,7 @@ DayCinema는 버건디 레드·아이보리·차콜·골드를 사용합니다. 
 ## Google AdMob
 
 iOS 보관함 하단 적응형 배너와 UMP 동의 처리를 연결했습니다. Debug는 Google 테스트 광고를 사용하며 Release는 실제 ID 설정 전까지 광고가 비활성화됩니다. Mac 앱은 광고 SDK를 사용하지 않습니다. 웹 등록·배포 ID·개인정보 처리방침 변경 절차는 [AdMob 설정 안내](docs/ADMOB_SETUP.md)를 참고하세요.
+
+## 광고 제거 구매와 운영자 설정
+
+iOS 설정에서 일회성 광고 제거 구매와 복원을 제공합니다. 앱 시작 시 StoreKit 구매 권한을 확인한 뒤 미구매자에게만 광고를 요청합니다. 운영 상품 등록·가격 결정·광고 ID·심사 등 사용자가 처리할 항목은 [운영자 후속 작업](docs/OWNER_FOLLOW_UPS.md)에 기록합니다. 현재 실제 상품과 가격은 App Store Connect에서 아직 확인하지 않았으며, 수동 로컬 테스트에는 `DayCinema-Purchases` scheme을 사용합니다.

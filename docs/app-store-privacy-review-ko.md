@@ -19,3 +19,7 @@ ATT 요청은 추가하지 않았으며 IDFA 접근 허용을 요청하지 않�
 개인정보 처리방침은 운영자와 연락처를 확정한 뒤 누구나 로그인 없이 접근할 수 있는 공개 URL로 게시하고 App Store Connect의 개인정보 처리방침 URL에 입력합니다. 앱 내에서도 동일한 방침에 접근할 수 있도록 연결이 필요합니다. 초안: [privacy-policy-draft-ko.md](privacy-policy-draft-ko.md).
 
 참고: [Apple 앱 개인정보 세부사항](https://developer.apple.com/app-store/app-privacy-details/), [Apple Intelligence 및 개인정보 보호](https://www.apple.com/legal/privacy/data/en/intelligence-engine/), [App Store Connect 개인정보 관리](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/).
+
+## 광고 제거 구매 정보
+
+광고 제거 상품은 StoreKit 2가 검증한 거래와 현재 권한을 기기에서 확인합니다. 앱 운영자의 서버나 광고 요청에 거래 내역을 전달하는 코드는 추가하지 않았습니다. 결제는 Apple이 처리하며, 실제 신고는 광고 SDK를 포함한 배포 구성 전체와 공개 방침을 대조하여 확정합니다. 상품·가격·계약·심사 후속 항목은 [OWNER_FOLLOW_UPS.md](OWNER_FOLLOW_UPS.md)를 참고합니다.
