@@ -66,6 +66,142 @@ final class DayCinemaFlowTests: XCTestCase {
         app.alerts.buttons["나가기"].tap()
     }
 
+    func testDayEntrySceneFirstOrderAndReflectionPersistence() throws {
+        continueAfterFailure = false
+        for (language, locale, close, apply, happy, characterTitle, textComplete) in [
+            ("ko", "ko_KR", "닫기", "적용", "행복", "주인공 선택", "글로만 기록 완료"),
+            ("en", "en_US", "Close", "Apply", "Happy", "Choose character", "Finish as a text entry")
+        ] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+            app.launchEnvironment["DAYCINEMA_TEST_SESSION"] = UUID().uuidString
+            app.launch()
+            XCTAssertTrue(app.buttons["welcome-start"].waitForExistence(timeout: 15))
+            app.buttons["welcome-start"].tap()
+            app.buttons["new-diary"].tap()
+            let date = app.descendants(matching: .any).matching(identifier: "diary-date").firstMatch
+            let card = app.buttons["scene-card-0"]
+            XCTAssertTrue(card.waitForExistence(timeout: 5))
+            XCTAssertTrue(date.isHittable)
+            XCTAssertTrue(card.isHittable)
+            XCTAssertLessThanOrEqual(date.frame.maxY, card.frame.minY)
+            let originalDate = date.buttons.firstMatch.value as? String ?? date.value as? String ?? date.label
+            XCTAssertFalse(originalDate.isEmpty)
+            capture(app, "DayEntry-\(language)-Scenes-Top")
+            let review = app.buttons["review-diary"]
+            for _ in 0..<4 {
+                if review.frame.minY > app.navigationBars.allElementsBoundByIndex.map({ $0.frame.maxY }).max() ?? 0,
+                    review.frame.maxY < app.windows.firstMatch.frame.maxY - 20 { break }
+                app.scrollViews["diary-editor-scroll"].swipeUp()
+            }
+            XCTAssertFalse(review.isEnabled)
+            capture(app, "DayEntry-\(language)-Empty-Reflection")
+            app.navigationBars.buttons[close].tap()
+            let leave = language == "ko" ? "저장하지 않고 나가기" : "Leave without saving"
+            let keepWriting = language == "ko" ? "계속 작성" : "Keep writing"
+            let exitBody = language == "ko" ? "나가면 작성한 내용이 저장되지 않아요." : "If you leave, your entry won't be saved."
+            XCTAssertTrue(app.alerts.buttons[leave].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.alerts.staticTexts[exitBody].exists)
+            capture(app, "DayEntry-\(language)-Translated-Exit")
+            app.alerts.buttons[keepWriting].tap()
+            let character = app.buttons["diary-character"]
+            revealDiaryControlAboveKeyboard(character, in: app)
+            XCTAssertTrue(character.isHittable)
+            character.tap()
+            XCTAssertTrue(app.navigationBars[characterTitle].waitForExistence(timeout: 5))
+            app.navigationBars[characterTitle].buttons[close].tap()
+            card.tap()
+            let sceneTitle = app.textFields["scene-title"]
+            XCTAssertTrue(sceneTitle.waitForExistence(timeout: 5))
+            let generate = app.buttons["generate-scene-image"]
+            if generate.exists { XCTAssertFalse(generate.isEnabled) }
+            sceneTitle.tap()
+            sceneTitle.typeText("Morning \(language)")
+            app.navigationBars.buttons[apply].tap()
+            XCTAssertTrue(card.waitForExistence(timeout: 5))
+            let summary = app.textFields["diary-summary"].exists
+                ? app.textFields["diary-summary"] : app.textViews["diary-summary"]
+            let title = app.textFields["diary-title"]
+            let help = app.descendants(matching: .any).matching(identifier: "diary-summary-help").firstMatch
+            let mood = app.descendants(matching: .any).matching(identifier: "diary-mood").firstMatch
+            reveal(title, in: app)
+            XCTAssertTrue(review.isEnabled)
+            XCTAssertTrue(help.exists)
+            XCTAssertTrue(help.label.contains(language == "ko" ? "이미지 생성에는 사용되지 않아요" : "not used to generate images"))
+            XCTAssertLessThan(summary.frame.maxY, mood.frame.minY)
+            XCTAssertLessThan(mood.frame.minY, title.frame.minY)
+            capture(app, "DayEntry-\(language)-Reflection")
+            let summaryText = "A quiet walk and a warm meal. \(language)"
+            let titleText = language == "ko" ? "" : "Reflection \(language)"
+            revealDiaryControlAboveKeyboard(summary, in: app)
+            summary.tap()
+            summary.typeText(summaryText)
+            let selectedMood = app.buttons[happy]
+            revealDiaryControlAboveKeyboard(selectedMood, in: app)
+            selectedMood.tap()
+            XCTAssertTrue(selectedMood.isSelected)
+            if !titleText.isEmpty {
+                revealDiaryControlAboveKeyboard(title, in: app)
+                title.tap()
+                title.typeText(titleText + "\n")
+            }
+            revealDiaryControlAboveKeyboard(review, in: app)
+            review.tap()
+            let complete = app.buttons["complete-diary"]
+            for _ in 0..<6 {
+                if complete.isHittable { break }
+                app.scrollViews.firstMatch.swipeUp()
+            }
+            XCTAssertEqual(complete.label, textComplete)
+            complete.tap()
+            XCTAssertTrue(app.buttons["new-diary"].waitForExistence(timeout: 5))
+            app.terminate()
+            app.launch()
+            XCTAssertTrue(app.buttons["new-diary"].waitForExistence(timeout: 15))
+            let record = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "archive-record-")).firstMatch
+            archiveReveal(record, in: app)
+            for _ in 0..<4 {
+                if record.frame.midY < app.buttons["new-diary"].frame.minY - 20 { break }
+                app.scrollViews["archive-scroll"].swipeUp()
+            }
+            XCTAssertTrue(app.staticTexts[summaryText].exists)
+            capture(app, "DayEntry-\(language)-Library-Stored")
+            record.tap()
+            XCTAssertTrue(card.waitForExistence(timeout: 5), app.debugDescription)
+            XCTAssertEqual(date.buttons.firstMatch.value as? String ?? date.value as? String ?? date.label, originalDate)
+            reveal(title, in: app)
+            XCTAssertEqual(title.value as? String, titleText.isEmpty ? title.placeholderValue : titleText)
+            XCTAssertEqual(summary.value as? String, summaryText)
+            XCTAssertTrue(selectedMood.isSelected)
+            XCTAssertTrue(card.label.contains("Morning \(language)"))
+            app.terminate()
+        }
+    }
+
+    private func revealDiaryControlAboveKeyboard(_ element: XCUIElement, in app: XCUIApplication) {
+        let scroll = app.scrollViews["diary-editor-scroll"]
+        let window = app.windows.firstMatch
+        for _ in 0..<6 {
+            if element.isHittable { return }
+            let navigationBottom = app.navigationBars.allElementsBoundByIndex.map { $0.frame.maxY }.max() ?? scroll.frame.minY
+            let top = max(scroll.frame.minY, navigationBottom) + 20
+            // Keyboard.frame에는 위쪽 예측 입력 도구 막대가 포함되지 않는다.
+            let assistant = app.otherElements["SystemInputAssistantView"].firstMatch
+            let keyboardTop = app.keyboards.firstMatch.exists
+                ? min(app.keyboards.firstMatch.frame.minY, assistant.exists ? assistant.frame.minY : app.keyboards.firstMatch.frame.minY)
+                : scroll.frame.maxY
+            let bottom = min(scroll.frame.maxY, keyboardTop) - 20
+            let scrollDown = element.frame.maxY < top
+            let start = window.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: scroll.frame.midX, dy: scrollDown ? top + 20 : bottom - 20))
+            let end = window.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: scroll.frame.midX, dy: scrollDown ? bottom - 20 : top + 20))
+            // 키보드가 스크롤 뷰 일부를 덮으므로 실제로 보이는 콘텐츠 영역에서 드래그한다.
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0)
+        }
+        XCTAssertTrue(element.isHittable, app.debugDescription)
+    }
+
     func testLongPressDragReordersSceneCards() throws {
         continueAfterFailure = false
         let app = XCUIApplication()

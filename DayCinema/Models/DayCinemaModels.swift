@@ -151,6 +151,20 @@ struct DiaryRecord: Codable, Equatable, Identifiable {
     var displayTitle: String { title.isEmpty ? String(localized: "아직 이름 없는 하루") : title }
     var readyScenes: [DiaryScene] { scenes.filter { $0.image != nil } }
 
+    var hasEntryContent: Bool {
+        if [title, summary].contains(where: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
+            return true
+        }
+        // 기본 기분·구도·재생 시간과 빈 장면 카드는 사용자가 남긴 내용으로 보지 않는다.
+        return scenes.contains { scene in
+            scene.image != nil || scene.candidate != nil || scene.narration != nil
+                || [scene.content.title, scene.content.action, scene.content.background, scene.content.caption,
+                    scene.content.time, scene.content.weather, scene.content.expression, scene.content.props,
+                    scene.content.outfit]
+                    .contains { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        }
+    }
+
     func characters(for scene: DiaryScene) -> [CharacterSnapshot] {
         if let binding = scene.castBinding { return binding.resolved(defaultCharacter: character) }
         return scene.selectedCharacters ?? character.map { [$0] } ?? []

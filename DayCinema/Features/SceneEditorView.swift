@@ -80,11 +80,17 @@ struct SceneEditorView: View {
                                     .font(.footnote)
                                     .foregroundStyle(.secondary)
                             }
+                            if !scene.content.isReady {
+                                Text("어디에서 무슨 일이 있었는지 적어 주세요.")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
                             Button(scene.image == nil ? "이 장면 이미지 만들기" : "이미지 다시 만들기", systemImage: "sparkles") {
                                 store.perform { generation = try store.sceneInput(diaryID: diaryID, sceneID: sceneID) }
                             }
                             .buttonStyle(ReelButtonStyle(secondary: scene.candidate != nil))
                             .disabled(!scene.content.isReady || diary.character(for: scene) == nil)
+                            .accessibilityIdentifier("generate-scene-image")
                             Text("만들어진 이미지는 기준 캐릭터와 비교한 뒤 사용해 주세요. 기존 이미지는 새 장면을 확정할 때까지 유지돼요.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
