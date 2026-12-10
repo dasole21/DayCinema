@@ -22,7 +22,10 @@ import SwiftUI
                 .onChange(of: scenePhase) { _, phase in
                     #if os(iOS)
                     if phase == .active {
-                        Task { await purchases.refreshEntitlement() }
+                        Task {
+                            await purchases.refreshEntitlement()
+                            await AdvertisingManager.shared.refreshTrackingAuthorization()
+                        }
                     }
                     #endif
                 }

@@ -6,6 +6,8 @@
 	<string>$(ADMOB_BANNER_UNIT_ID)</string>
 	<key>GADApplicationIdentifier</key>
 	<string>$(ADMOB_APP_ID)</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>With your permission, we use your advertising identifier to personalize ads and measure ad performance. You can use the app without allowing tracking.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

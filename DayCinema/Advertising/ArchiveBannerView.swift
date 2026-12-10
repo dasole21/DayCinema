@@ -16,7 +16,7 @@ struct ArchiveBannerView: View {
                     ArchiveBannerContainer(adSize: adSize, unitID: unitID, loadFailed: $loadFailed)
                         .frame(width: adSize.size.width, height: adSize.size.height)
                         .frame(maxWidth: .infinity)
-                        .id(width)
+                        .id("\(width)-\(advertising.adRequestRevision)")
                 }
             }
             .frame(height: width > 0 && !loadFailed ? largeAnchoredAdaptiveBanner(width: width).size.height : 0)

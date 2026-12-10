@@ -53,6 +53,48 @@
           }
         }
       }
+    },
+    "NSUserTrackingUsageDescription" : {
+      "comment" : "Privacy - Tracking Usage Description. Tracking is optional; diary content is never ad targeting data.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With your permission, we use your advertising identifier to personalize ads and measure ad performance. You can use the app without allowing tracking."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con tu permiso, usamos tu identificador publicitario para personalizar anuncios y medir su rendimiento. Puedes usar la app sin permitir el rastreo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可された場合、広告識別子を使用して広告をパーソナライズし、広告の効果を測定します。トラッキングを許可しなくてもアプリを利用できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동의하시면 광고 식별자를 사용해 맞춤형 광고를 제공하고 광고 효과를 측정합니다. 추적을 허용하지 않아도 앱을 이용할 수 있어요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "经你允许，我们会使用广告标识符提供个性化广告并衡量广告效果。不允许跟踪也能使用本 App。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "經你允許，我們會使用廣告識別碼提供個人化廣告並衡量廣告成效。不允許追蹤也能使用本 App。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
