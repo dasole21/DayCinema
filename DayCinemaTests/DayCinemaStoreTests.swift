@@ -152,9 +152,12 @@ struct DayCinemaStoreTests {
         #expect(duplicateID != sceneID)
         #expect(store.diary(diaryID)?.scenes.last?.content == store.diary(diaryID)?.scenes.first?.content)
         #expect(store.diary(diaryID)?.scenes.last?.image == nil)
-        try store.reorderScenes(diaryID: diaryID, from: IndexSet(integer: 3), to: 0)
+        let lastIndex = try #require(store.diary(diaryID)).scenes.count - 1
+        try store.reorderScenes(diaryID: diaryID, from: IndexSet(integer: lastIndex), to: 0)
         #expect(store.diary(diaryID)?.scenes.first?.id == duplicateID)
-        for _ in 0..<4 { try store.addScene(to: diaryID) }
+        while try #require(store.diary(diaryID)).scenes.count < 8 {
+            try store.addScene(to: diaryID)
+        }
         #expect(throws: DayCinemaError.self) { try store.addScene(to: diaryID) }
         let ids = try #require(store.diary(diaryID)).scenes.map(\.id)
         for id in ids.dropFirst() { try store.deleteScene(diaryID: diaryID, sceneID: id) }
