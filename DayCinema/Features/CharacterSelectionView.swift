@@ -101,18 +101,19 @@ extension CharacterSnapshot {
 
 struct SceneCastSelectionView: View {
     let store: DayCinemaStore
-    let inherited: CharacterSnapshot?
+    let diaryID: UUID
     let select: (Bool, [UUID]) throws -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var selection: SceneCastSelection
     @State private var creating = false
+    @State private var choosingDefault = false
 
     init(
-        store: DayCinemaStore, selected: [CharacterSnapshot]?, inherited: CharacterSnapshot?,
+        store: DayCinemaStore, diaryID: UUID, selected: [CharacterSnapshot]?, inherited: CharacterSnapshot?,
         binding: SceneCastBinding? = nil, select: @escaping (Bool, [UUID]) throws -> Void
     ) {
         self.store = store
-        self.inherited = inherited
+        self.diaryID = diaryID
         self.select = select
         _selection = State(initialValue: SceneCastSelection(selected: selected, inherited: inherited, binding: binding))
     }
@@ -130,7 +131,7 @@ struct SceneCastSelectionView: View {
                             VStack(alignment: .leading, spacing: 5) {
                                 Text("일기의 기본 주인공 사용")
                                     .font(.headline)
-                                Text(inherited?.displayName ?? String(localized: "아직 선택하지 않았어요"))
+                                Text(selection.inherited?.displayName ?? String(localized: "아직 선택하지 않았어요"))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -142,7 +143,11 @@ struct SceneCastSelectionView: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("cast-inherit")
                     .accessibilityAddTraits(selection.includesDefault ? .isSelected : [])
-                    .disabled(inherited == nil)
+                    .disabled(selection.inherited == nil)
+                    Button("기본 주인공 선택", systemImage: "person.crop.circle") {
+                        choosingDefault = true
+                    }
+                    .accessibilityIdentifier("cast-choose-default")
                 }
                 Section {
                     ForEach(available) { character in
@@ -188,6 +193,15 @@ struct SceneCastSelectionView: View {
             }
             .safeAreaInset(edge: .top) { ReelErrorBanner(store: store) }
             .sheet(isPresented: $creating) { CharacterSetupView(store: store) }
+            .sheet(isPresented: $choosingDefault) {
+                CharacterSelectionView(store: store, selected: selection.inherited) { id in
+                    guard let id else { return }
+                    try store.selectCharacter(id, diaryID: diaryID)
+                    if let character = store.diary(diaryID)?.character {
+                        selection.updateDefault(character)
+                    }
+                }
+            }
         }
     }
 }

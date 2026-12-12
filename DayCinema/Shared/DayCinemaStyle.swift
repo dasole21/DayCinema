@@ -102,11 +102,14 @@ struct ReelField: View {
 }
 
 struct GenerationUnavailableNotice: View {
+    var fillsWidth = false
+
     var body: some View {
         Label("현재 기기 환경에서는 이미지 생성을 지원하지 않아 사용할 수 없어요. 글로 하루를 기록하거나 이미지를 직접 선택해 사용할 수 있어요.", systemImage: "info.circle")
             .font(.footnote)
             .foregroundStyle(.secondary)
             .padding(14)
+            .frame(maxWidth: fillsWidth ? .infinity : nil, alignment: .leading)
             .background(ReelStyle.soft, in: RoundedRectangle(cornerRadius: 14))
     }
 }

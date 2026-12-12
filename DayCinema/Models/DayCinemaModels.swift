@@ -43,7 +43,7 @@ struct SceneContent: Codable, Equatable {
     var title = ""
     var action = ""
     var background = ""
-    var mood = String(localized: "차분함")
+    var mood = ""
     var time = ""
     var weather = ""
     var expression = ""

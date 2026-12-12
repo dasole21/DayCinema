@@ -1,36 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "보관함에서 사진을 선택해요." : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose a photo from your library." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige una foto de tu fototeca." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ライブラリから写真を選びます。" } },
-        "ko" : { "stringUnit" : { "state" : "translated", "value" : "보관함에서 사진을 선택해요." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "从照片图库中选择照片。" } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "從照片圖庫中選擇照片。" } }
-      }
-    },
-    "사진을 찍거나 보관함에서 선택해요." : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Take a photo or choose one from your library." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Haz una foto o elige una de tu fototeca." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "写真を撮るか、ライブラリから選びます。" } },
-        "ko" : { "stringUnit" : { "state" : "translated", "value" : "사진을 찍거나 보관함에서 선택해요." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "拍照或从照片图库中选择。" } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "拍照或從照片圖庫中選擇。" } }
-      }
-    },
-    "상영 중 목소리는 장면이 끝나면 멈춰요." : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "During playback, your voice stops when the scene ends." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Durante la reproducción, la voz se detiene al terminar la escena." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "上映中の音声は、シーンが終わると停止します。" } },
-        "ko" : { "stringUnit" : { "state" : "translated", "value" : "상영 중 목소리는 장면이 끝나면 멈춰요." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "播放时，声音会在场景结束时停止。" } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "播放時，聲音會在場景結束時停止。" } }
-      }
-    },
     "" : {
       "localizations" : {
         "en" : {
@@ -981,47 +951,6 @@
         }
       }
     },
-    "AI로 만들지 않고 선택한 이미지를 그대로 사용해요." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use the selected image as it is, without AI generation."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usa la imagen seleccionada tal cual, sin generación con IA."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI生成を使わず、選んだ画像をそのまま使用します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI로 만들지 않고 선택한 이미지를 그대로 사용해요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直接使用所选图片，无需 AI 生成。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直接使用所選圖片，無需 AI 生成。"
-          }
-        }
-      }
-    },
     "AI로 새롭게 만들고 싶다면" : {
       "localizations" : {
         "en" : {
@@ -1138,47 +1067,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DayCinema"
-          }
-        }
-      }
-    },
-    "DayCinema Lab" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DayCinema Lab"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DayCinema Lab"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DayCinema Lab"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DayCinema Lab"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DayCinema Lab"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DayCinema Lab"
           }
         }
       }
@@ -1304,47 +1192,6 @@
         }
       }
     },
-    "ON THE SCREEN" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ON THE SCREEN"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EN PANTALLA"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "スクリーンに"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "화면 위에서"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "画面呈现"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "畫面呈現"
-          }
-        }
-      }
-    },
     "SAME CHARACTER, NEW SCENE" : {
       "localizations" : {
         "en" : {
@@ -1425,87 +1272,6 @@
         }
       }
     },
-    "TODAY'S REEL" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TODAY'S REEL"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LA PELÍCULA DE HOY"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日の一編"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘의 한 편"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日影片"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日影片"
-          }
-        }
-      }
-    },
-    "YOUR EVERYDAY, ON SCREEN" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YOUR EVERYDAY, ON SCREEN"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TU DÍA A DÍA, EN PANTALLA"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "毎日をスクリーンに"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "매일의 기록을 화면으로"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "让每一天跃然荧幕"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "讓每一天躍然螢幕"
-          }
-        }
-      }
-    },
     "YOUR IMAGE, YOUR SCENE" : {
       "localizations" : {
         "en" : {
@@ -1542,47 +1308,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的圖片，你的場景"
-          }
-        }
-      }
-    },
-    "YOUR VOICE" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YOUR VOICE"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TU VOZ"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自分の声"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "나의 목소리"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的声音"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的聲音"
           }
         }
       }
@@ -2151,49 +1876,6 @@
         }
       }
     },
-    "기록 완료를 선택하면 기록을 보관해요." : {
-      "comment" : "A description of the benefits of saving a diary.",
-      "extractionState" : "manual",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose Finish entry to save your entry."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige Finalizar registro para guardar tu entrada."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "「記録を完了」を選ぶと記録が保存されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기록 완료를 선택하면 기록을 보관해요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择“完成记录”即可保存这篇日记。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇「完成記錄」即可儲存這篇日記。"
-          }
-        }
-      }
-    },
     "기록 이미지" : {
       "localizations" : {
         "en" : {
@@ -2590,46 +2272,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "讓回憶成為場景"
-          }
-        }
-      }
-    },
-    "기억하고 싶은 순간을 적어 보세요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Describe a moment you want to remember"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Describe un momento que quieras recordar"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "覚えておきたい瞬間を書いてください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기억하고 싶은 순간을 적어 보세요"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "写下想要记住的瞬间"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "寫下想要記住的瞬間"
           }
         }
       }
@@ -3122,47 +2764,6 @@
         }
       }
     },
-    "내용을 적거나 이미지·녹음을 추가하면 기록을 완료할 수 있어요." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add some text, an image, or a recording to finish this entry."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añade texto, una imagen o una grabación para finalizar este registro."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文章、画像、録音のいずれかを追加すると記録を完了できます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "내용을 적거나 이미지·녹음을 추가하면 기록을 완료할 수 있어요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "填写文字或添加图片、录音后即可完成记录。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "填寫文字或加入圖片、錄音後即可完成記錄。"
-          }
-        }
-      }
-    },
     "녹음 마치고 저장" : {
       "localizations" : {
         "en" : {
@@ -3239,47 +2840,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "刪除錄音"
-          }
-        }
-      }
-    },
-    "녹음 시간은 제한하지 않아요. 상영할 때는 장면이 끝나면 음성도 멈춰요." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "There's no recording time limit. During playback, audio stops when the scene ends."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La grabación no tiene límite de tiempo. Al reproducir, el audio termina cuando acaba la escena."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "録音時間に制限はありません。上映中はシーンが終わると音声も止まります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "녹음 시간은 제한하지 않아요. 상영할 때는 장면이 끝나면 음성도 멈춰요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "录音时长不限。播放时，声音会随场景结束而停止。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "錄音時長不限。播放時，聲音會隨場景結束而停止。"
           }
         }
       }
@@ -4696,44 +4256,42 @@
         }
       }
     },
-    "보관함의 일기 본문과 상영이 끝난 뒤 엔딩 화면에 표시돼요. 이미지 생성에는 사용되지 않아요." : {
-      "comment" : "Day Entry: input order and optional fields.",
-      "extractionState" : "manual",
+    "보관함에서 사진을 선택해요." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shown in your diary in the library and on the ending screen after playback. It is not used to generate images."
+            "value" : "Choose a photo from your library."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se muestra en el texto del diario en tu biblioteca y en la pantalla final de la reproducción. No se usa para generar imágenes."
+            "value" : "Elige una foto de tu fototeca."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ライブラリの日記本文と上映後のエンディング画面に表示されます。画像生成には使われません。"
+            "value" : "ライブラリから写真を選びます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "보관함의 일기 본문과 상영이 끝난 뒤 엔딩 화면에 표시돼요. 이미지 생성에는 사용되지 않아요."
+            "value" : "보관함에서 사진을 선택해요."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示在资料库的日记正文和播放结束后的片尾画面中，不用于生成图片。"
+            "value" : "从照片图库中选择照片。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "顯示在資料庫的日記內文與播放結束後的片尾畫面中，不用於生成圖片。"
+            "value" : "從照片圖庫中選擇照片。"
           }
         }
       }
@@ -4902,6 +4460,10 @@
     },
     "사진 사용하기" : {
       "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Usar una foto" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "写真を使う" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "使用照片" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "使用照片" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5118,50 +4680,12 @@
         }
       }
     },
-    "사진은 주인공을 선택하지 않아도 사용할 수 있어요." : {
-      "comment" : "Day Entry: input order and optional fields.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You can use photos without choosing a main character."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Puedes usar fotos sin elegir un protagonista."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "主人公を選ばなくても写真を使えます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사진은 주인공을 선택하지 않아도 사용할 수 있어요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不选择主角也可以使用照片。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不選擇主角也可以使用照片。"
-          }
-        }
-      }
-    },
     "사진을 선택해 주인공을 만들 수 있어요." : {
       "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige una foto para crear tu personaje." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "写真を選んで主人公を作れます。" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选择照片来创建主角。" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "選擇照片來建立主角。" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5172,6 +4696,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "사진을 선택해 주인공을 만들 수 있어요."
+          }
+        }
+      }
+    },
+    "사진을 찍거나 보관함에서 선택해요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take a photo or choose one from your library."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz una foto o elige una de tu fototeca."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を撮るか、ライブラリから選びます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진을 찍거나 보관함에서 선택해요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍照或从照片图库中选择。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍照或從照片圖庫中選擇。"
           }
         }
       }
@@ -5212,47 +4776,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "參考照片或創建喜歡的形象。\n每個場景都可以選擇已保存的角色。"
-          }
-        }
-      }
-    },
-    "사진이나 파일을 선택해 주인공을 만들 수 있어요." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose a photo or file to create your character."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige una foto o un archivo para crear tu personaje."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "写真やファイルを選んで主人公を作れます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사진이나 파일을 선택해 주인공을 만들 수 있어요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择照片或文件来创建主角。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇照片或檔案來建立主角。"
           }
         }
       }
@@ -5613,6 +5136,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "播放準備確認"
+          }
+        }
+      }
+    },
+    "상영 중 목소리는 장면이 끝나면 멈춰요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "During playback, your voice stops when the scene ends."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante la reproducción, la voz se detiene al terminar la escena."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上映中の音声は、シーンが終わると停止します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상영 중 목소리는 장면이 끝나면 멈춰요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放时，声音会在场景结束时停止。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放時，聲音會在場景結束時停止。"
           }
         }
       }
@@ -8350,47 +7913,6 @@
         }
       }
     },
-    "오늘은 어떤 장면이었나요?" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Which scenes will you remember?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Qué escenas quieres recordar?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日はどんなシーンでしたか？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘은 어떤 장면이었나요?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今天有哪些值得记录的场景？"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今天有哪些值得記錄的場景？"
-          }
-        }
-      }
-    },
     "오늘을\n한 편으로." : {
       "localizations" : {
         "en" : {
@@ -8471,47 +7993,6 @@
         }
       }
     },
-    "오늘의 기본 의상" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today's default outfit"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ropa predeterminada de hoy"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日の基本の服装"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘의 기본 의상"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "当天的默认服装"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "當天的默認服裝"
-          }
-        }
-      }
-    },
     "오늘의 기분" : {
       "localizations" : {
         "en" : {
@@ -8588,47 +8069,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "當天的場景"
-          }
-        }
-      }
-    },
-    "오늘의 제목" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Title of the day"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Título del día"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日のタイトル"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘의 제목"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "当天的标题"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "當天的標題"
           }
         }
       }
@@ -9077,47 +8517,6 @@
         }
       }
     },
-    "월별 보기" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "View month"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver mes"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "月を表示"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "월별 보기"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看月份"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看月份"
-          }
-        }
-      }
-    },
     "위 안내는 관련 법령에 따라 인정되는 이용자의 권리나, 서비스 제공자가 부담하는 법적 책임을 배제하거나 제한하지 않습니다." : {
       "comment" : "Content rights notice; acknowledgement is not a rights license or blanket liability waiver.",
       "localizations" : {
@@ -9276,47 +8675,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跳轉到此日期"
-          }
-        }
-      }
-    },
-    "이 달의 기록을 봅니다." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "View this month's entries."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver las entradas de este mes."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この月の記録を表示します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 달의 기록을 봅니다."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看本月的记录。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看本月的記錄。"
           }
         }
       }
@@ -10324,47 +9682,6 @@
         }
       }
     },
-    "이미지 만들기" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create image"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crear imagen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "画像を作る"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이미지 만들기"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "创建图片"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "創建圖片"
-          }
-        }
-      }
-    },
     "이미지 생성 안내" : {
       "localizations" : {
         "en" : {
@@ -10888,6 +10205,7 @@
       }
     },
     "이미지가 준비된 %lld개 장면으로 미리 볼 수 있어요." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -11650,47 +10968,6 @@
         }
       }
     },
-    "자막과 재생 시간만 바꿀 때는 이미지를 다시 만들지 않아도 돼요." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Changing captions or playback duration doesn't require a new image."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No hace falta crear otra imagen al cambiar los subtítulos o la duración."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "字幕や再生時間だけを変える場合、画像の再生成は不要です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "자막과 재생 시간만 바꿀 때는 이미지를 다시 만들지 않아도 돼요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仅修改字幕和播放时长时，无需重新生成图片。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "僅修改字幕和播放時長時，無需重新生成圖片。"
-          }
-        }
-      }
-    },
     "작성 중" : {
       "localizations" : {
         "en" : {
@@ -11811,46 +11088,6 @@
         }
       }
     },
-    "작성한 내용은 자동으로 저장돼요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your changes are saved automatically."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los cambios se guardan automáticamente."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "内容は自動保存されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "작성한 내용은 자동으로 저장돼요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "内容会自动保存。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "內容會自動保存。"
-          }
-        }
-      }
-    },
     "작성한 내용은 초안으로 저장돼요. 나중에 이어서 작성할 수 있어요." : {
       "localizations" : {
         "en" : {
@@ -11928,46 +11165,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無法完成操作"
-          }
-        }
-      }
-    },
-    "작은 순간들을 장면으로 남겨 보세요.\n하루의 기억이 이어져,\n나만의 영화가 됩니다." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Capture life's small moments as scenes.\nLet the day's memories unfold\ninto a film of your own."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guarda los pequeños momentos en escenas.\nLos recuerdos de tu día se unen\nen tu propia película."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "小さな瞬間をシーンに残しましょう。\n一日の思い出がつながり、\n自分だけの映画になります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "작은 순간들을 장면으로 남겨 보세요.\n하루의 기억이 이어져,\n나만의 영화가 됩니다."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将生活的小小瞬间记录成场景。\n让一天的回忆串联起来，\n成为自己的电影。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將生活的小小瞬間記錄成場景。\n讓一天的回憶串聯起來，\n成為自己的電影。"
           }
         }
       }
@@ -12177,6 +11374,10 @@
     },
     "장면 설명이 바뀌었어요. 기존 이미지로 기록을 이어가거나 이미지를 변경할 수 있어요." : {
       "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La descripción de la escena ha cambiado. Puedes conservar la imagen o elegir otra." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "シーンの説明が変更されました。現在の画像を使い続けるか、画像を変更できます。" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "场景描述已更改。你可以保留当前图片或选择新图片。" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "場景描述已變更。你可以保留目前的圖片或選擇新圖片。" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12187,88 +11388,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "장면 설명이 바뀌었어요. 기존 이미지로 기록을 이어가거나 이미지를 변경할 수 있어요."
-          }
-        }
-      }
-    },
-    "장면 설명이 바뀌었어요. 기존 이미지로 기록을 이어가거나 이미지를 직접 선택할 수 있어요." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The scene description has changed. You can keep the existing image or choose another one."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La descripción de la escena ha cambiado. Puedes conservar la imagen o elegir otra."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "シーンの説明が変わりました。現在の画像を使うか、別の画像を選べます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "장면 설명이 바뀌었어요. 기존 이미지로 기록을 이어가거나 이미지를 직접 선택할 수 있어요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "场景描述已更改。你可以保留现有图片或选择其他图片。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "場景描述已更改。你可以保留現有圖片或選擇其他圖片。"
-          }
-        }
-      }
-    },
-    "장면 설명이 바뀌었어요. 새 이미지를 만들거나 기존 이미지로 기록을 이어갈 수 있어요." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The scene description changed. You can create a new image or keep the previous one."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La descripción cambió. Puedes crear otra imagen o conservar la anterior."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "シーンの説明が変わりました。新しい画像を作るか、元の画像を使って記録を続けられます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "장면 설명이 바뀌었어요. 새 이미지를 만들거나 기존 이미지로 기록을 이어갈 수 있어요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "场景描述已更改。可以创建新图片，也可以继续使用原有图片。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "場景描述已更改。可以創建新圖片，也可以繼續使用原有圖片。"
           }
         }
       }
@@ -12356,6 +11475,10 @@
     },
     "장면 이미지" : {
       "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Imagen de la escena" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "シーン画像" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "场景图片" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "場景圖片" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12650,47 +11773,6 @@
         }
       }
     },
-    "장면에서 별도 선택하지 않으면 이 주인공을 사용해요." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scenes use this character unless you choose others."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las escenas usan este personaje salvo que elijas otros."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "シーンで別に選ばない場合は、この主人公を使います。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "장면에서 별도 선택하지 않으면 이 주인공을 사용해요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未在场景中另行选择时，将使用此角色。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未在場景中另行選擇時，將使用此角色。"
-          }
-        }
-      }
-    },
     "장면은 하나 이상 남겨 주세요." : {
       "localizations" : {
         "en" : {
@@ -12733,6 +11815,10 @@
     },
     "장면을 어떻게 만들까요?" : {
       "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Cómo quieres crear esta escena?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このシーンをどうやって作りますか？" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "你想如何创建这个场景？" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "你想如何建立這個場景？" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13917,46 +13003,6 @@
         }
       }
     },
-    "차분함" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Calm"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Calma"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "穏やか"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "차분함"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "平静"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "平靜"
-          }
-        }
-      }
-    },
     "참고 사진" : {
       "localizations" : {
         "en" : {
@@ -14320,48 +13366,12 @@
         }
       }
     },
-    "카드를 길게 눌러 좌우로 옮기면 순서가 바뀌어요. 눌러서 수정할 수도 있어요." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touch and hold a card, then drag sideways to reorder. Tap to edit."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mantén pulsada una tarjeta y arrástrala a los lados para reordenar. Toca para editar."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カードを長押しして左右に動かすと並べ替えできます。タップで編集できます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "카드를 길게 눌러 좌우로 옮기면 순서가 바뀌어요. 눌러서 수정할 수도 있어요."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "长按卡片后左右拖动即可排序，点击可编辑。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "長按卡片後左右拖動即可排序，點擊可編輯。"
-          }
-        }
-      }
-    },
     "카메라로 촬영" : {
       "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hacer una foto" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "写真を撮る" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "拍照" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "拍照" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14500,6 +13510,10 @@
     },
     "캐릭터로 만들기" : {
       "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Crear con un personaje" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "キャラクターで作る" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "使用角色创建" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "使用角色建立" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14752,47 +13766,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "文件"
-          }
-        }
-      }
-    },
-    "파일에서 선택" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose from Files"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elegir de Archivos"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ファイルから選択"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "파일에서 선택"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "从文件选择"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "從文件選擇"
           }
         }
       }

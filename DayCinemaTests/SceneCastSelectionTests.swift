@@ -59,6 +59,29 @@ struct SceneCastSelectionTests {
         #expect(selection.canApply)
     }
 
+    @Test("기본 주인공 변경 시 중복을 제거하고 다른 등장인물은 유지")
+    func changingDefaultPreservesOtherSelections() {
+        let main = character("기본")
+        let friend = character("친구")
+        let guest = character("손님")
+        var selection = SceneCastSelection(selected: [main, friend, guest], inherited: main)
+        selection.updateDefault(friend)
+        #expect(selection.inherited == friend)
+        #expect(selection.includesDefault)
+        #expect(selection.additionalCharacters == [guest])
+        #expect(selection.characterIDs == [friend.id, guest.id])
+    }
+
+    @Test("기본 주인공이 없을 때 새로 선택하면 기본값 사용")
+    func choosingFirstDefault() {
+        let main = character("기본")
+        var selection = SceneCastSelection(selected: nil, inherited: nil)
+        selection.updateDefault(main)
+        #expect(selection.includesDefault)
+        #expect(selection.canApply)
+        #expect(selection.characterIDs == nil)
+    }
+
     private func character(_ name: String) -> CharacterSnapshot {
         var profile = CharacterProfile.empty
         profile.name = name

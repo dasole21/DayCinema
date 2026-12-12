@@ -2,6 +2,43 @@ import XCTest
 
 @MainActor
 final class DayCinemaFlowTests: XCTestCase {
+    func testSceneModeSwitchShowsRelevantFields() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        app.launchEnvironment["DAYCINEMA_TEST_SESSION"] = UUID().uuidString
+        app.launch()
+        XCTAssertTrue(app.buttons["welcome-start"].waitForExistence(timeout: 15))
+        app.buttons["welcome-start"].tap()
+        XCTAssertTrue(app.buttons["new-diary"].waitForExistence(timeout: 10))
+        app.buttons["new-diary"].tap()
+        XCTAssertTrue(app.buttons["scene-card-0"].waitForExistence(timeout: 10))
+        app.buttons["scene-card-0"].tap()
+        let character = app.buttons["scene-method-character"]
+        XCTAssertTrue(character.waitForExistence(timeout: 10))
+        guard character.isEnabled else {
+            throw XCTSkip("Character mode is unavailable on this device.")
+        }
+        character.tap()
+        XCTAssertTrue(app.textFields["scene-background"].waitForExistence(timeout: 5))
+        app.buttons["scene-choose-character"].tap()
+        XCTAssertTrue(app.buttons["cast-choose-default"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons["취소"].tap()
+        XCTAssertTrue(app.buttons["generate-scene-image"].exists)
+        XCTAssertFalse(app.buttons["upload-photo"].exists)
+        let caption = app.descendants(matching: .any).matching(identifier: "scene-caption").firstMatch
+        XCTAssertTrue(caption.exists)
+        XCTAssertLessThan(app.buttons["generate-scene-image"].frame.minY, caption.frame.minY)
+        app.buttons["scene-method-photo"].tap()
+        XCTAssertFalse(app.textFields["scene-background"].exists)
+        XCTAssertFalse(app.buttons["generate-scene-image"].exists)
+        XCTAssertTrue(app.buttons["upload-photo"].exists)
+        XCTAssertLessThan(app.textFields["scene-title"].frame.minY, app.buttons["upload-photo"].frame.minY)
+        XCTAssertLessThan(app.buttons["upload-photo"].frame.minY, caption.frame.minY)
+        XCTAssertLessThan(caption.frame.minY, app.buttons["narration-record"].frame.minY)
+        character.tap()
+        XCTAssertTrue(app.textFields["scene-background"].waitForExistence(timeout: 5))
+    }
+
     func testScenePhotoMethodShowsOnlyRelevantFields() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
@@ -82,9 +119,9 @@ final class DayCinemaFlowTests: XCTestCase {
 
     func testDayEntrySceneFirstOrderAndReflectionPersistence() throws {
         continueAfterFailure = false
-        for (language, locale, close, apply, happy, characterTitle, textComplete) in [
-            ("ko", "ko_KR", "닫기", "적용", "행복", "주인공 선택", "글로만 기록 완료"),
-            ("en", "en_US", "Close", "Apply", "Happy", "Choose character", "Finish as a text entry")
+        for (language, locale, close, apply, happy, textComplete) in [
+            ("ko", "ko_KR", "닫기", "적용", "행복", "글로만 기록 완료"),
+            ("en", "en_US", "Close", "Apply", "Happy", "Finish as a text entry")
         ] {
             let app = XCUIApplication()
             app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
@@ -118,12 +155,7 @@ final class DayCinemaFlowTests: XCTestCase {
             XCTAssertTrue(app.alerts.staticTexts[exitBody].exists)
             capture(app, "DayEntry-\(language)-Translated-Exit")
             app.alerts.buttons[keepWriting].tap()
-            let character = app.buttons["diary-character"]
-            revealDiaryControlAboveKeyboard(character, in: app)
-            XCTAssertTrue(character.isHittable)
-            character.tap()
-            XCTAssertTrue(app.navigationBars[characterTitle].waitForExistence(timeout: 5))
-            app.navigationBars[characterTitle].buttons[close].tap()
+            XCTAssertFalse(app.buttons["diary-character"].exists)
             card.tap()
             app.buttons["scene-method-photo"].tap()
             let sceneTitle = app.textFields["scene-title"]
@@ -137,14 +169,12 @@ final class DayCinemaFlowTests: XCTestCase {
             let summary = app.textFields["diary-summary"].exists
                 ? app.textFields["diary-summary"] : app.textViews["diary-summary"]
             let title = app.textFields["diary-title"]
-            let help = app.descendants(matching: .any).matching(identifier: "diary-summary-help").firstMatch
             let mood = app.descendants(matching: .any).matching(identifier: "diary-mood").firstMatch
             reveal(title, in: app)
             XCTAssertTrue(review.isEnabled)
-            XCTAssertTrue(help.exists)
-            XCTAssertTrue(help.label.contains(language == "ko" ? "이미지 생성에는 사용되지 않아요" : "not used to generate images"))
+            XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "diary-summary-help").firstMatch.exists)
+            XCTAssertLessThan(title.frame.maxY, summary.frame.minY)
             XCTAssertLessThan(summary.frame.maxY, mood.frame.minY)
-            XCTAssertLessThan(mood.frame.minY, title.frame.minY)
             capture(app, "DayEntry-\(language)-Reflection")
             let summaryText = "A quiet walk and a warm meal. \(language)"
             let titleText = language == "ko" ? "" : "Reflection \(language)"

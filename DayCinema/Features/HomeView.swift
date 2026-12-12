@@ -3,28 +3,43 @@ import SwiftUI
 struct WelcomeView: View {
     let store: DayCinemaStore
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 30) {
-                DayCinemaWordmark(height: 28)
-                    .accessibilityIdentifier("welcome-brand-logo")
-                Spacer(minLength: 10)
-                CinemaStageArtwork()
-                    .frame(height: 235)
-                ReelSectionHeading(eyebrow: "YOUR EVERYDAY, ON SCREEN", title: "오늘을\n한 편으로.")
-                Text("작은 순간들을 장면으로 남겨 보세요.\n하루의 기억이 이어져,\n나만의 영화가 됩니다.")
-                    .font(.body)
-                    .lineSpacing(6)
-                    .foregroundStyle(.secondary)
-                Button("나의 첫 하루 시작하기", systemImage: "arrow.right") { store.perform { try store.finishWelcome() } }
+        GeometryReader { geometry in
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 0) {
+                    DayCinemaWordmark(height: 23)
+                        .accessibilityIdentifier("welcome-brand-logo")
+                    Spacer(minLength: 30)
+                    CinemaStageArtwork()
+                        .frame(height: min(max(geometry.size.height * 0.28, 190), 250))
+                    VStack(spacing: 12) {
+                        Text("오늘을\n한 편으로.")
+                            .font(.system(.title, design: .serif, weight: .semibold))
+                            .foregroundStyle(ReelStyle.ink)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 24)
+                    Spacer(minLength: 30)
+                    Button("나의 첫 하루 시작하기") {
+                        store.perform { try store.finishWelcome() }
+                    }
                     .buttonStyle(ReelButtonStyle())
                     .accessibilityIdentifier("welcome-start")
-                Text("회원가입 없이, 이 기기에 소중히 보관해요.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity)
+                    Text("회원가입 없이, 이 기기에 소중히 보관해요.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 16)
+                }
+                .padding(.horizontal, 28)
+                .padding(.top, 28)
+                .padding(.bottom, 24)
+                .frame(maxWidth: 650)
+                .frame(minHeight: geometry.size.height, alignment: .top)
+                .frame(maxWidth: .infinity)
             }
-            .padding(28)
-            .frame(maxWidth: 650)
         }
         .frame(maxWidth: .infinity)
         .background(ReelStyle.paper)

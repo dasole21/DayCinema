@@ -8,6 +8,16 @@ import UniformTypeIdentifiers
 @Suite("생성 요청과 실제 이미지 품질 판정의 경계")
 @MainActor
 struct GenerationExperimentTests {
+    @Test("새 장면의 분위기는 비어 있고 저장된 분위기는 유지")
+    func sceneMoodDefaultsToEmptyAndPreservesSavedValue() throws {
+        #expect(SceneContent().mood.isEmpty)
+        var scene = SceneContent()
+        scene.mood = "차분함"
+        let data = try JSONEncoder().encode(scene)
+        let restored = try JSONDecoder().decode(SceneContent.self, from: data)
+        #expect(restored.mood == "차분함")
+    }
+
     @Test("기준 캐릭터 없이는 장면 생성 금지")
     func sceneRequiresCharacter() throws {
         let experiment = GenerationExperiment()

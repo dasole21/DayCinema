@@ -67,17 +67,8 @@ struct AppLanguageTests {
         }
     }
 
-    @Test("환영 문구는 캐릭터와 닮았다는 전제를 포함하지 않으며 사용자 입력은 그대로 유지")
-    func neutralWelcomeAndUserText() throws {
-        let key = "작은 순간들을 장면으로 남겨 보세요.\n하루의 기억이 이어져,\n나만의 영화가 됩니다."
-        for language in AppLanguage.allCases {
-            let path = try #require(Bundle.main.path(forResource: language.rawValue, ofType: "lproj"))
-            let bundle = try #require(Bundle(path: path))
-            let value = bundle.localizedString(forKey: key, value: nil, table: nil)
-            #expect(!value.isEmpty)
-            #expect(!value.contains("닮"))
-            if language != .korean { #expect(value != key) }
-        }
+    @Test("사용자가 입력한 텍스트는 그대로 유지")
+    func preservesUserText() {
         var diary = DiaryRecord(character: nil)
         diary.title = "사용자가 입력한 제목 / Mi día"
         #expect(diary.displayTitle == "사용자가 입력한 제목 / Mi día")

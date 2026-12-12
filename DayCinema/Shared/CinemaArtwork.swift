@@ -125,44 +125,17 @@ struct CinemaFilmPerforations: View {
 
 struct CinemaStageArtwork: View {
     var body: some View {
-        ZStack {
-            CinemaCurtainBackdrop()
-            VStack(spacing: 13) {
-                CinemaFilmPerforations()
-                ZStack {
-                    RoundedRectangle(cornerRadius: 8)
-                        .fill(ReelStyle.ivory)
-                    Image(systemName: "film.stack")
-                        .font(.system(size: 48, weight: .light))
-                        .foregroundStyle(ReelStyle.accent)
-                }
-                .frame(width: 205, height: 133)
-                .shadow(color: ReelStyle.gold.opacity(0.15), radius: 22)
-                CinemaFilmPerforations()
-            }
-            .padding(.vertical, 25)
-        }
-        .overlay(alignment: .top) {
-            CinemaMarqueeLights()
-                .frame(height: 10)
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 20))
-        .overlay {
-            RoundedRectangle(cornerRadius: 20)
-                .strokeBorder(ReelStyle.gold.opacity(0.4), lineWidth: 1)
-        }
-        .accessibilityHidden(true)
+        Image("WelcomeCinemaSeat")
+            .resizable()
+            .scaledToFit()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityHidden(true)
     }
 }
 
 struct CinemaArchiveBanner: View {
     var body: some View {
-        HStack(spacing: 14) {
-            Image(systemName: "film.stack")
-                .font(.title2)
-                .foregroundStyle(ReelStyle.gold)
+        HStack {
             VStack(alignment: .leading, spacing: 5) {
                 Text("NOW SHOWING")
                     .font(.caption.weight(.semibold))
@@ -172,15 +145,20 @@ struct CinemaArchiveBanner: View {
                     .font(.system(.subheadline, design: .serif))
                     .foregroundStyle(ReelStyle.ivory)
             }
+            .frame(maxWidth: 180, alignment: .leading)
             Spacer(minLength: 0)
-            Image(systemName: "ticket")
-                .font(.title2)
-                .foregroundStyle(ReelStyle.gold.opacity(0.7))
-                .accessibilityHidden(true)
         }
-        .padding(18)
+        .padding(20)
+        .frame(maxWidth: .infinity, minHeight: 110, alignment: .leading)
         .background {
-            CinemaCurtainBackdrop()
+            GeometryReader { geometry in
+                Image("HomeCinemaBanner")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .clipped()
+                    .accessibilityHidden(true)
+            }
         }
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .accessibilityElement(children: .combine)

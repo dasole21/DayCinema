@@ -2,7 +2,7 @@ import Foundation
 
 // 선택 화면의 임시 상태. 적용 전까지 저장된 장면의 주인공은 바꾸지 않는다.
 struct SceneCastSelection {
-    let inherited: CharacterSnapshot?
+    private(set) var inherited: CharacterSnapshot?
     var includesDefault: Bool
     private(set) var additionalCharacters: [CharacterSnapshot]
 
@@ -35,6 +35,16 @@ struct SceneCastSelection {
     mutating func toggleDefault() {
         guard inherited != nil else { return }
         includesDefault.toggle()
+    }
+
+    mutating func updateDefault(_ character: CharacterSnapshot) {
+        let hadDefault = inherited != nil
+        let wasSelected = isSelected(character)
+        inherited = character
+        additionalCharacters.removeAll { $0.id == character.id }
+        if !hadDefault || wasSelected {
+            includesDefault = true
+        }
     }
 
     mutating func toggle(_ character: CharacterSnapshot) {
