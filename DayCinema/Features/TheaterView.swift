@@ -68,6 +68,7 @@ struct TheaterView: View {
                             .overlay(alignment: .bottom) {
                                 if showingControls {
                                     TheaterOverlayInfo(session: session, captions: $captions)
+                                        .frame(height: 52)
                                         .simultaneousGesture(TapGesture().onEnded { controlsInteraction += 1 })
                                 }
                             }
@@ -338,12 +339,17 @@ private struct TheaterCenterControls: View {
         TimelineView(.animation(minimumInterval: 0.1, paused: !session.playback.isPlaying)) { context in
             let playback = session.snapshot(at: context.date)
             HStack(spacing: compact ? 16 : 28) {
-                Button("이전 장면", systemImage: "backward.end.fill") {
+                Button {
                     session.seek(to: max(0, playback.index - 1))
+                } label: {
+                    Image(systemName: "backward.end.fill")
+                        .frame(width: 44, height: 44)
+                        .background(reduceTransparency ? AnyShapeStyle(ReelStyle.soft) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+                        .contentShape(Circle())
                 }
                 .disabled(playback.index == 0)
-                .frame(width: 44, height: 44)
-                .background(reduceTransparency ? AnyShapeStyle(ReelStyle.soft) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+                .accessibilityLabel("이전 장면")
+                .accessibilityIdentifier("theater-previous")
                 Button {
                     if playback.isPlaying {
                         session.pause()
@@ -362,12 +368,17 @@ private struct TheaterCenterControls: View {
                 }
                 .accessibilityLabel(playback.isPlaying ? "일시 정지" : "재생")
                 .accessibilityIdentifier("theater-play-pause")
-                Button("다음 장면", systemImage: "forward.end.fill") {
+                Button {
                     session.seek(to: playback.index + 1)
+                } label: {
+                    Image(systemName: "forward.end.fill")
+                        .frame(width: 44, height: 44)
+                        .background(reduceTransparency ? AnyShapeStyle(ReelStyle.soft) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+                        .contentShape(Circle())
                 }
                 .disabled(playback.next == nil)
-                .frame(width: 44, height: 44)
-                .background(reduceTransparency ? AnyShapeStyle(ReelStyle.soft) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+                .accessibilityLabel("다음 장면")
+                .accessibilityIdentifier("theater-next")
             }
             .labelStyle(.iconOnly)
             .buttonStyle(.plain)

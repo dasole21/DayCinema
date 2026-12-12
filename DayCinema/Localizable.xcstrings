@@ -1,6 +1,14 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "기록 더보기" : { "localizations" : {
+      "en" : { "stringUnit" : { "state" : "translated", "value" : "Entry options" } },
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Opciones del registro" } },
+      "ja" : { "stringUnit" : { "state" : "translated", "value" : "記録のその他の操作" } },
+      "ko" : { "stringUnit" : { "state" : "translated", "value" : "기록 더보기" } },
+      "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "记录选项" } },
+      "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "記錄選項" } }
+    } },
     "" : {
       "localizations" : {
         "en" : {

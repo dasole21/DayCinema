@@ -187,9 +187,16 @@ private struct SceneCardMenu: View {
         } label: {
             Image(systemName: "ellipsis")
                 .font(.headline)
+                .foregroundStyle(ReelStyle.ink)
                 .frame(width: 44, height: 44)
                 .background(.regularMaterial, in: Circle())
+                .contentShape(Circle())
         }
+        #if os(macOS)
+        .menuStyle(.borderlessButton)
+        .menuIndicator(.hidden)
+        #endif
+        .tint(ReelStyle.ink)
         .accessibilityLabel("장면 더보기")
     }
 }

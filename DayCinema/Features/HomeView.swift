@@ -158,6 +158,7 @@ struct DayCinemaHomeView: View {
                 }
                 .padding(24)
                 .frame(maxWidth: 760)
+                .frame(maxWidth: .infinity)
             }
             .task(id: mode == .month ? selectedDay.monthKey : nil) {
                 if mode == .month { await store.selectMonth(selectedDay.monthKey) } else { store.releaseMonth() }
@@ -301,19 +302,28 @@ private struct ArchiveDayRecords: View {
                                 Spacer()
                                 if !diary.readyScenes.isEmpty {
                                     Button("상영", systemImage: "play.fill") { play(diary) }
-                                        .font(
-                                            .caption
-                                                .bold())
+                                        .font(.caption.bold())
+                                        .buttonStyle(.plain)
+                                        .frame(minHeight: 44)
                                 }
                                 Menu {
                                     Button("수정", systemImage: "pencil") { edit(diary) }
                                     Button("삭제", systemImage: "trash", role: .destructive) { delete(diary) }
                                 } label: {
                                     Image(systemName: "ellipsis")
+                                        .foregroundStyle(ReelStyle.ink)
                                         .frame(width: 44, height: 44)
+                                        .contentShape(Rectangle())
                                 }
+                                #if os(macOS)
+                                .menuStyle(.borderlessButton)
+                                .menuIndicator(.hidden)
+                                #endif
+                                .tint(ReelStyle.ink)
+                                .accessibilityLabel("기록 더보기")
                             }
                             .padding(.horizontal, 16)
+                            .padding(.bottom, 8)
                         }
                         .modifier(ReelGlassSurface(cornerRadius: 22, flat: true))
                     }

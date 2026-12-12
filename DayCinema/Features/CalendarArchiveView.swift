@@ -65,6 +65,7 @@ struct ArchiveNavigation: View {
                     .tag(ArchiveDisplayMode.year)
             }
             .pickerStyle(.segmented)
+            .labelsHidden()
             .padding(3)
             .modifier(ReelGlassSurface(cornerRadius: 12))
             .accessibilityIdentifier("archive-mode")
@@ -189,6 +190,7 @@ private struct ArchiveDayCell: View {
                     .accessibilityHidden(true)
             }
             .frame(maxWidth: .infinity, minHeight: 46)
+            .contentShape(Rectangle())
             .foregroundStyle(selected ? Color.white : ReelStyle.ink)
             .background(
                 selected ? ReelStyle.action : day == .today ? ReelStyle.soft : .clear,
@@ -388,7 +390,11 @@ struct ArchiveDateSelectionView: View {
                                 .tag(year)
                         }
                     }
+#if os(macOS)
+                    .pickerStyle(.menu)
+#else
                     .pickerStyle(.wheel)
+#endif
                     .accessibilityIdentifier("archive-year-picker")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(ReelStyle.paper)
