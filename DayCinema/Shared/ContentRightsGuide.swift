@@ -25,17 +25,35 @@ enum ContentRightsContext {
 
 struct ContentRightsNotice: View {
     let context: ContentRightsContext
+    var showsSummary = true
+    var compact = false
     @State private var showingGuide = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(context.summary)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-            Button("권리 및 이용 안내 보기", systemImage: "info.circle") { showingGuide = true }
-                .font(.footnote)
-                .frame(minHeight: 44)
-                .accessibilityIdentifier(context.detailsIdentifier)
+            if showsSummary {
+                Text(context.summary)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            Button {
+                showingGuide = true
+            } label: {
+                if compact {
+                    Image(systemName: "info.circle")
+                        .font(.body)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                } else {
+                    Label("권리 및 이용 안내 보기", systemImage: "info.circle")
+                        .font(.footnote)
+                        .frame(minHeight: 44)
+                }
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(.secondary)
+            .accessibilityLabel("권리 및 이용 안내 보기")
+            .accessibilityIdentifier(context.detailsIdentifier)
         }
         .sheet(isPresented: $showingGuide) {
             NavigationStack {

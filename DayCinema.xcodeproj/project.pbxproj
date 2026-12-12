@@ -380,6 +380,7 @@
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=xros*]" = LaunchScreen.storyboard;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=xrsimulator*]" = LaunchScreen.storyboard;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "장면과 주인공에 사용할 사진을 촬영합니다.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "장면에 목소리를 녹음해 하루의 기록과 함께 재생합니다.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -428,6 +429,7 @@
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=xros*]" = LaunchScreen.storyboard;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=xrsimulator*]" = LaunchScreen.storyboard;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "장면과 주인공에 사용할 사진을 촬영합니다.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "장면에 목소리를 녹음해 하루의 기록과 함께 재생합니다.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;

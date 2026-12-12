@@ -12,12 +12,17 @@ struct SceneNarrationView: View {
     private var scene: DiaryScene? { store.diary(diaryID)?.scenes.first { $0.id == sceneID } }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            ReelSectionHeading(eyebrow: "YOUR VOICE", title: "이 장면에 목소리를 남겨요")
-            Text("녹음 시간은 제한하지 않아요. 상영할 때는 장면이 끝나면 음성도 멈춰요.")
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("이 장면에 목소리를 남겨요")
+                    .font(.headline)
+                    .foregroundStyle(ReelStyle.ink)
+                Spacer()
+                ContentRightsNotice(context: .narration, showsSummary: false, compact: true)
+            }
+            Text("상영 중 목소리는 장면이 끝나면 멈춰요.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-            ContentRightsNotice(context: .narration)
             if let scene {
                 if let narration = scene.narration {
                     let range = NarrationPlaybackRange(
@@ -88,7 +93,7 @@ struct SceneNarrationView: View {
             }
         }
         .padding(18)
-        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 18))
+        .background(ReelStyle.sceneSectionSurface, in: RoundedRectangle(cornerRadius: 18))
         .onDisappear { recorder.stopAll() }
         .onChange(of: scene?.content.duration) { _, _ in recorder.stopPreview() }
         .onChange(of: scenePhase) { _, phase in

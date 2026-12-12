@@ -30,7 +30,7 @@ struct CharacterSetupView: View {
                         editingCharacterID == nil
                             ? (supportsGeneration
                                 ? "사진을 참고하거나 원하는 모습으로 만들어 보세요.\n저장한 주인공을 장면마다 선택할 수 있어요."
-                                : "사진이나 파일을 선택해 주인공을 만들 수 있어요.")
+                                : "사진을 선택해 주인공을 만들 수 있어요.")
                             : "이름·외형·이미지를 수정할 수 있어요. 기존 일기와 장면의 주인공은 그대로 유지돼요."
                     )
                     .font(.subheadline)
@@ -38,7 +38,6 @@ struct CharacterSetupView: View {
                     .lineSpacing(4)
                     if let draft = store.characterDraft(for: editingCharacterID) {
                         ReelField(title: "주인공의 이름", placeholder: "어떻게 부를까요?", text: profile.name, identifier: "character-name")
-                        CharacterPreview(draft: draft, directory: store.imagesDirectory)
                         if !supportsGeneration { GenerationUnavailableNotice() }
                         if draft.candidate != nil || draft.baseImageFile != nil {
                             Text(
@@ -81,6 +80,9 @@ struct CharacterSetupView: View {
                             Text("참고 이미지는 외형을 안내하는 데 사용돼요. 완전히 같은 얼굴이나 체형이 보장되지는 않아요.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
+                        }
+                        if draft.candidate != nil || draft.baseImageFile != nil || draft.referenceFile != nil {
+                            CharacterPreview(draft: draft, directory: store.imagesDirectory)
                         }
                     }
                 }

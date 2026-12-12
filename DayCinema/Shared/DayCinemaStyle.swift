@@ -13,6 +13,7 @@ enum ReelStyle {
     static let theaterAccent = accent
     static let theaterRed = theaterAccent
     static let gold = Color(red: 0.94, green: 0.78, blue: 0.48)
+    static let sceneSectionSurface = Color(red: 0.14, green: 0.14, blue: 0.15)
 }
 
 struct ReelButtonStyle: ButtonStyle {
@@ -84,6 +85,7 @@ struct ReelField: View {
     @Binding var text: String
     var multiline = false
     var identifier = ""
+    var fieldBackground = ReelStyle.surface
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
@@ -92,7 +94,7 @@ struct ReelField: View {
             TextField(placeholder, text: $text, axis: multiline ? .vertical : .horizontal)
                 .lineLimit(multiline ? 3...6 : 1...1)
                 .padding(15)
-                .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 14))
+                .background(fieldBackground, in: RoundedRectangle(cornerRadius: 14))
                 .accessibilityLabel(Text(title))
                 .accessibilityIdentifier(identifier)
         }

@@ -10,6 +10,7 @@ struct SceneEditorView: View {
     @State private var generation: ImageGenerationInput?
     @State private var comparing = false
     @State private var selectingCharacter = false
+    @State private var imageMethod: SceneImageMethod?
 
     private var content: Binding<SceneContent> {
         Binding(
@@ -24,57 +25,48 @@ struct SceneEditorView: View {
             ScrollView(showsIndicators: false) {
                 if let diary = store.diary(diaryID), let scene = diary.scenes.first(where: { $0.id == sceneID }) {
                     VStack(alignment: .leading, spacing: 24) {
-                        ReelImage(url: (scene.candidate ?? scene.image).map { store.imageURL($0.filename) })
-                            .frame(height: 240)
-                            .clipShape(RoundedRectangle(cornerRadius: 24))
-                        SceneStatusLabel(scene: scene, needsUpdate: diary.needsImageUpdate(scene))
-                        if scene.candidate != nil {
-                            Button("새 이미지 확인", systemImage: "rectangle.on.rectangle") { comparing = true }
-                                .buttonStyle(ReelButtonStyle())
-                        }
-                        if diary.needsImageUpdate(scene) {
-                            Text(supportsGeneration
-                                ? "장면 설명이 바뀌었어요. 새 이미지를 만들거나 기존 이미지로 기록을 이어갈 수 있어요."
-                                : "장면 설명이 바뀌었어요. 기존 이미지로 기록을 이어가거나 이미지를 직접 선택할 수 있어요.")
-                                .font(.footnote)
-                                .foregroundStyle(ReelStyle.amber)
-                        }
-                        Button {
-                            selectingCharacter = true
-                        } label: {
-                            HStack {
-                                VStack(alignment: .leading, spacing: 5) {
-                                    Text("이 장면의 주인공")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                    Text(
-                                        diary.characters(for: scene).isEmpty
-                                            ? String(localized: "주인공 선택")
-                                            : diary.characters(for: scene).map(\.displayName).joined(separator: ", ")
-                                    )
-                                    .font(.headline)
-                                    if scene.followsDiaryCharacter {
-                                        Text("일기 기본 주인공 변경을 따라가요")
+                        SceneImageMethodPicker(selection: $imageMethod, supportsGeneration: supportsGeneration)
+                        if imageMethod == .character {
+                            Button {
+                                selectingCharacter = true
+                            } label: {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 5) {
+                                        Text("이 장면의 주인공")
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
+                                        Text(
+                                            diary.characters(for: scene).isEmpty
+                                                ? String(localized: "주인공 선택")
+                                                : diary.characters(for: scene).map(\.displayName).joined(separator: ", ")
+                                        )
+                                        .font(.headline)
+                                        if scene.followsDiaryCharacter {
+                                            Text("일기 기본 주인공 변경을 따라가요")
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                        }
                                     }
+                                    Spacer()
+                                    Image(systemName: "chevron.down")
                                 }
-                                Spacer()
-                                Image(systemName: "chevron.down")
+                                .padding(16)
+                                .background(ReelStyle.soft, in: RoundedRectangle(cornerRadius: 16))
                             }
-                            .padding(16)
-                            .background(ReelStyle.soft, in: RoundedRectangle(cornerRadius: 16))
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
-                        SceneContentFields(content: content)
-                        SceneNarrationView(store: store, diaryID: diaryID, sceneID: sceneID)
-                        ImageUploadPicker(
-                            onImage: { data in
-                                try store.stageUploadedSceneImage(data, diaryID: diaryID, sceneID: sceneID)
-                                comparing = true
-                            }, onError: { store.errorMessage = $0.localizedDescription })
-                        if !supportsGeneration { GenerationUnavailableNotice() }
-                        if supportsGeneration {
+                        if imageMethod != nil {
+                            SceneContentFields(content: content, showsGenerationFields: imageMethod == .character)
+                            SceneNarrationView(store: store, diaryID: diaryID, sceneID: sceneID)
+                        }
+                        if imageMethod == .photo {
+                            ImageUploadPicker(
+                                onImage: { data in
+                                    try store.stageUploadedSceneImage(data, diaryID: diaryID, sceneID: sceneID)
+                                    comparing = true
+                                }, onError: { store.errorMessage = $0.localizedDescription })
+                        }
+                        if imageMethod == .character && supportsGeneration {
                             if diary.character(for: scene) == nil {
                                 Text("이 장면의 주인공을 선택하면 이미지를 만들 수 있어요.")
                                     .font(.footnote)
@@ -95,6 +87,25 @@ struct SceneEditorView: View {
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
+                        if scene.candidate != nil || scene.image != nil {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("장면 이미지")
+                                    .font(.headline)
+                                ReelImage(url: (scene.candidate ?? scene.image).map { store.imageURL($0.filename) })
+                                    .frame(height: 240)
+                                    .clipShape(RoundedRectangle(cornerRadius: 24))
+                                SceneStatusLabel(scene: scene, needsUpdate: diary.needsImageUpdate(scene))
+                                if scene.candidate != nil {
+                                    Button("새 이미지 확인", systemImage: "rectangle.on.rectangle") { comparing = true }
+                                        .buttonStyle(ReelButtonStyle())
+                                }
+                                if diary.needsImageUpdate(scene) {
+                                    Text("장면 설명이 바뀌었어요. 기존 이미지로 기록을 이어가거나 이미지를 변경할 수 있어요.")
+                                        .font(.footnote)
+                                        .foregroundStyle(ReelStyle.amber)
+                                }
+                            }
+                        }
                     }
                     .padding(24)
                     .frame(maxWidth: 650)
@@ -105,6 +116,12 @@ struct SceneEditorView: View {
             .frame(maxWidth: .infinity)
             .background(ReelStyle.paper)
             .navigationTitle("장면 편집")
+            .onAppear {
+                guard imageMethod == nil,
+                    let scene = store.diary(diaryID)?.scenes.first(where: { $0.id == sceneID }),
+                    let image = scene.candidate ?? scene.image else { return }
+                imageMethod = image.origin == .uploaded ? .photo : .character
+            }
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("적용") { dismiss() } } }
             .safeAreaInset(edge: .top) { ReelErrorBanner(store: store) }
             .sheet(isPresented: $selectingCharacter) {
@@ -129,47 +146,101 @@ struct SceneEditorView: View {
     }
 }
 
+private enum SceneImageMethod {
+    case character
+    case photo
+}
+
+private struct SceneImageMethodPicker: View {
+    @Binding var selection: SceneImageMethod?
+    let supportsGeneration: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("장면을 어떻게 만들까요?")
+                .font(.headline)
+            HStack(spacing: 12) {
+                methodButton("캐릭터로 만들기", icon: "person.crop.square", method: .character)
+                    .disabled(!supportsGeneration)
+                methodButton("사진 사용하기", icon: "photo", method: .photo)
+            }
+            if !supportsGeneration {
+                GenerationUnavailableNotice()
+            }
+        }
+        .padding(18)
+        .background(ReelStyle.sceneSectionSurface, in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    private func methodButton(_ title: LocalizedStringKey, icon: String, method: SceneImageMethod) -> some View {
+        Button {
+            selection = method
+        } label: {
+            Label(title, systemImage: icon)
+                .font(.subheadline.weight(.semibold))
+                .frame(maxWidth: .infinity, minHeight: 64)
+                .background(selection == method ? ReelStyle.action : ReelStyle.surface, in: RoundedRectangle(cornerRadius: 16))
+                .foregroundStyle(selection == method ? .white : ReelStyle.ink)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(method == .photo ? "scene-method-photo" : "scene-method-character")
+        .accessibilityAddTraits(selection == method ? .isSelected : [])
+    }
+}
+
 private struct SceneContentFields: View {
     @Binding var content: SceneContent
+    let showsGenerationFields: Bool
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            ReelField(title: "장면 제목", placeholder: "예: 퇴근길 작은 위로", text: $content.title, identifier: "scene-title")
             ReelField(
-                title: "무슨 일이 있었나요?", placeholder: "예: 창가에 앉아 커피를 마셨어요", text: $content.action, multiline: true,
-                identifier: "scene-action")
-            ReelField(
-                title: "어디였나요?", placeholder: "예: 골목의 작은 카페", text: $content.background, identifier: "scene-background")
-            ReelField(title: "어떤 분위기였나요?", placeholder: "예: 차분함, 따뜻함, 설렘", text: $content.mood)
-            ReelField(
-                title: "이 장면의 의상", placeholder: "비워두면 주인공의 기본 의상을 사용해요", text: $content.outfit,
-                multiline: true, identifier: "scene-outfit")
-            Text("장면 의상을 입력하면 이 장면에만 적용돼요. 비워두면 각 주인공의 기본 의상을 사용해요.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-            DisclosureGroup("장면 자세히 설정") {
-                VStack(spacing: 18) {
-                    ReelField(title: "시간대", placeholder: "예: 해 질 무렵", text: $content.time)
-                    ReelField(title: "날씨와 계절", placeholder: "예: 비가 그친 가을", text: $content.weather)
-                    ReelField(
-                        title: "표정과 자세", placeholder: "예: 웃으며 컵을 두 손으로 감싼 모습", text: $content.expression,
-                        multiline: true)
-                    ReelField(title: "주요 소품", placeholder: "예: 흰 머그컵, 접은 우산", text: $content.props)
-                    ReelField(title: "구도", placeholder: "예: 창가에 앉은 상반신", text: $content.framing)
+                title: "장면 제목", placeholder: "예: 퇴근길 작은 위로", text: $content.title,
+                identifier: "scene-title", fieldBackground: ReelStyle.soft)
+                .padding(18)
+                .background(ReelStyle.sceneSectionSurface, in: RoundedRectangle(cornerRadius: 18))
+            if showsGenerationFields {
+                ReelField(
+                    title: "무슨 일이 있었나요?", placeholder: "예: 창가에 앉아 커피를 마셨어요", text: $content.action, multiline: true,
+                    identifier: "scene-action")
+                ReelField(
+                    title: "어디였나요?", placeholder: "예: 골목의 작은 카페", text: $content.background, identifier: "scene-background")
+                ReelField(title: "어떤 분위기였나요?", placeholder: "예: 차분함, 따뜻함, 설렘", text: $content.mood)
+                ReelField(
+                    title: "이 장면의 의상", placeholder: "비워두면 주인공의 기본 의상을 사용해요", text: $content.outfit,
+                    multiline: true, identifier: "scene-outfit")
+                Text("장면 의상을 입력하면 이 장면에만 적용돼요. 비워두면 각 주인공의 기본 의상을 사용해요.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                DisclosureGroup("장면 자세히 설정") {
+                    VStack(spacing: 18) {
+                        ReelField(title: "시간대", placeholder: "예: 해 질 무렵", text: $content.time)
+                        ReelField(title: "날씨와 계절", placeholder: "예: 비가 그친 가을", text: $content.weather)
+                        ReelField(
+                            title: "표정과 자세", placeholder: "예: 웃으며 컵을 두 손으로 감싼 모습", text: $content.expression,
+                            multiline: true)
+                        ReelField(title: "주요 소품", placeholder: "예: 흰 머그컵, 접은 우산", text: $content.props)
+                        ReelField(title: "구도", placeholder: "예: 창가에 앉은 상반신", text: $content.framing)
+                    }
+                    .padding(.top, 16)
                 }
-                .padding(.top, 16)
+                .padding(16)
+                .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 16))
             }
-            .padding(16)
-            .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 16))
-            ReelSectionHeading(eyebrow: "ON THE SCREEN", title: "상영할 때는 이렇게")
-            ReelField(title: "화면 자막", placeholder: "예: 잠깐 쉬어가도 괜찮았다", text: $content.caption, multiline: true)
-            Stepper(value: $content.duration, in: 3...12, step: 1) {
-                Text("장면 재생 시간 · \(Int(content.duration))초")
+            VStack(alignment: .leading, spacing: 16) {
+                Text("상영할 때는 이렇게")
+                    .font(.headline)
+                    .foregroundStyle(ReelStyle.ink)
+                ReelField(
+                    title: "화면 자막", placeholder: "예: 잠깐 쉬어가도 괜찮았다", text: $content.caption,
+                    multiline: true, fieldBackground: ReelStyle.soft)
+                Stepper(value: $content.duration, in: 3...12, step: 1) {
+                    Text("장면 재생 시간 · \(Int(content.duration))초")
+                }
+                .padding(16)
+                .background(ReelStyle.soft, in: RoundedRectangle(cornerRadius: 14))
             }
-            .padding(16)
-            .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 16))
-            Text("자막과 재생 시간만 바꿀 때는 이미지를 다시 만들지 않아도 돼요.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            .padding(18)
+            .background(ReelStyle.sceneSectionSurface, in: RoundedRectangle(cornerRadius: 18))
         }
     }
 }
