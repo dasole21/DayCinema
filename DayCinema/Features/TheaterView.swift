@@ -187,9 +187,7 @@ struct TheaterView: View {
             directory: directory,
             captions: captions,
             captionSize: TheaterCaptionSize(rawValue: captionSize) ?? .medium,
-            dateText: isMonth
-                ? (diary.calendarDay.date() ?? diary.date).formatted(.dateTime.year().month().locale(AppLanguage.locale))
-                : (diary.calendarDay.date() ?? diary.date).formatted(.dateTime.year().month().day().locale(AppLanguage.locale))
+            dateText: TheaterVideoExporter.filmDate(diary.calendarDay, isMonth: isMonth)
         )
     }
 }

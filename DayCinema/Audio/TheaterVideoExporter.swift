@@ -22,6 +22,11 @@ nonisolated enum TheaterVideoExporter {
     private static let frameRate: Int32 = 30
     private static let stage = CGRect(x: 20, y: 90, width: width - 40, height: height - 180)
 
+    static func filmDate(_ day: DiaryDay, isMonth: Bool) -> String {
+        let yearMonth = String(format: "’%02d %02d", day.year % 100, day.month)
+        return isMonth ? yearMonth : yearMonth + String(format: " %02d", day.day)
+    }
+
     private struct Header {
         let appName: CTLine
         let appNamePosition: CGPoint

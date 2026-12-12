@@ -8,6 +8,13 @@ import UniformTypeIdentifiers
 
 @Suite("극장 영상 내보내기")
 struct TheaterVideoExporterTests {
+    @Test("필름 날짜는 연도 두 자리와 두 자리 월·일을 사용한다")
+    func filmDateFormat() {
+        let day = DiaryDay(year: 2026, month: 12, day: 13)
+        #expect(TheaterVideoExporter.filmDate(day, isMonth: false) == "’26 12 13")
+        #expect(TheaterVideoExporter.filmDate(day, isMonth: true) == "’26 12")
+        #expect(TheaterVideoExporter.filmDate(DiaryDay(year: 2003, month: 1, day: 2), isMonth: false) == "’03 01 02")
+    }
     @Test("앱 이름은 영상 영역의 위쪽과 오른쪽에 같은 여백을 둔다")
     func appNameHasEqualTopAndTrailingInsets() {
         let font = CTFontCreateWithName("HelveticaNeue-Medium" as CFString, 38, nil)
