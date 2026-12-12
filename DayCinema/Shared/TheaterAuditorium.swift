@@ -47,7 +47,7 @@ struct TheaterScreenFrame<Content: View>: View {
             TheaterFilmEdge()
         }
         .padding(.horizontal, 6)
-        .background(ReelStyle.theater.opacity(0.65), in: RoundedRectangle(cornerRadius: 10))
+        .background(.black, in: RoundedRectangle(cornerRadius: 10))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("theater-cinema-screen")
     }

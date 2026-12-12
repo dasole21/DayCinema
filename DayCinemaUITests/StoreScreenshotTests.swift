@@ -2,9 +2,17 @@ import XCTest
 
 final class StoreScreenshotTests: XCTestCase {
     func testCaptureKoreanStoreScreens() throws {
+        captureStoreScreens(language: "ko", locale: "ko_KR")
+    }
+
+    func testCaptureEnglishStoreScreens() throws {
+        captureStoreScreens(language: "en", locale: "en_US")
+    }
+
+    private func captureStoreScreens(language: String, locale: String) {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         app.launchEnvironment["DAYCINEMA_TEST_SESSION"] = UUID().uuidString
         app.launch()
 
