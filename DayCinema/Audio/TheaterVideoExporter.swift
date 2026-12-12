@@ -20,8 +20,29 @@ nonisolated enum TheaterVideoExporter {
     private static let width = 1080
     private static let height = 1920
     private static let frameRate: Int32 = 30
+    private static let stage = CGRect(x: 20, y: 90, width: width - 40, height: height - 180)
 
-    static func export(scenes: [DiaryScene], directory: URL, captions: Bool, captionSize: TheaterCaptionSize, logo: CGImage) async throws -> URL {
+    private struct Header {
+        let appName: CTLine
+        let appNamePosition: CGPoint
+        let date: CTLine
+        let datePosition: CGPoint
+
+        init(dateText: String) {
+            let attributes: [NSAttributedString.Key: Any] = [
+                NSAttributedString.Key(kCTFontAttributeName as String): CTFontCreateWithName("HelveticaNeue-Medium" as CFString, 38, nil),
+                NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(red: 0.96, green: 0.62, blue: 0.22, alpha: 0.95)
+            ]
+            let nameLine = CTLineCreateWithAttributedString(NSAttributedString(string: "DayCinema", attributes: attributes))
+            let dateLine = CTLineCreateWithAttributedString(NSAttributedString(string: dateText, attributes: attributes))
+            appName = nameLine
+            date = dateLine
+            appNamePosition = TheaterVideoExporter.appNameOrigin(in: TheaterVideoExporter.stage, line: nameLine)
+            datePosition = TheaterVideoExporter.dateOrigin(in: TheaterVideoExporter.stage, line: dateLine)
+        }
+    }
+
+    static func export(scenes: [DiaryScene], directory: URL, captions: Bool, captionSize: TheaterCaptionSize, dateText: String) async throws -> URL {
         let scenes = scenes.filter(\.isPlayable)
         guard !scenes.isEmpty else { throw TheaterVideoExportError.noScenes }
         let folder = FileManager.default.temporaryDirectory.appending(path: "DayCinema-Export-\(UUID().uuidString)")
@@ -29,8 +50,10 @@ nonisolated enum TheaterVideoExporter {
         do {
             let video = folder.appending(path: "silent.mov")
             let output = folder.appending(path: "DayCinema.mov")
-            try await render(scenes: scenes, directory: directory, captions: captions, captionSize: captionSize, logo: logo, to: video)
+            try await render(scenes: scenes, directory: directory, captions: captions, captionSize: captionSize, dateText: dateText, to: video)
+            try Task.checkCancellation()
             try await addNarration(scenes: scenes, directory: directory, video: video, output: output)
+            try Task.checkCancellation()
             try? FileManager.default.removeItem(at: video)
             return output
         } catch {
@@ -39,7 +62,7 @@ nonisolated enum TheaterVideoExporter {
         }
     }
 
-    private static func render(scenes: [DiaryScene], directory: URL, captions: Bool, captionSize: TheaterCaptionSize, logo: CGImage, to url: URL) async throws {
+    private static func render(scenes: [DiaryScene], directory: URL, captions: Bool, captionSize: TheaterCaptionSize, dateText: String, to url: URL) async throws {
         let images: [CGImage?] = try scenes.map { scene in
             guard let filename = scene.image?.filename else { return nil }
             guard let source = CGImageSourceCreateWithURL(directory.appending(path: filename) as CFURL, nil),
@@ -51,6 +74,7 @@ nonisolated enum TheaterVideoExporter {
             else { throw TheaterVideoExportError.imageUnavailable }
             return image
         }
+        let header = Header(dateText: dateText)
         let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
             AVVideoCodecKey: AVVideoCodecType.h264,
@@ -86,7 +110,7 @@ nonisolated enum TheaterVideoExporter {
                 let elapsed = Double(number) / Double(frameRate)
                 let blend = index + 1 < scenes.count ? min(1, max(0, (elapsed - (duration - 0.8)) / 0.8)) : 0
                 draw(buffer: buffer, image: images[index], next: index + 1 < images.count ? images[index + 1] : nil,
-                     blend: blend, caption: captions ? scene.playbackCaption : "", captionSize: captionSize, logo: logo)
+                     blend: blend, caption: captions ? scene.playbackCaption : "", captionSize: captionSize, header: header)
                 guard adaptor.append(buffer, withPresentationTime: CMTime(value: frame, timescale: frameRate)) else {
                     throw writer.error ?? TheaterVideoExportError.encodingFailed
                 }
@@ -98,7 +122,7 @@ nonisolated enum TheaterVideoExporter {
         guard writer.status == .completed else { throw writer.error ?? TheaterVideoExportError.encodingFailed }
     }
 
-    private static func draw(buffer: CVPixelBuffer, image: CGImage?, next: CGImage?, blend: Double, caption: String, captionSize: TheaterCaptionSize, logo: CGImage) {
+    private static func draw(buffer: CVPixelBuffer, image: CGImage?, next: CGImage?, blend: Double, caption: String, captionSize: TheaterCaptionSize, header: Header) {
         CVPixelBufferLockBaseAddress(buffer, [])
         defer { CVPixelBufferUnlockBaseAddress(buffer, []) }
         guard let base = CVPixelBufferGetBaseAddress(buffer),
@@ -108,7 +132,6 @@ nonisolated enum TheaterVideoExporter {
         else { return }
         context.setFillColor(CGColor(gray: 0, alpha: 1))
         context.fill(CGRect(x: 0, y: 0, width: width, height: height))
-        let stage = CGRect(x: 20, y: 90, width: width - 40, height: height - 270)
         func drawImage(_ image: CGImage, opacity: Double) {
             let scale = min(stage.width / CGFloat(image.width), stage.height / CGFloat(image.height))
             let size = CGSize(width: CGFloat(image.width) * scale, height: CGFloat(image.height) * scale)
@@ -119,9 +142,13 @@ nonisolated enum TheaterVideoExporter {
         }
         if let image { drawImage(image, opacity: max(0, 1 - blend * 2)) }
         if let next { drawImage(next, opacity: max(0, blend * 2 - 1)) }
-        let logoWidth: CGFloat = 246
-        let logoHeight = logoWidth * CGFloat(logo.height) / CGFloat(logo.width)
-        context.draw(logo, in: CGRect(x: (CGFloat(width) - logoWidth) / 2, y: 1760, width: logoWidth, height: logoHeight))
+        context.saveGState()
+        context.setShadow(offset: CGSize(width: 0, height: -1), blur: 5, color: CGColor(gray: 0, alpha: 0.7))
+        context.textPosition = header.appNamePosition
+        CTLineDraw(header.appName, context)
+        context.textPosition = header.datePosition
+        CTLineDraw(header.date, context)
+        context.restoreGState()
         context.setFillColor(CGColor(gray: 0.75, alpha: 1))
         for index in 0..<12 {
             let x = 22 + CGFloat(index) * 94
@@ -146,6 +173,18 @@ nonisolated enum TheaterVideoExporter {
         context.fillPath()
         let frame = CTFramesetterCreateFrame(framesetter, CFRange(), CGPath(rect: rect, transform: nil), nil)
         CTFrameDraw(frame, context)
+    }
+
+    static func appNameOrigin(in stage: CGRect, line: CTLine) -> CGPoint {
+        let padding: CGFloat = 20
+        let bounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        return CGPoint(x: stage.maxX - padding - bounds.maxX, y: stage.maxY - padding - bounds.maxY)
+    }
+
+    static func dateOrigin(in stage: CGRect, line: CTLine) -> CGPoint {
+        let padding: CGFloat = 20
+        let bounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        return CGPoint(x: stage.minX + padding - bounds.minX, y: stage.maxY - padding - bounds.maxY)
     }
 
     private static func addNarration(scenes: [DiaryScene], directory: URL, video: URL, output: URL) async throws {

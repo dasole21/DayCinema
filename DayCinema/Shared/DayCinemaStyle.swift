@@ -204,9 +204,9 @@ extension View {
         item: Binding<Item?>, @ViewBuilder content: @escaping (Item) -> Theater
     ) -> some View {
         #if os(macOS)
-        sheet(item: item, content: content)
+        sheet(item: item) { item in content(item).appToast() }
         #else
-        fullScreenCover(item: item, content: content)
+        fullScreenCover(item: item) { item in content(item).appToast() }
         #endif
     }
 }

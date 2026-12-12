@@ -58,6 +58,7 @@ struct ContentView: View {
         .background(
             ReelStyle.paper
         )
+        .appToast()
         .task {
             guard showingSplash else {
                 return

@@ -1,10 +1,5 @@
 import SwiftUI
 import AVFoundation
-#if os(macOS)
-import AppKit
-#else
-import Photos
-#endif
 
 enum TheaterCaptionSize: String, CaseIterable {
     case small
@@ -37,8 +32,7 @@ struct TheaterView: View {
     @State private var narration = TheaterNarrationPlayer()
     @State private var showingControls = true
     @State private var controlsInteraction = 0
-    @State private var exporting = false
-    @State private var exportMessage: String?
+    @State private var exportCoordinator = VideoExportCoordinator.shared
 
     init(diary: DiaryRecord, directory: URL, isMonth: Bool = false) {
         self.diary = diary
@@ -54,7 +48,7 @@ struct TheaterView: View {
                 TheaterAuditorium()
                 VStack(spacing: 0) {
                     TheaterHeader(title: diary.displayTitle, date: isMonth ? nil : diary.date, compact: compact,
-                                  exporting: exporting, export: exportVideo, close: { dismiss() })
+                                  exporting: exportCoordinator.isExporting, export: exportVideo, close: { dismiss() })
                     if loading {
                         ProgressView("장면을 준비하는 중")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -114,14 +108,6 @@ struct TheaterView: View {
         .preferredColorScheme(.dark)
         .foregroundStyle(.white)
         .tint(ReelStyle.theaterAccent)
-        .alert("영상 내보내기", isPresented: Binding(
-            get: { exportMessage != nil },
-            set: { if !$0 { exportMessage = nil } }
-        )) {
-            Button("확인", role: .cancel) { exportMessage = nil }
-        } message: {
-            Text(exportMessage ?? "")
-        }
         .task {
             let requests = session.playback.scenes.compactMap { scene -> TheaterImageRequest? in
                 guard let filename = scene.image?.filename else { return nil }
@@ -196,53 +182,15 @@ struct TheaterView: View {
     }
 
     private func exportVideo() {
-        guard !exporting else { return }
-        let renderer = ImageRenderer(content: DayCinemaWordmark(height: 46))
-        renderer.scale = 2
-        guard let logo = renderer.cgImage else {
-            exportMessage = String(localized: "영상을 만들지 못했어요. 다시 시도해 주세요.")
-            return
-        }
-        exporting = true
-        let scenes = session.playback.scenes
-        let includeCaptions = captions
-        let selectedSize = TheaterCaptionSize(rawValue: captionSize) ?? .medium
-        Task {
-            do {
-                let url = try await Task.detached(priority: .userInitiated) {
-                    try await TheaterVideoExporter.export(scenes: scenes, directory: directory,
-                                                          captions: includeCaptions, captionSize: selectedSize, logo: logo)
-                }.value
-                defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
-                #if os(macOS)
-                let panel = NSSavePanel()
-                panel.nameFieldStringValue = "DayCinema.mov"
-                panel.allowedContentTypes = [.movie]
-                if panel.runModal() == .OK, let destination = panel.url {
-                    if FileManager.default.fileExists(atPath: destination.path) {
-                        _ = try FileManager.default.replaceItemAt(destination, withItemAt: url)
-                    } else {
-                        try FileManager.default.copyItem(at: url, to: destination)
-                    }
-                    exportMessage = String(localized: "영상을 저장했어요.")
-                }
-                #else
-                let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
-                guard status == .authorized || status == .limited else {
-                    exportMessage = String(localized: "사진 보관함에 저장하려면 사진 추가 권한이 필요해요.")
-                    exporting = false
-                    return
-                }
-                try await PHPhotoLibrary.shared().performChanges {
-                    PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url)
-                }
-                exportMessage = String(localized: "사진 보관함에 영상을 저장했어요.")
-                #endif
-            } catch {
-                exportMessage = error.localizedDescription
-            }
-            exporting = false
-        }
+        exportCoordinator.start(
+            scenes: session.playback.scenes,
+            directory: directory,
+            captions: captions,
+            captionSize: TheaterCaptionSize(rawValue: captionSize) ?? .medium,
+            dateText: isMonth
+                ? (diary.calendarDay.date() ?? diary.date).formatted(.dateTime.year().month().locale(AppLanguage.locale))
+                : (diary.calendarDay.date() ?? diary.date).formatted(.dateTime.year().month().day().locale(AppLanguage.locale))
+        )
     }
 }
 

@@ -64,6 +64,7 @@ struct ContentRightsNotice: View {
                         }
                     }
             }
+            .appToast()
         }
     }
 }

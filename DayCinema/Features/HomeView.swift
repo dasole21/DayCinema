@@ -213,12 +213,12 @@ struct DayCinemaHomeView: View {
                     editingDiaryID = nil
                     creatingDiary = false
                 }
-            ) { route in DiaryEditorView(store: store, diaryID: route.id, isNew: creatingDiary) }
+            ) { route in DiaryEditorView(store: store, diaryID: route.id, isNew: creatingDiary).appToast() }
             .reelTheater(item: $theater) {
                 TheaterView(diary: $0.diary, directory: store.imagesDirectory, isMonth: $0.isMonth)
             }
-            .sheet(isPresented: $characterSetup) { CharacterSetupView(store: store) }
-            .sheet(isPresented: $settings) { SettingsView(store: store) }
+            .sheet(isPresented: $characterSetup) { CharacterSetupView(store: store).appToast() }
+            .sheet(isPresented: $settings) { SettingsView(store: store).appToast() }
             .sheet(isPresented: $selectingDate) {
                 let years = Array(Set(store.diaryIndex.years + [DiaryDay.today.year, selectedDay.year])).sorted(by: >)
                 ArchiveDateSelectionView(
@@ -230,6 +230,7 @@ struct DayCinemaHomeView: View {
                         selectedDay = $0
                         mode = .month
                     })
+                    .appToast()
             }
             .alert("이 하루를 삭제할까요?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })) {
                 Button("취소", role: .cancel) { deleting = nil }

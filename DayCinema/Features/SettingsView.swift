@@ -102,9 +102,9 @@ struct SettingsView: View {
             .scrollIndicators(.hidden)
             .navigationTitle("설정")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("완료") { dismiss() } } }
-            .sheet(isPresented: $characterSetup) { CharacterSetupView(store: store) }
+            .sheet(isPresented: $characterSetup) { CharacterSetupView(store: store).appToast() }
             .sheet(item: $editingCharacter) { character in
-                CharacterSetupView(store: store, editingCharacterID: character.id)
+                CharacterSetupView(store: store, editingCharacterID: character.id).appToast()
             }
             .safeAreaInset(edge: .top) { ReelErrorBanner(store: store) }
         }

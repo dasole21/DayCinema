@@ -64,7 +64,7 @@ struct CharacterSelectionView: View {
             .navigationTitle("주인공 선택")
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("닫기") { dismiss() } } }
             .safeAreaInset(edge: .top) { ReelErrorBanner(store: store) }
-            .sheet(isPresented: $creating) { CharacterSetupView(store: store) }
+            .sheet(isPresented: $creating) { CharacterSetupView(store: store).appToast() }
         }
     }
 }
@@ -192,7 +192,7 @@ struct SceneCastSelectionView: View {
                 }
             }
             .safeAreaInset(edge: .top) { ReelErrorBanner(store: store) }
-            .sheet(isPresented: $creating) { CharacterSetupView(store: store) }
+            .sheet(isPresented: $creating) { CharacterSetupView(store: store).appToast() }
             .sheet(isPresented: $choosingDefault) {
                 CharacterSelectionView(store: store, selected: selection.inherited) { id in
                     guard let id else { return }
@@ -201,6 +201,7 @@ struct SceneCastSelectionView: View {
                         selection.updateDefault(character)
                     }
                 }
+                .appToast()
             }
         }
     }

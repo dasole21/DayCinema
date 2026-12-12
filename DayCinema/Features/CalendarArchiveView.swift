@@ -411,6 +411,7 @@ struct ArchiveDateSelectionView: View {
                         }
                     }
                 }
+                .appToast()
                 .presentationDetents([.medium])
             }
         }

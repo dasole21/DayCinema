@@ -92,8 +92,8 @@ struct DiaryEditorView: View {
             } message: {
                 Text("장면의 내용과 이미지를 삭제합니다.")
             }
-            .sheet(item: $selection) { route in SceneEditorView(store: store, diaryID: diaryID, sceneID: route.id) }
-            .sheet(isPresented: $reordering) { SceneOrderView(store: store, diaryID: diaryID) }
+            .sheet(item: $selection) { route in SceneEditorView(store: store, diaryID: diaryID, sceneID: route.id).appToast() }
+            .sheet(isPresented: $reordering) { SceneOrderView(store: store, diaryID: diaryID).appToast() }
             .sheet(
                 isPresented: $reviewingCompletion,
                 onDismiss: {
@@ -114,6 +114,7 @@ struct DiaryEditorView: View {
                         }
                         completionConfirmed = true
                     })
+                    .appToast()
             }
             .reelTheater(item: $theater) { TheaterView(diary: $0.diary, directory: store.imagesDirectory) }
         }

@@ -57,6 +57,7 @@ struct GenerationPresenter: ViewModifier {
                             .accessibilityIdentifier("content-rights-continue")
                         }
                 }
+                .appToast()
             }
             .imagePlaygroundSheet(isPresented: $presented, concepts: concepts, sourceImage: reference) { url in
                 if let input {

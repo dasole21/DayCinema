@@ -1,5 +1,6 @@
 import AVFoundation
 import CoreGraphics
+import CoreText
 import ImageIO
 import Testing
 import UniformTypeIdentifiers
@@ -7,11 +8,29 @@ import UniformTypeIdentifiers
 
 @Suite("극장 영상 내보내기")
 struct TheaterVideoExporterTests {
+    @Test("앱 이름은 영상 영역의 위쪽과 오른쪽에 같은 여백을 둔다")
+    func appNameHasEqualTopAndTrailingInsets() {
+        let font = CTFontCreateWithName("HelveticaNeue-Medium" as CFString, 38, nil)
+        let text = NSAttributedString(string: "DayCinema", attributes: [
+            NSAttributedString.Key(kCTFontAttributeName as String): font
+        ])
+        let line = CTLineCreateWithAttributedString(text)
+        let stage = CGRect(x: 20, y: 90, width: 1040, height: 1740)
+        let origin = TheaterVideoExporter.appNameOrigin(in: stage, line: line)
+        let bounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        let rightInset = stage.maxX - origin.x - bounds.maxX
+        let topInset = stage.maxY - origin.y - bounds.maxY
+        #expect(abs(rightInset - topInset) < 0.001)
+        #expect(abs(topInset - 20) < 0.001)
+        let dateOrigin = TheaterVideoExporter.dateOrigin(in: stage, line: line)
+        #expect(abs(dateOrigin.x + bounds.minX - stage.minX - 20) < 0.001)
+        #expect(abs(stage.maxY - dateOrigin.y - bounds.maxY - 20) < 0.001)
+    }
     @Test("이미지가 없는 기록은 내보내지 않는다")
     func emptyScenesFail() async {
         do {
             _ = try await TheaterVideoExporter.export(scenes: [DiaryScene()], directory: .temporaryDirectory,
-                                                       captions: true, captionSize: .medium, logo: try testLogo())
+                                                       captions: true, captionSize: .medium, dateText: "2026. 12. 13.")
             Issue.record("이미지가 없는 기록을 내보냈어요")
         } catch {
             #expect(error is TheaterVideoExportError)
@@ -24,7 +43,7 @@ struct TheaterVideoExporterTests {
         scene.content.duration = 1
         scene.content.action = "오늘의 이야기"
         let result = try await TheaterVideoExporter.export(scenes: [scene], directory: .temporaryDirectory,
-                                                            captions: true, captionSize: .medium, logo: try testLogo())
+                                                            captions: true, captionSize: .medium, dateText: "2026. 12. 13.")
         defer { try? FileManager.default.removeItem(at: result.deletingLastPathComponent()) }
         let asset = AVURLAsset(url: result)
         #expect(try await asset.loadTracks(withMediaType: .video).count == 1)
@@ -32,16 +51,26 @@ struct TheaterVideoExporterTests {
         let generator = AVAssetImageGenerator(asset: asset)
         let (frame, _) = try await generator.image(at: CMTime(seconds: 0.5, preferredTimescale: 600))
         var pixels = [UInt8](repeating: 0, count: 108 * 192 * 4)
-        let hasLogo = pixels.withUnsafeMutableBytes { buffer in
+        let orangeSides = pixels.withUnsafeMutableBytes { buffer -> (Bool, Bool) in
             guard let context = CGContext(data: buffer.baseAddress, width: 108, height: 192, bitsPerComponent: 8,
                                           bytesPerRow: 108 * 4, space: CGColorSpaceCreateDeviceRGB(),
-                                          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+                                          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return (false, false) }
             context.draw(frame, in: CGRect(x: 0, y: 0, width: 108, height: 192))
-            return stride(from: 0, to: buffer.count, by: 4).contains {
-                buffer[$0] > 150 && buffer[$0 + 1] < 80 && buffer[$0 + 2] < 80
+            var left = false
+            var right = false
+            for index in stride(from: 0, to: buffer.count, by: 4) {
+                if buffer[index] > 130 && buffer[index + 1] > 65 && buffer[index + 1] < buffer[index] && buffer[index + 2] < 100 {
+                    if (index / 4) % 108 < 54 {
+                        left = true
+                    } else {
+                        right = true
+                    }
+                }
             }
+            return (left, right)
         }
-        #expect(hasLogo)
+        #expect(orangeSides.0)
+        #expect(orangeSides.1)
     }
 
     @Test("12초 장면 영상 생성")
@@ -50,7 +79,7 @@ struct TheaterVideoExporterTests {
         scene.content.duration = 12
         scene.content.caption = "오늘을 기억하는 장면"
         let result = try await TheaterVideoExporter.export(scenes: [scene], directory: .temporaryDirectory,
-                                                            captions: true, captionSize: .medium, logo: try testLogo())
+                                                            captions: true, captionSize: .medium, dateText: "2026. 12. 13.")
         defer { try? FileManager.default.removeItem(at: result.deletingLastPathComponent()) }
         let asset = AVURLAsset(url: result)
         #expect(abs(try await asset.load(.duration).seconds - 12) < 0.1)
@@ -76,7 +105,7 @@ struct TheaterVideoExporterTests {
         scene.content.duration = 1
         scene.content.caption = "A scene"
         scene.image = GeneratedSceneImage(filename: "scene.png", input: ImageGenerationInput(concepts: [], sourceFile: nil))
-        let result = try await TheaterVideoExporter.export(scenes: [scene], directory: imageDirectory, captions: true, captionSize: .medium, logo: try testLogo())
+        let result = try await TheaterVideoExporter.export(scenes: [scene], directory: imageDirectory, captions: true, captionSize: .medium, dateText: "2026. 12. 13.")
         defer { try? FileManager.default.removeItem(at: result.deletingLastPathComponent()) }
         let asset = AVURLAsset(url: result)
         #expect(try await asset.loadTracks(withMediaType: .video).count == 1)
@@ -92,17 +121,10 @@ struct TheaterVideoExporterTests {
         samples.frameLength = 44100
         try audioFile.write(from: samples)
         scene.narration = SceneNarration(filename: audioURL.lastPathComponent, duration: 1)
-        let narrated = try await TheaterVideoExporter.export(scenes: [scene], directory: imageDirectory, captions: true, captionSize: .medium, logo: try testLogo())
+        let narrated = try await TheaterVideoExporter.export(scenes: [scene], directory: imageDirectory, captions: true, captionSize: .medium, dateText: "2026. 12. 13.")
         defer { try? FileManager.default.removeItem(at: narrated.deletingLastPathComponent()) }
         let narratedAsset = AVURLAsset(url: narrated)
         #expect(try await narratedAsset.loadTracks(withMediaType: .audio).count == 1)
     }
 
-    private func testLogo() throws -> CGImage {
-        let context = try #require(CGContext(data: nil, width: 50, height: 10, bitsPerComponent: 8, bytesPerRow: 0,
-                                             space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
-        context.setFillColor(CGColor(red: 1, green: 0, blue: 0, alpha: 1))
-        context.fill(CGRect(x: 0, y: 0, width: 50, height: 10))
-        return try #require(context.makeImage())
-    }
 }
