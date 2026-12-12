@@ -12,14 +12,6 @@ struct SceneEditorView: View {
     @State private var selectingCharacter = false
     @State private var imageMethod: SceneImageMethod?
 
-    private var allowsCharacterMode: Bool {
-        #if DEBUG && targetEnvironment(simulator)
-        return true
-        #else
-        return supportsGeneration
-        #endif
-    }
-
     private var content: Binding<SceneContent> {
         Binding(
             get: { store.diary(diaryID)?.scenes.first { $0.id == sceneID }?.content ?? SceneContent() },
@@ -35,7 +27,7 @@ struct SceneEditorView: View {
                     VStack(alignment: .leading, spacing: 24) {
                         SceneImageMethodPicker(
                             selection: $imageMethod,
-                            allowsCharacterMode: allowsCharacterMode,
+                            allowsCharacterMode: supportsGeneration,
                             supportsGeneration: supportsGeneration
                         )
                         if imageMethod != nil {
@@ -45,7 +37,7 @@ struct SceneEditorView: View {
                                 .padding(18)
                                 .modifier(ReelGlassSurface(cornerRadius: 18, flat: true))
                         }
-                        if imageMethod == .character && allowsCharacterMode {
+                        if imageMethod == .character && supportsGeneration {
                             VStack(alignment: .leading, spacing: 20) {
                                 Button {
                                     selectingCharacter = true
@@ -145,8 +137,9 @@ struct SceneEditorView: View {
                     try store.selectSceneCast(
                         usesDiaryDefault: usesDefault, additionalIDs: ids, diaryID: diaryID, sceneID: sceneID)
                 }
+                .appToast()
             }
-            .sheet(isPresented: $comparing) { SceneImageReview(store: store, diaryID: diaryID, sceneID: sceneID) }
+            .sheet(isPresented: $comparing) { SceneImageReview(store: store, diaryID: diaryID, sceneID: sceneID).appToast() }
             .modifier(
                 GenerationPresenter(
                     input: $generation, directory: store.imagesDirectory,

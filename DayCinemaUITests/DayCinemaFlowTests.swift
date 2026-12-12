@@ -2,7 +2,39 @@ import XCTest
 
 @MainActor
 final class DayCinemaFlowTests: XCTestCase {
-    func testSceneCardsKeepEqualHeightWithAndWithoutDescription() throws {
+    func testVideoExportContinuesAfterClosingTheater() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        app.launchEnvironment["DAYCINEMA_TEST_SESSION"] = UUID().uuidString
+        app.launch()
+        XCTAssertTrue(app.buttons["welcome-start"].waitForExistence(timeout: 20))
+        app.buttons["welcome-start"].tap()
+        XCTAssertTrue(app.buttons["new-diary"].waitForExistence(timeout: 10))
+        app.buttons["new-diary"].tap()
+        XCTAssertTrue(app.buttons["scene-card-0"].waitForExistence(timeout: 10))
+        app.buttons["scene-card-0"].tap()
+        app.buttons["scene-method-photo"].tap()
+        let title = app.textFields["scene-title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        title.tap()
+        title.typeText("Export test")
+        app.navigationBars.buttons["적용"].tap()
+        let preview = app.buttons["상영 미리보기"]
+        reveal(preview, in: app)
+        preview.tap()
+        let export = app.buttons["theater-export"]
+        XCTAssertTrue(export.waitForExistence(timeout: 10))
+        export.tap()
+        app.buttons["theater-close"].tap()
+        XCTAssertTrue(app.buttons["scene-card-0"].waitForExistence(timeout: 10))
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10))
+        app.activate()
+        XCTAssertTrue(app.staticTexts["사진 보관함에 영상을 저장했어요."].waitForExistence(timeout: 30))
+    }
+
+    func testSceneCardsKeepEqualHeightAndReuseEmptyScene() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
@@ -15,11 +47,14 @@ final class DayCinemaFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["장면 추가"].waitForExistence(timeout: 10))
         app.buttons["장면 추가"].tap()
         XCTAssertTrue(app.buttons["scene-method-character"].waitForExistence(timeout: 10))
-        app.buttons["scene-method-character"].tap()
-        let action = app.textFields["scene-action"]
-        reveal(action, in: app)
-        action.tap()
-        action.typeText("A description that should stay on a single line even when it is very long.")
+        #if targetEnvironment(simulator)
+        XCTAssertFalse(app.buttons["scene-method-character"].isEnabled)
+        #endif
+        app.buttons["scene-method-photo"].tap()
+        let firstTitle = app.textFields["scene-title"]
+        XCTAssertTrue(firstTitle.waitForExistence(timeout: 10))
+        firstTitle.tap()
+        firstTitle.typeText("First scene")
         app.navigationBars.buttons["적용"].tap()
         let first = app.buttons["scene-card-0"]
         XCTAssertTrue(first.waitForExistence(timeout: 10))
