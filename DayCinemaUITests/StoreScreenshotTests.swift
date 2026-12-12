@@ -18,6 +18,8 @@ final class StoreScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["scene-card-0"].waitForExistence(timeout: 10))
         capture("03-diary")
         app.buttons["scene-card-0"].tap()
+        XCTAssertTrue(app.buttons["scene-method-photo"].waitForExistence(timeout: 10))
+        app.buttons["scene-method-photo"].tap()
         XCTAssertTrue(app.textFields["scene-title"].waitForExistence(timeout: 10))
         capture("04-scene")
         let record = app.buttons["narration-record"]

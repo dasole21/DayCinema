@@ -2,6 +2,27 @@ import XCTest
 
 @MainActor
 final class DayCinemaFlowTests: XCTestCase {
+    func testScenePhotoMethodShowsOnlyRelevantFields() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        app.launchEnvironment["DAYCINEMA_TEST_SESSION"] = UUID().uuidString
+        app.launch()
+        XCTAssertTrue(app.buttons["welcome-start"].waitForExistence(timeout: 15))
+        app.buttons["welcome-start"].tap()
+        XCTAssertTrue(app.buttons["new-diary"].waitForExistence(timeout: 10))
+        app.buttons["new-diary"].tap()
+        XCTAssertTrue(app.buttons["scene-card-0"].waitForExistence(timeout: 10))
+        app.buttons["scene-card-0"].tap()
+        let photo = app.buttons["scene-method-photo"]
+        XCTAssertTrue(photo.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.textFields["scene-title"].exists)
+        photo.tap()
+        XCTAssertTrue(app.textFields["scene-title"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.textFields["scene-background"].exists)
+        XCTAssertFalse(app.buttons["generate-scene-image"].exists)
+        XCTAssertTrue(app.buttons["upload-photo"].exists)
+    }
+
     func testDiaryCardsExitConfirmationPersistenceAndSinglePhotoSlot() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -17,19 +38,12 @@ final class DayCinemaFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["scene-card-0"].waitForExistence(timeout: 5))
         capture(app, "03-Horizontal-Scene-Cards")
         app.buttons["scene-card-0"].tap()
+        app.buttons["scene-method-photo"].tap()
         let title = app.textFields["scene-title"]
         XCTAssertTrue(title.waitForExistence(timeout: 5))
         reveal(title, in: app)
         title.tap()
         title.typeText("Morning walk")
-        let action = app.descendants(matching: .any).matching(identifier: "scene-action").firstMatch
-        reveal(action, in: app)
-        action.tap()
-        action.typeText("Walked slowly")
-        let background = app.textFields["scene-background"]
-        reveal(background, in: app)
-        background.tap()
-        background.typeText("A quiet park")
         capture(app, "04-Scene-Editor")
         app.navigationBars.buttons["적용"].tap()
         XCTAssertTrue(app.buttons["scene-card-0"].waitForExistence(timeout: 5))
@@ -111,6 +125,7 @@ final class DayCinemaFlowTests: XCTestCase {
             XCTAssertTrue(app.navigationBars[characterTitle].waitForExistence(timeout: 5))
             app.navigationBars[characterTitle].buttons[close].tap()
             card.tap()
+            app.buttons["scene-method-photo"].tap()
             let sceneTitle = app.textFields["scene-title"]
             XCTAssertTrue(sceneTitle.waitForExistence(timeout: 5))
             let generate = app.buttons["generate-scene-image"]
@@ -272,6 +287,7 @@ final class DayCinemaFlowTests: XCTestCase {
         app.buttons["new-diary"].tap()
         XCTAssertTrue(app.buttons["scene-card-0"].waitForExistence(timeout: 5))
         app.buttons["scene-card-0"].tap()
+        app.buttons["scene-method-photo"].tap()
         let record = app.buttons["narration-record"]
         reveal(record, in: app)
         XCTAssertTrue(record.isEnabled)
@@ -301,6 +317,9 @@ final class DayCinemaFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["readiness-scene-1"].exists)
         capture(app, "Completion-Review-Text-Only")
         app.buttons["readiness-scene-1"].tap()
+        if app.buttons["scene-method-photo"].exists {
+            app.buttons["scene-method-photo"].tap()
+        }
         XCTAssertTrue(app.textFields["scene-title"].waitForExistence(timeout: 5), app.debugDescription)
         XCTAssertFalse(app.navigationBars["상영 준비 확인"].exists)
         capture(app, "Completion-Review-Scene-Editor")
@@ -536,6 +555,7 @@ final class DayCinemaFlowTests: XCTestCase {
             app.buttons["new-diary"].tap()
             XCTAssertTrue(app.buttons["scene-card-0"].waitForExistence(timeout: 5))
             app.buttons["scene-card-0"].tap()
+            app.buttons["scene-method-photo"].tap()
             let narrationDetails = app.buttons["narration-content-rights-details"]
             reveal(narrationDetails, in: app)
             capture(app, "Rights-\(language)-Narration-Notice")
@@ -553,7 +573,7 @@ final class DayCinemaFlowTests: XCTestCase {
             capture(app, "Rights-\(language)-Image-Guide")
             app.navigationBars.buttons[done].tap()
             XCTAssertTrue(app.buttons["upload-photo"].waitForExistence(timeout: 5))
-            XCTAssertTrue(app.buttons["upload-file"].isEnabled)
+            XCTAssertFalse(app.buttons["upload-file"].exists)
             app.terminate()
         }
     }
@@ -699,6 +719,11 @@ final class DayCinemaFlowTests: XCTestCase {
             app.buttons["new-diary"].tap()
             XCTAssertTrue(app.buttons["scene-card-0"].waitForExistence(timeout: 5))
             app.buttons["scene-card-0"].tap()
+            let characterMethod = app.buttons["scene-method-character"]
+            guard characterMethod.isEnabled else {
+                throw XCTSkip("Character image generation is unavailable on this device.")
+            }
+            characterMethod.tap()
             let outfit = app.descendants(matching: .any).matching(identifier: "scene-outfit").firstMatch
             reveal(outfit, in: app)
             XCTAssertTrue(outfit.isHittable)
@@ -708,6 +733,7 @@ final class DayCinemaFlowTests: XCTestCase {
             app.navigationBars.buttons[apply].tap()
             XCTAssertTrue(app.buttons["scene-card-0"].waitForExistence(timeout: 5))
             app.buttons["scene-card-0"].tap()
+            app.buttons["scene-method-character"].tap()
             reveal(outfit, in: app)
             XCTAssertEqual(outfit.value as? String, "Red coat")
             capture(app, "SceneOutfit-\(language)-Saved")
