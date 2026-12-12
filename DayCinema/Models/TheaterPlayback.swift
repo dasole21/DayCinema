@@ -13,6 +13,8 @@ struct TheaterPlayback {
     var duration: Double { max(1, current?.content.duration ?? 5) }
     var progress: Double { min(1, max(0, elapsed / duration)) }
     var blend: Double { next == nil ? 0 : min(1, max(0, (elapsed - (duration - 0.8)) / 0.8)) }
+    var outgoingOpacity: Double { max(0, 1 - blend * 2) }
+    var incomingOpacity: Double { max(0, blend * 2 - 1) }
 
     mutating func play() {
         guard !scenes.isEmpty else { return }

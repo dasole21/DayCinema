@@ -25,6 +25,22 @@ struct TheaterSessionTests {
         #expect(session.snapshot(at: start.addingTimeInterval(5)).current?.id == incomingID)
     }
 
+    @Test("장면 전환 시 두 이미지가 겹치지 않고 현재 위치에서 이전 장면으로 이동")
+    func transitionDoesNotOverlapAndPreviousUsesCurrentSnapshot() {
+        let start = Date(timeIntervalSinceReferenceDate: 100)
+        let session = TheaterPlaybackSession(scenes: scenes(), now: start)
+        session.play(at: start)
+        for offset in [4.3, 4.5, 4.7, 4.9] {
+            let playback = session.snapshot(at: start.addingTimeInterval(offset))
+            #expect(playback.outgoingOpacity == 0 || playback.incomingOpacity == 0)
+        }
+        let now = start.addingTimeInterval(5.2)
+        let current = session.snapshot(at: now)
+        #expect(current.index == 1)
+        session.seek(to: max(0, current.index - 1), at: now)
+        #expect(session.playback.index == 0)
+    }
+
     @Test("일시 정지·재개·탐색 후 시간이 튀지 않음")
     func pauseResumeSeek() {
         let start = Date(timeIntervalSinceReferenceDate: 100)

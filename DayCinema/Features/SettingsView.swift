@@ -5,6 +5,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var characterSetup = false
     @State private var editingCharacter: CharacterSnapshot?
+    @AppStorage(TheaterCaptionSize.storageKey) private var captionSize = TheaterCaptionSize.medium.rawValue
     var body: some View {
         NavigationStack {
             List {
@@ -46,6 +47,14 @@ struct SettingsView: View {
                     Text("캐릭터를 누르면 편집할 수 있어요. 체크박스로 새 일기의 기본 주인공을 선택해 주세요.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                }
+                Section("상영 설정") {
+                    Picker("자막 크기", selection: $captionSize) {
+                        Text("작게").tag(TheaterCaptionSize.small.rawValue)
+                        Text("보통").tag(TheaterCaptionSize.medium.rawValue)
+                        Text("크게").tag(TheaterCaptionSize.large.rawValue)
+                    }
+                    .accessibilityIdentifier("settings-caption-size")
                 }
                 Section("이 기기의 기록") {
                     LabeledContent("보관한 일기") {

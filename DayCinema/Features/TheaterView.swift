@@ -1,6 +1,22 @@
 import SwiftUI
 import AVFoundation
 
+enum TheaterCaptionSize: String, CaseIterable {
+    case small
+    case medium
+    case large
+
+    static let storageKey = "theaterCaptionSize"
+
+    var font: Font {
+        switch self {
+        case .small: .system(.footnote, design: .serif)
+        case .medium: .system(.subheadline, design: .serif)
+        case .large: .system(.body, design: .serif)
+        }
+    }
+}
+
 struct TheaterView: View {
     let diary: DiaryRecord
     let directory: URL
@@ -10,6 +26,7 @@ struct TheaterView: View {
     @State private var session: TheaterPlaybackSession
     @State private var images: [UUID: Image] = [:]
     @State private var captions = true
+    @AppStorage(TheaterCaptionSize.storageKey) private var captionSize = TheaterCaptionSize.medium.rawValue
     @State private var missingImages = false
     @State private var loading = true
     @State private var narration = TheaterNarrationPlayer()
@@ -37,6 +54,7 @@ struct TheaterView: View {
                         TheaterScreenFrame {
                             TheaterStage(
                                 session: session, images: images, captions: captions,
+                                captionSize: TheaterCaptionSize(rawValue: captionSize) ?? .medium,
                                 toggleControls: {
                                     showingControls.toggle()
                                     controlsInteraction += 1
@@ -210,6 +228,7 @@ private struct TheaterStage: View {
     let session: TheaterPlaybackSession
     let images: [UUID: Image]
     let captions: Bool
+    let captionSize: TheaterCaptionSize
     let toggleControls: () -> Void
 
     var body: some View {
@@ -230,7 +249,7 @@ private struct TheaterStage: View {
                             TheaterFrame(
                                 image: images[scene.id], size: geometry.size
                             )
-                            .opacity(index == playback.index ? 1 : index == playback.index + 1 ? playback.blend : 0)
+                            .opacity(index == playback.index ? playback.outgoingOpacity : index == playback.index + 1 ? playback.incomingOpacity : 0)
                             // 이미지 자체는 조작 대상이 아니므로 화면 밖 원본 영역도 터치를 받지 않는다.
                             .allowsHitTesting(false)
                         }
@@ -240,7 +259,7 @@ private struct TheaterStage: View {
                             VStack {
                                 Spacer()
                                 Text(current.content.caption)
-                                    .font(.system(.title3, design: .serif))
+                                    .font(captionSize.font)
                                     .multilineTextAlignment(.center)
                                     .foregroundStyle(.white)
                                     .padding(18)
@@ -316,43 +335,45 @@ private struct TheaterCenterControls: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {
-        let playback = session.playback
-        HStack(spacing: compact ? 16 : 28) {
-            Button("이전 장면", systemImage: "backward.end.fill") {
-                session.seek(to: max(0, playback.index - 1))
-            }
-            .disabled(playback.index == 0)
-            .frame(width: 44, height: 44)
-            .background(reduceTransparency ? AnyShapeStyle(ReelStyle.soft) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
-            Button {
-                if playback.isPlaying {
-                    session.pause()
-                } else {
-                    session.play()
+        TimelineView(.animation(minimumInterval: 0.1, paused: !session.playback.isPlaying)) { context in
+            let playback = session.snapshot(at: context.date)
+            HStack(spacing: compact ? 16 : 28) {
+                Button("이전 장면", systemImage: "backward.end.fill") {
+                    session.seek(to: max(0, playback.index - 1))
                 }
-            } label: {
-                Image(systemName: playback.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.title2)
-                    .frame(width: compact ? 52 : 64, height: compact ? 52 : 64)
-                    .background(reduceTransparency ? AnyShapeStyle(ReelStyle.soft) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
-                    .overlay {
-                        Circle()
-                            .strokeBorder(.white.opacity(0.2), lineWidth: 1)
+                .disabled(playback.index == 0)
+                .frame(width: 44, height: 44)
+                .background(reduceTransparency ? AnyShapeStyle(ReelStyle.soft) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+                Button {
+                    if playback.isPlaying {
+                        session.pause()
+                    } else {
+                        session.play()
                     }
+                } label: {
+                    Image(systemName: playback.isPlaying ? "pause.fill" : "play.fill")
+                        .font(.title2)
+                        .frame(width: compact ? 52 : 64, height: compact ? 52 : 64)
+                        .background(reduceTransparency ? AnyShapeStyle(ReelStyle.soft) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+                        .overlay {
+                            Circle()
+                                .strokeBorder(.white.opacity(0.2), lineWidth: 1)
+                        }
+                }
+                .accessibilityLabel(playback.isPlaying ? "일시 정지" : "재생")
+                .accessibilityIdentifier("theater-play-pause")
+                Button("다음 장면", systemImage: "forward.end.fill") {
+                    session.seek(to: playback.index + 1)
+                }
+                .disabled(playback.next == nil)
+                .frame(width: 44, height: 44)
+                .background(reduceTransparency ? AnyShapeStyle(ReelStyle.soft) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
             }
-            .accessibilityLabel(playback.isPlaying ? "일시 정지" : "재생")
-            .accessibilityIdentifier("theater-play-pause")
-            Button("다음 장면", systemImage: "forward.end.fill") {
-                session.seek(to: playback.index + 1)
-            }
-            .disabled(playback.next == nil)
-            .frame(width: 44, height: 44)
-            .background(reduceTransparency ? AnyShapeStyle(ReelStyle.soft) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+            .labelStyle(.iconOnly)
+            .buttonStyle(.plain)
+            .foregroundStyle(.white)
+            .accessibilityIdentifier("theater-center-controls")
         }
-        .labelStyle(.iconOnly)
-        .buttonStyle(.plain)
-        .foregroundStyle(.white)
-        .accessibilityIdentifier("theater-center-controls")
     }
 }
 
@@ -361,27 +382,30 @@ private struct TheaterOverlayInfo: View {
     @Binding var captions: Bool
 
     var body: some View {
-        HStack {
-            Button(
-                captions ? "자막 켜짐" : "자막 꺼짐", systemImage: captions ? "captions.bubble.fill" : "captions.bubble"
-            ) {
-                captions.toggle()
+        TimelineView(.animation(minimumInterval: 0.1, paused: !session.playback.isPlaying)) { context in
+            let playback = session.snapshot(at: context.date)
+            HStack {
+                Button(
+                    captions ? "자막 켜짐" : "자막 꺼짐", systemImage: captions ? "captions.bubble.fill" : "captions.bubble"
+                ) {
+                    captions.toggle()
+                }
+                .labelStyle(.iconOnly)
+                .frame(width: 44, height: 44)
+                Spacer()
+                Text("\(playback.scenes.isEmpty ? 0 : playback.index + 1) / \(playback.scenes.count)")
+                    .font(.caption.weight(.medium))
+                    .monospacedDigit()
+                    .accessibilityIdentifier("theater-position")
             }
-            .labelStyle(.iconOnly)
-            .frame(width: 44, height: 44)
-            Spacer()
-            Text("\(session.playback.scenes.isEmpty ? 0 : session.playback.index + 1) / \(session.playback.scenes.count)")
-                .font(.caption.weight(.medium))
-                .monospacedDigit()
-                .accessibilityIdentifier("theater-position")
-        }
-        .buttonStyle(.plain)
-        .foregroundStyle(.white)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 4)
-        .background {
-            LinearGradient(colors: [.clear, .black.opacity(0.7)], startPoint: .top, endPoint: .bottom)
-                .allowsHitTesting(false)
+            .buttonStyle(.plain)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 4)
+            .background {
+                LinearGradient(colors: [.clear, .black.opacity(0.7)], startPoint: .top, endPoint: .bottom)
+                    .allowsHitTesting(false)
+            }
         }
     }
 }

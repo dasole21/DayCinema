@@ -296,7 +296,9 @@ struct ArchiveDateSelectionView: View {
     let index: DiaryCalendarIndex
     let selectYear: (Int) -> Void
     let selectDate: (DiaryDay) -> Void
-    @State private var date: Date
+    @State private var day: DiaryDay
+    @State private var choosingYear = false
+    @State private var draftYear: Int
     @Environment(\.dismiss) private var dismiss
 
     init(
@@ -307,7 +309,8 @@ struct ArchiveDateSelectionView: View {
         self.index = index
         self.selectYear = selectYear
         self.selectDate = selectDate
-        _date = State(initialValue: selected.date() ?? Date())
+        _day = State(initialValue: selected)
+        _draftYear = State(initialValue: selected.year)
     }
     var body: some View {
         NavigationStack {
@@ -327,17 +330,44 @@ struct ArchiveDateSelectionView: View {
                                     .foregroundStyle(.secondary)
                             }
                             .padding(16)
-                            .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 14))
+                            .modifier(ReelGlassSurface(cornerRadius: 14, flat: true))
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("archive-year-\(year)")
                     }
-                    DatePicker("다른 날짜로 이동", selection: $date, displayedComponents: .date)
-                        .datePickerStyle(.graphical)
-                        .environment(\.calendar, DiaryDay.calendar)
-                        .accessibilityIdentifier("archive-date-picker")
+                    VStack(alignment: .leading, spacing: 16) {
+                        Button {
+                            draftYear = day.year
+                            choosingYear = true
+                        } label: {
+                            HStack(spacing: 8) {
+                                Text("\(day.year.formatted(.number.grouping(.never).locale(AppLanguage.locale)))년")
+                                    .font(.headline)
+                                Image(systemName: "chevron.down")
+                                    .font(.caption.weight(.semibold))
+                            }
+                            .padding(.horizontal, 12)
+                            .frame(minHeight: 44)
+                            .modifier(ReelGlassSurface(cornerRadius: 12))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("연도 선택")
+                        .accessibilityValue(day.year.formatted(.number.grouping(.never).locale(AppLanguage.locale)))
+                        .accessibilityIdentifier("archive-picker-year-button")
+                        ArchiveMonthCalendar(
+                            month: day.monthKey,
+                            selectedDay: day,
+                            index: index,
+                            selectDay: { day = $0 },
+                            changeMonth: { day = day.monthKey.shifted(by: $0).selecting(day: 1) },
+                            today: { day = .today }
+                        )
+                    }
+                    .padding(16)
+                    .modifier(ReelGlassSurface(cornerRadius: 18, flat: true))
+                    .accessibilityIdentifier("archive-date-picker")
                     Button("이 날짜로 이동") {
-                        selectDate(DiaryDay(date: date))
+                        selectDate(day)
                         dismiss()
                     }
                     .buttonStyle(ReelButtonStyle())
@@ -350,6 +380,33 @@ struct ArchiveDateSelectionView: View {
             .background(ReelStyle.paper)
             .navigationTitle("연도와 날짜 선택")
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("닫기") { dismiss() } } }
+            .sheet(isPresented: $choosingYear) {
+                NavigationStack {
+                    Picker("연도 선택", selection: $draftYear) {
+                        ForEach(1...9999, id: \.self) { year in
+                            Text("\(year.formatted(.number.grouping(.never).locale(AppLanguage.locale)))년")
+                                .tag(year)
+                        }
+                    }
+                    .pickerStyle(.wheel)
+                    .accessibilityIdentifier("archive-year-picker")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(ReelStyle.paper)
+                    .navigationTitle("연도 선택")
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("취소") { choosingYear = false }
+                        }
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("적용") {
+                                day = DiaryMonth(year: draftYear, month: day.month).selecting(day: day.day)
+                                choosingYear = false
+                            }
+                        }
+                    }
+                }
+                .presentationDetents([.medium])
+            }
         }
     }
 }
