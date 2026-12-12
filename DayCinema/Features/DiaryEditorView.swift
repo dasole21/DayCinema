@@ -24,10 +24,14 @@ struct DiaryEditorView: View {
                             store: store, diary: diary, select: { selection = DiaryRoute(id: $0) },
                             reorder: { reordering = true }, delete: { deletingScene = DiaryRoute(id: $0) })
                         Button("장면 추가", systemImage: "plus") {
-                            store.perform { selection = DiaryRoute(id: try store.addScene(to: diaryID)) }
+                            if let scene = diary.scenes.last, scene.isUntouched {
+                                selection = DiaryRoute(id: scene.id)
+                            } else {
+                                store.perform { selection = DiaryRoute(id: try store.addScene(to: diaryID)) }
+                            }
                         }
                         .buttonStyle(ReelButtonStyle(secondary: true))
-                        .disabled(diary.scenes.count >= 8)
+                        .disabled(diary.scenes.count >= 8 && diary.scenes.last?.isUntouched != true)
                         DiaryMetadataFields(store: store, diaryID: diaryID)
                         if !diary.readyScenes.isEmpty {
                             Button("상영 미리보기", systemImage: "play") { theater = TheaterRoute(diary: diary) }

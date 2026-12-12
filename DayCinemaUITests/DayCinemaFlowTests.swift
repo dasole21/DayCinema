@@ -22,10 +22,29 @@ final class DayCinemaFlowTests: XCTestCase {
         action.typeText("A description that should stay on a single line even when it is very long.")
         app.navigationBars.buttons["적용"].tap()
         let first = app.buttons["scene-card-0"]
+        XCTAssertTrue(first.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["scene-card-1"].exists)
+        app.buttons["장면 추가"].tap()
+        XCTAssertTrue(app.buttons["scene-method-photo"].waitForExistence(timeout: 10))
+        app.navigationBars.buttons["적용"].tap()
         let second = app.buttons["scene-card-1"]
         XCTAssertTrue(first.waitForExistence(timeout: 10))
         XCTAssertTrue(second.exists)
         XCTAssertEqual(first.frame.height, second.frame.height, accuracy: 1)
+        app.buttons["장면 추가"].tap()
+        XCTAssertTrue(app.buttons["scene-method-photo"].waitForExistence(timeout: 10))
+        app.buttons["scene-method-photo"].tap()
+        let title = app.textFields["scene-title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        title.tap()
+        title.typeText("Second scene")
+        app.navigationBars.buttons["적용"].tap()
+        XCTAssertTrue(app.buttons["scene-card-1"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["scene-card-2"].exists)
+        app.buttons["장면 추가"].tap()
+        XCTAssertTrue(app.buttons["scene-method-photo"].waitForExistence(timeout: 10))
+        app.navigationBars.buttons["적용"].tap()
+        XCTAssertTrue(app.buttons["scene-card-2"].waitForExistence(timeout: 10))
     }
     func testSceneModeSwitchShowsRelevantFields() throws {
         let app = XCUIApplication()

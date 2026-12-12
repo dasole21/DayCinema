@@ -40,6 +40,28 @@ struct PlanningImprovementsTests {
         #expect(diary.scenes.count == 1)
     }
 
+    @Test("장면의 글, 설정, 이미지 또는 녹음이 바뀌면 빈 기본 장면이 아니다")
+    func untouchedSceneRequiresDefaultValues() {
+        var scene = DiaryScene()
+        #expect(scene.isUntouched)
+        scene.castBinding = SceneCastBinding(usesDiaryDefault: true, additionalCharacters: [])
+        #expect(scene.isUntouched)
+        scene.castBinding = SceneCastBinding(usesDiaryDefault: false, additionalCharacters: [])
+        #expect(!scene.isUntouched)
+        scene.castBinding = nil
+        scene.content.duration = 6
+        #expect(!scene.isUntouched)
+        scene.content = SceneContent()
+        scene.content.title = "장면"
+        #expect(!scene.isUntouched)
+        scene.content = SceneContent()
+        scene.narration = SceneNarration(filename: "voice", duration: 1)
+        #expect(!scene.isUntouched)
+        scene.narration = nil
+        scene.candidate = GeneratedSceneImage(filename: "photo", input: ImageGenerationInput(concepts: [], sourceFile: nil))
+        #expect(!scene.isUntouched)
+    }
+
     @Test("새 기록은 명시적으로 저장하기 전까지 보관함에 남지 않는다")
     func newDiaryRequiresSave() throws {
         let fixture = try Fixture()

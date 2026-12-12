@@ -118,6 +118,11 @@ struct DiaryScene: Codable, Equatable, Identifiable {
     var followsDiaryCharacter: Bool { castBinding?.usesDiaryDefault ?? (selectedCharacters == nil) }
 
     var displayTitle: String { content.title.isEmpty ? String(localized: "이름 없는 장면") : content.title }
+    var isUntouched: Bool {
+        content == SceneContent() && image == nil && candidate == nil && narration == nil
+            && characterOverride == nil && charactersOverride == nil
+            && (castBinding == nil || (castBinding?.usesDiaryDefault == true && castBinding?.additionalCharacters.isEmpty == true))
+    }
     nonisolated var playbackCaption: String {
         if !content.caption.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return content.caption }
         if let _ = image { return "" }
