@@ -1,5 +1,10 @@
 import SwiftUI
 import AVFoundation
+#if os(macOS)
+import AppKit
+#else
+import Photos
+#endif
 
 enum TheaterCaptionSize: String, CaseIterable {
     case small
@@ -32,6 +37,8 @@ struct TheaterView: View {
     @State private var narration = TheaterNarrationPlayer()
     @State private var showingControls = true
     @State private var controlsInteraction = 0
+    @State private var exporting = false
+    @State private var exportMessage: String?
 
     init(diary: DiaryRecord, directory: URL, isMonth: Bool = false) {
         self.diary = diary
@@ -46,7 +53,8 @@ struct TheaterView: View {
             ZStack {
                 TheaterAuditorium()
                 VStack(spacing: 0) {
-                    TheaterHeader(title: diary.displayTitle, date: isMonth ? nil : diary.date, compact: compact, close: { dismiss() })
+                    TheaterHeader(title: diary.displayTitle, date: isMonth ? nil : diary.date, compact: compact,
+                                  exporting: exporting, export: exportVideo, close: { dismiss() })
                     if loading {
                         ProgressView("장면을 준비하는 중")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -106,6 +114,14 @@ struct TheaterView: View {
         .preferredColorScheme(.dark)
         .foregroundStyle(.white)
         .tint(ReelStyle.theaterAccent)
+        .alert("영상 내보내기", isPresented: Binding(
+            get: { exportMessage != nil },
+            set: { if !$0 { exportMessage = nil } }
+        )) {
+            Button("확인", role: .cancel) { exportMessage = nil }
+        } message: {
+            Text(exportMessage ?? "")
+        }
         .task {
             let requests = session.playback.scenes.compactMap { scene -> TheaterImageRequest? in
                 guard let filename = scene.image?.filename else { return nil }
@@ -178,12 +194,64 @@ struct TheaterView: View {
         .frame(minWidth: 300)
         #endif
     }
+
+    private func exportVideo() {
+        guard !exporting else { return }
+        let renderer = ImageRenderer(content: DayCinemaWordmark(height: 46))
+        renderer.scale = 2
+        guard let logo = renderer.cgImage else {
+            exportMessage = String(localized: "영상을 만들지 못했어요. 다시 시도해 주세요.")
+            return
+        }
+        exporting = true
+        let scenes = session.playback.scenes
+        let includeCaptions = captions
+        let selectedSize = TheaterCaptionSize(rawValue: captionSize) ?? .medium
+        Task {
+            do {
+                let url = try await Task.detached(priority: .userInitiated) {
+                    try await TheaterVideoExporter.export(scenes: scenes, directory: directory,
+                                                          captions: includeCaptions, captionSize: selectedSize, logo: logo)
+                }.value
+                defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+                #if os(macOS)
+                let panel = NSSavePanel()
+                panel.nameFieldStringValue = "DayCinema.mov"
+                panel.allowedContentTypes = [.movie]
+                if panel.runModal() == .OK, let destination = panel.url {
+                    if FileManager.default.fileExists(atPath: destination.path) {
+                        _ = try FileManager.default.replaceItemAt(destination, withItemAt: url)
+                    } else {
+                        try FileManager.default.copyItem(at: url, to: destination)
+                    }
+                    exportMessage = String(localized: "영상을 저장했어요.")
+                }
+                #else
+                let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
+                guard status == .authorized || status == .limited else {
+                    exportMessage = String(localized: "사진 보관함에 저장하려면 사진 추가 권한이 필요해요.")
+                    exporting = false
+                    return
+                }
+                try await PHPhotoLibrary.shared().performChanges {
+                    PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url)
+                }
+                exportMessage = String(localized: "사진 보관함에 영상을 저장했어요.")
+                #endif
+            } catch {
+                exportMessage = error.localizedDescription
+            }
+            exporting = false
+        }
+    }
 }
 
 private struct TheaterHeader: View {
     let title: String
     let date: Date?
     let compact: Bool
+    let exporting: Bool
+    let export: () -> Void
     let close: () -> Void
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
@@ -200,6 +268,22 @@ private struct TheaterHeader: View {
                     .lineLimit(1)
             }
             Spacer(minLength: 0)
+            Button(action: export) {
+                Group {
+                    if exporting {
+                        ProgressView()
+                    } else {
+                        Image(systemName: "square.and.arrow.down")
+                    }
+                }
+                .frame(width: 44, height: 44)
+                .background(reduceTransparency ? AnyShapeStyle(ReelStyle.soft) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(exporting)
+            .accessibilityLabel("영상 내보내기")
+            .accessibilityIdentifier("theater-export")
             Button(action: close) {
                 Image(systemName: "xmark")
                     .frame(width: 44, height: 44)
@@ -254,12 +338,12 @@ private struct TheaterStage: View {
                             // 이미지 자체는 조작 대상이 아니므로 화면 밖 원본 영역도 터치를 받지 않는다.
                             .allowsHitTesting(false)
                         }
-                        if captions, let current = playback.current, !current.content.caption.isEmpty,
+                        if captions, let current = playback.current, !current.playbackCaption.isEmpty,
                             !playback.hasEnded
                         {
                             VStack {
                                 Spacer()
-                                Text(current.content.caption)
+                                Text(current.playbackCaption)
                                     .font(captionSize.font)
                                     .multilineTextAlignment(.center)
                                     .foregroundStyle(.white)
@@ -297,12 +381,6 @@ private struct TheaterFrame: View {
                     .scaledToFit()
                     .frame(width: size.width, height: size.height)
                     .clipped()
-            } else {
-                Image(systemName: "photo")
-                    .font(.system(size: 45, weight: .ultraLight))
-                    .foregroundStyle(
-                        .white
-                            .opacity(0.3))
             }
         }
         .frame(width: size.width, height: size.height)

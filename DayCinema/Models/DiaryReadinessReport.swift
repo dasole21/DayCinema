@@ -22,8 +22,8 @@ struct DiaryReadinessReport {
             .map { index, scene in
                 Scene(
                     id: scene.id, number: index + 1, title: scene.displayTitle,
-                    included: scene.image != nil,
-                    excludedNarration: scene.image == nil && scene.narration != nil,
+                    included: scene.isPlayable,
+                    excludedNarration: false,
                     imageNeedsUpdate: diary.needsImageUpdate(scene),
                     unconfirmedImage: scene.candidate != nil)
             }

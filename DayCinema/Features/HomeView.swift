@@ -341,7 +341,7 @@ struct DiaryPoster: View {
         VStack(alignment: .leading, spacing: 14) {
             if featured {
                 ReelImage(
-                    url: diary.readyScenes.first?.image.map { directory.appending(path: $0.filename) }, fill: true
+                    url: diary.readyScenes.compactMap(\.image).first.map { directory.appending(path: $0.filename) }, fill: true
                 )
                 .frame(height: 240)
                 .clipShape(RoundedRectangle(cornerRadius: 20))
@@ -349,7 +349,7 @@ struct DiaryPoster: View {
             HStack(alignment: .top, spacing: 16) {
                 if !featured {
                     Group {
-                        if let image = diary.readyScenes.first?.image {
+                        if let image = diary.readyScenes.compactMap(\.image).first {
                             ReelImage(url: directory.appending(path: image.filename))
                         } else {
                             Image(systemName: "film.stack")

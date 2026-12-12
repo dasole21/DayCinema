@@ -152,7 +152,8 @@ struct SceneEditorView: View {
                     input: $generation, directory: store.imagesDirectory,
                     onImage: { url, input in
                         try store.stageSceneImage(url, diaryID: diaryID, sceneID: sceneID, input: input)
-                    }, onError: { store.errorMessage = $0.localizedDescription }))
+                    }, onError: { store.errorMessage = $0.localizedDescription },
+                    onSuccessDismissed: { comparing = true }))
         }
     }
 }

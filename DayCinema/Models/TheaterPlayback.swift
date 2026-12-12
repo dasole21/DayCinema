@@ -7,7 +7,7 @@ struct TheaterPlayback {
     private(set) var isPlaying = false
     private(set) var hasEnded = false
 
-    init(scenes: [DiaryScene]) { self.scenes = scenes.filter { $0.image != nil } }
+    init(scenes: [DiaryScene]) { self.scenes = scenes.filter(\.isPlayable) }
     var current: DiaryScene? { scenes.indices.contains(index) ? scenes[index] : nil }
     var next: DiaryScene? { scenes.indices.contains(index + 1) ? scenes[index + 1] : nil }
     var duration: Double { max(1, current?.content.duration ?? 5) }

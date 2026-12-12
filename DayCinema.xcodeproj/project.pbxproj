@@ -372,7 +372,7 @@
 				DEVELOPMENT_TEAM = 6DTD8U3GTS;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				ENABLE_USER_SELECTED_FILES = readwrite;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphone*]" = DayCinemaMac.icns;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = LaunchScreen.storyboard;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=xros*]" = LaunchScreen.storyboard;
@@ -383,6 +383,7 @@
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSCameraUsageDescription = "장면과 주인공에 사용할 사진을 촬영합니다.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "장면에 목소리를 녹음해 하루의 기록과 함께 재생합니다.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "완성한 영상을 사진 보관함에 저장합니다.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -422,7 +423,7 @@
 				DEVELOPMENT_TEAM = 6DTD8U3GTS;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				ENABLE_USER_SELECTED_FILES = readwrite;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphone*]" = DayCinemaMac.icns;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = LaunchScreen.storyboard;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=xros*]" = LaunchScreen.storyboard;
@@ -433,6 +434,7 @@
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSCameraUsageDescription = "장면과 주인공에 사용할 사진을 촬영합니다.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "장면에 목소리를 녹음해 하루의 기록과 함께 재생합니다.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "완성한 영상을 사진 보관함에 저장합니다.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;

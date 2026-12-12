@@ -31,11 +31,11 @@ struct DiaryCompletionReview: View {
                         .modifier(ReelGlassSurface(cornerRadius: 18))
                         .accessibilityIdentifier("readiness-summary")
                         if report.playableCount == 0 {
-                            Text("지금은 글로만 기록돼요. 녹음 원본은 보관되며, 이미지를 확정하면 극장에서 함께 재생할 수 있어요.")
+                            Text("내용을 작성하거나 이미지를 추가하면 상영할 수 있어요.")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         } else {
-                            Text("이미지 없는 장면과 그 장면의 녹음은 상영에서 제외돼요. 업데이트하지 않은 장면은 기존 이미지로 상영돼요.")
+                            Text("이미지가 없는 장면은 검정 배경으로 상영돼요. 업데이트하지 않은 장면은 기존 이미지로 상영돼요.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -85,7 +85,7 @@ private struct ReadinessSceneRow: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("\(scene.number). \(scene.title)")
                     .font(.headline)
-                Text(scene.included ? "상영 포함" : "이미지 없음 · 상영 제외")
+                Text(scene.included ? "상영 포함" : "내용 없음 · 상영 제외")
                     .font(.caption)
                 if scene.excludedNarration {
                     Text("이 장면의 녹음도 상영에서 제외돼요")

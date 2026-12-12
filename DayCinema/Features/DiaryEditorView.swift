@@ -218,15 +218,15 @@ private struct SceneThumbnail: View {
             Text("\(number.formatted(.number.precision(.integerLength(2))))  \(scene.displayTitle)")
                 .font(.headline)
                 .foregroundStyle(ReelStyle.ink)
-                .lineLimit(1)
-            if !scene.content.action.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                Text(scene.content.action)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                    .frame(height: 32, alignment: .top)
-            }
+                .lineLimit(1, reservesSpace: true)
+            Text(scene.content.action)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1, reservesSpace: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityHidden(scene.content.action.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             SceneStatusLabel(scene: scene, needsUpdate: needsUpdate)
+                .lineLimit(1)
         }
         .frame(width: 218, alignment: .leading)
         .padding(14)

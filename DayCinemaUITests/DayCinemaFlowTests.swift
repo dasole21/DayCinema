@@ -2,6 +2,31 @@ import XCTest
 
 @MainActor
 final class DayCinemaFlowTests: XCTestCase {
+    func testSceneCardsKeepEqualHeightWithAndWithoutDescription() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        app.launchEnvironment["DAYCINEMA_TEST_SESSION"] = UUID().uuidString
+        app.launch()
+        XCTAssertTrue(app.buttons["welcome-start"].waitForExistence(timeout: 15))
+        app.buttons["welcome-start"].tap()
+        XCTAssertTrue(app.buttons["new-diary"].waitForExistence(timeout: 10))
+        app.buttons["new-diary"].tap()
+        XCTAssertTrue(app.buttons["장면 추가"].waitForExistence(timeout: 10))
+        app.buttons["장면 추가"].tap()
+        XCTAssertTrue(app.buttons["scene-method-character"].waitForExistence(timeout: 10))
+        app.buttons["scene-method-character"].tap()
+        let action = app.textFields["scene-action"]
+        reveal(action, in: app)
+        action.tap()
+        action.typeText("A description that should stay on a single line even when it is very long.")
+        app.navigationBars.buttons["적용"].tap()
+        let first = app.buttons["scene-card-0"]
+        let second = app.buttons["scene-card-1"]
+        XCTAssertTrue(first.waitForExistence(timeout: 10))
+        XCTAssertTrue(second.exists)
+        XCTAssertEqual(first.frame.height, second.frame.height, accuracy: 1)
+    }
     func testSceneModeSwitchShowsRelevantFields() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]

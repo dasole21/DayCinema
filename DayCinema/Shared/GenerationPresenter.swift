@@ -6,11 +6,13 @@ struct GenerationPresenter: ViewModifier {
     let directory: URL
     let onImage: (URL, ImageGenerationInput) throws -> Void
     let onError: (Error) -> Void
+    var onSuccessDismissed: () -> Void = {}
     @AppStorage(ContentRightsPolicy.generationNoticeKey) private var acknowledgedRights = false
     @State private var showingRights = false
     @State private var presented = false
     @State private var reference: Image?
     @State private var concepts: [ImagePlaygroundConcept] = []
+    @State private var awaitingSuccessDismissal = false
 
     private var options: ImagePlaygroundOptions {
         var options = ImagePlaygroundOptions()
@@ -59,7 +61,12 @@ struct GenerationPresenter: ViewModifier {
             .imagePlaygroundSheet(isPresented: $presented, concepts: concepts, sourceImage: reference) { url in
                 if let input {
                     // 생성 결과 URL은 임시 영역이므로 부모의 저장 처리가 끝난 후 닫는다.
-                    do { try onImage(url, input) } catch { onError(error) }
+                    do {
+                        try onImage(url, input)
+                        awaitingSuccessDismissal = true
+                    } catch {
+                        onError(error)
+                    }
                 }
                 input = nil
                 reference = nil
@@ -68,6 +75,17 @@ struct GenerationPresenter: ViewModifier {
                 input = nil
                 reference = nil
                 presented = false
+            }
+            .task(id: presented) {
+                guard !presented, awaitingSuccessDismissal else { return }
+                do {
+                    try await Task.sleep(for: .milliseconds(500))
+                } catch {
+                    return
+                }
+                guard awaitingSuccessDismissal else { return }
+                awaitingSuccessDismissal = false
+                onSuccessDismissed()
             }
             .imagePlaygroundGenerationStyle(.illustration, in: [.illustration])
             .imagePlaygroundOptions(options)

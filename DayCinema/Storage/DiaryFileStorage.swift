@@ -14,6 +14,7 @@ struct DiaryFileEntry: Codable, Equatable, Identifiable {
     var imageFiles: Set<String>?
     var audioFiles: Set<String>?
     var sortDate: Date?
+    var playbackVersion: Int?
     var calendarDay: DiaryDay { day }
 
     init(record: DiaryRecord, revision: UUID = UUID()) {
@@ -25,17 +26,19 @@ struct DiaryFileEntry: Codable, Equatable, Identifiable {
         sceneCount = record.scenes.count
         readySceneCount = record.readyScenes.count
         isPublished = record.isPublished
-        coverFile = record.readyScenes.first?.image?.filename
+        coverFile = record.readyScenes.compactMap(\.image?.filename).first
         var references = DayCinemaLibrary()
         references.diaries = [record]
         imageFiles = references.imageFiles
         audioFiles = references.audioFiles
         sortDate = record.createdAt ?? record.date
+        playbackVersion = 1
     }
     func matches(_ record: DiaryRecord) -> Bool {
         let current = DiaryFileEntry(record: record, revision: revision)
+        let expectedReadyCount = playbackVersion == nil ? record.scenes.filter { $0.image != nil }.count : current.readySceneCount
         return id == current.id && day == current.day && title == current.title && mood == current.mood
-            && sceneCount == current.sceneCount && readySceneCount == current.readySceneCount
+            && sceneCount == current.sceneCount && readySceneCount == expectedReadyCount
             && isPublished == current.isPublished && coverFile == current.coverFile
             && (imageFiles == nil || imageFiles == current.imageFiles)
             && (audioFiles == nil || audioFiles == current.audioFiles)
@@ -109,7 +112,11 @@ struct DiaryFileStorage {
         var entries: [UUID: DiaryFileEntry] = [:]
         for entry in manifest.diaries {
             guard entries[entry.id] == nil, entry.day.isValid else { throw DiaryStorageError.invalidIndex }
-            entries[entry.id] = entry
+            if entry.playbackVersion == nil, let record = try? readRecord(entry) {
+                entries[entry.id] = DiaryFileEntry(record: record, revision: entry.revision)
+            } else {
+                entries[entry.id] = entry
+            }
         }
         return (library, entries)
     }

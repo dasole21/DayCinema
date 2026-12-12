@@ -16,12 +16,42 @@
     "NSCameraUsageDescription" : {
       "comment" : "Privacy - Camera Usage Description",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Take photos to use in your scenes and characters." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Haz fotos para usarlas en tus escenas y personajes." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "シーンや主人公に使用する写真を撮影します。" } },
-        "ko" : { "stringUnit" : { "state" : "translated", "value" : "장면과 주인공에 사용할 사진을 촬영합니다." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "拍摄用于场景和角色的照片。" } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "拍攝用於場景和角色的照片。" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take photos to use in your scenes and characters."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz fotos para usarlas en tus escenas y personajes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シーンや主人公に使用する写真を撮影します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "장면과 주인공에 사용할 사진을 촬영합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍摄用于场景和角色的照片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍攝用於場景和角色的照片。"
+          }
+        }
       }
     },
     "NSMicrophoneUsageDescription" : {
@@ -61,6 +91,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "為場景錄制聲音，並與當天的回憶一起播放。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Privacy - Photo Library Additions Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "완성한 영상을 사진 보관함에 저장합니다."
           }
         }
       }

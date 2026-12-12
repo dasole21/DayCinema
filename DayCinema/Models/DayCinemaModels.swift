@@ -118,6 +118,17 @@ struct DiaryScene: Codable, Equatable, Identifiable {
     var followsDiaryCharacter: Bool { castBinding?.usesDiaryDefault ?? (selectedCharacters == nil) }
 
     var displayTitle: String { content.title.isEmpty ? String(localized: "이름 없는 장면") : content.title }
+    nonisolated var playbackCaption: String {
+        if !content.caption.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return content.caption }
+        if let _ = image { return "" }
+        if !content.action.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return content.action }
+        return content.title
+    }
+    nonisolated var isPlayable: Bool {
+        if let _ = image { return true }
+        if let _ = narration { return true }
+        return !playbackCaption.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
 }
 
 struct DiaryRecord: Codable, Equatable, Identifiable {
@@ -149,7 +160,7 @@ struct DiaryRecord: Codable, Equatable, Identifiable {
     }
 
     var displayTitle: String { title.isEmpty ? String(localized: "아직 이름 없는 하루") : title }
-    var readyScenes: [DiaryScene] { scenes.filter { $0.image != nil } }
+    var readyScenes: [DiaryScene] { scenes.filter(\.isPlayable) }
 
     var hasEntryContent: Bool {
         if [title, summary].contains(where: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
