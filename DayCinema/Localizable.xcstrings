@@ -3608,6 +3608,7 @@
       }
     },
     "만들어진 이미지는 기준 캐릭터와 비교한 뒤 사용해 주세요. 기존 이미지는 새 장면을 확정할 때까지 유지돼요." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4460,20 +4461,40 @@
     },
     "사진 사용하기" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Usar una foto" } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "写真を使う" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "使用照片" } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "使用照片" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use a photo"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar una foto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を使う"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "사진 사용하기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用照片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用照片"
           }
         }
       }
@@ -4682,20 +4703,40 @@
     },
     "사진을 선택해 주인공을 만들 수 있어요." : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige una foto para crear tu personaje." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "写真を選んで主人公を作れます。" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选择照片来创建主角。" } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "選擇照片來建立主角。" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose a photo to create your character."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una foto para crear tu personaje."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を選んで主人公を作れます。"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "사진을 선택해 주인공을 만들 수 있어요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择照片来创建主角。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇照片來建立主角。"
           }
         }
       }
@@ -4821,6 +4862,7 @@
       }
     },
     "상반신, 정면" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9281,6 +9323,7 @@
       }
     },
     "이 장면의 주인공을 선택하면 이미지를 만들 수 있어요." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -11374,20 +11417,40 @@
     },
     "장면 설명이 바뀌었어요. 기존 이미지로 기록을 이어가거나 이미지를 변경할 수 있어요." : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "La descripción de la escena ha cambiado. Puedes conservar la imagen o elegir otra." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "シーンの説明が変更されました。現在の画像を使い続けるか、画像を変更できます。" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "场景描述已更改。你可以保留当前图片或选择新图片。" } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "場景描述已變更。你可以保留目前的圖片或選擇新圖片。" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The scene description has changed. Keep the current image or choose a new one."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La descripción de la escena ha cambiado. Puedes conservar la imagen o elegir otra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シーンの説明が変更されました。現在の画像を使い続けるか、画像を変更できます。"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "장면 설명이 바뀌었어요. 기존 이미지로 기록을 이어가거나 이미지를 변경할 수 있어요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "场景描述已更改。你可以保留当前图片或选择新图片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場景描述已變更。你可以保留目前的圖片或選擇新圖片。"
           }
         }
       }
@@ -11434,6 +11497,7 @@
     },
     "장면 의상을 입력하면 이 장면에만 적용돼요. 비워두면 각 주인공의 기본 의상을 사용해요." : {
       "comment" : "Character editing and per-scene outfit selection.",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -11475,20 +11539,40 @@
     },
     "장면 이미지" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Imagen de la escena" } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "シーン画像" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "场景图片" } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "場景圖片" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scene image"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imagen de la escena"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シーン画像"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "장면 이미지"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "场景图片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場景圖片"
           }
         }
       }
@@ -11815,20 +11899,40 @@
     },
     "장면을 어떻게 만들까요?" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Cómo quieres crear esta escena?" } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このシーンをどうやって作りますか？" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "你想如何创建这个场景？" } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "你想如何建立這個場景？" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "How would you like to create this scene?"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cómo quieres crear esta escena?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このシーンをどうやって作りますか？"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "장면을 어떻게 만들까요?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你想如何创建这个场景？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你想如何建立這個場景？"
           }
         }
       }
@@ -13368,20 +13472,40 @@
     },
     "카메라로 촬영" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hacer una foto" } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "写真を撮る" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "拍照" } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "拍照" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Take a photo"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacer una foto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を撮る"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "카메라로 촬영"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍照"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍照"
           }
         }
       }
@@ -13510,20 +13634,40 @@
     },
     "캐릭터로 만들기" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Crear con un personaje" } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "キャラクターで作る" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "使用角色创建" } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "使用角色建立" } },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Create with a character"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear con un personaje"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャラクターで作る"
+          }
+        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "캐릭터로 만들기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用角色创建"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用角色建立"
           }
         }
       }

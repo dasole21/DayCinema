@@ -93,7 +93,7 @@ struct SceneNarrationView: View {
             }
         }
         .padding(18)
-        .background(ReelStyle.sceneSectionSurface, in: RoundedRectangle(cornerRadius: 18))
+        .modifier(ReelGlassSurface(cornerRadius: 18, flat: true))
         .onDisappear { recorder.stopAll() }
         .onChange(of: scene?.content.duration) { _, _ in recorder.stopPreview() }
         .onChange(of: scenePhase) { _, phase in

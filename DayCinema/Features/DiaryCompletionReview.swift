@@ -28,7 +28,7 @@ struct DiaryCompletionReview: View {
                         }
                         .padding(18)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(ReelStyle.soft, in: RoundedRectangle(cornerRadius: 18))
+                        .modifier(ReelGlassSurface(cornerRadius: 18))
                         .accessibilityIdentifier("readiness-summary")
                         if report.playableCount == 0 {
                             Text("지금은 글로만 기록돼요. 녹음 원본은 보관되며, 이미지를 확정하면 극장에서 함께 재생할 수 있어요.")
@@ -108,6 +108,6 @@ private struct ReadinessSceneRow: View {
                 .font(.caption)
         }
         .padding(16)
-        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 16))
+        .modifier(ReelGlassSurface(cornerRadius: 16))
     }
 }

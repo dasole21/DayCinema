@@ -2,6 +2,36 @@ import SwiftUI
 
 enum ArchiveDisplayMode: Hashable { case month, year }
 
+struct ArchivePrimaryButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.body.weight(.semibold))
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .foregroundStyle(.white)
+            .background {
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(
+                        LinearGradient(
+                            colors: [ReelStyle.action, Color(red: 0.53, green: 0.02, blue: 0.07)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 16)
+                            .strokeBorder(ReelStyle.accent.opacity(0.45), lineWidth: 1)
+                    }
+                    .shadow(color: ReelStyle.action.opacity(reduceTransparency ? 0 : 0.25), radius: 12, y: 4)
+            }
+            .contentShape(Rectangle())
+            .saturation(isEnabled ? 1 : 0)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.45)
+    }
+}
+
 struct ArchiveNavigation: View {
     let year: Int
     @Binding var mode: ArchiveDisplayMode
@@ -23,7 +53,7 @@ struct ArchiveNavigation: View {
                             .font(.caption)
                     }
                     .padding(12)
-                    .background(ReelStyle.soft, in: RoundedRectangle(cornerRadius: 12))
+                    .modifier(ReelGlassSurface(cornerRadius: 12))
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("archive-select-year")
@@ -35,6 +65,8 @@ struct ArchiveNavigation: View {
                     .tag(ArchiveDisplayMode.year)
             }
             .pickerStyle(.segmented)
+            .padding(3)
+            .modifier(ReelGlassSurface(cornerRadius: 12))
             .accessibilityIdentifier("archive-mode")
         }
     }
@@ -161,6 +193,11 @@ private struct ArchiveDayCell: View {
             .background(
                 selected ? ReelStyle.action : day == .today ? ReelStyle.soft : .clear,
                 in: RoundedRectangle(cornerRadius: 12))
+            .overlay {
+                RoundedRectangle(cornerRadius: 12)
+                    .strokeBorder(selected ? ReelStyle.accent.opacity(0.65) : .clear, lineWidth: 1)
+            }
+            .shadow(color: selected ? ReelStyle.action.opacity(0.3) : .clear, radius: 8)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(day.displayTitle), \(count)편")

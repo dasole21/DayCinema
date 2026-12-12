@@ -161,6 +161,11 @@ struct CinemaArchiveBanner: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 16))
+        .overlay {
+            RoundedRectangle(cornerRadius: 16)
+                .strokeBorder(ReelStyle.gold.opacity(0.35), lineWidth: 1)
+        }
+        .shadow(color: ReelStyle.gold.opacity(0.08), radius: 14, y: 4)
         .accessibilityElement(children: .combine)
     }
 }

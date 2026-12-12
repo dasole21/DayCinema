@@ -48,7 +48,7 @@ struct SceneContent: Codable, Equatable {
     var weather = ""
     var expression = ""
     var props = ""
-    var framing = String(localized: "상반신, 정면")
+    var framing = ""
     var outfit = ""
     var caption = ""
     var duration: Double = 5

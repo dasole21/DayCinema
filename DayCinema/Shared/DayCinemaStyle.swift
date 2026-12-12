@@ -16,15 +16,75 @@ enum ReelStyle {
     static let sceneSectionSurface = Color(red: 0.14, green: 0.14, blue: 0.15)
 }
 
+struct ReelGlassSurface: ViewModifier {
+    var cornerRadius: CGFloat
+    var flat = false
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    func body(content: Content) -> some View {
+        content
+            .background {
+                RoundedRectangle(cornerRadius: cornerRadius)
+                    .fill(flat || reduceTransparency ? AnyShapeStyle(ReelStyle.sceneSectionSurface) : AnyShapeStyle(.ultraThinMaterial))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: cornerRadius)
+                            .fill(ReelStyle.sceneSectionSurface.opacity(flat || reduceTransparency ? 1 : 0.92))
+                    }
+                    .overlay {
+                        if !flat {
+                            RoundedRectangle(cornerRadius: cornerRadius)
+                                .fill(
+                                    LinearGradient(
+                                        colors: [ReelStyle.ivory.opacity(0.07), ReelStyle.accent.opacity(0.035)],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
+                        }
+                    }
+                    .overlay {
+                        RoundedRectangle(cornerRadius: cornerRadius)
+                            .strokeBorder(ReelStyle.ivory.opacity(0.14), lineWidth: 1)
+                    }
+            }
+    }
+}
+
 struct ReelButtonStyle: ButtonStyle {
     var secondary = false
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.body.weight(.semibold))
             .frame(maxWidth: .infinity, minHeight: 52)
             .foregroundStyle(secondary ? ReelStyle.ink : .white)
-            .background(secondary ? ReelStyle.soft : ReelStyle.action, in: RoundedRectangle(cornerRadius: 14))
+            .background {
+                if secondary {
+                    RoundedRectangle(cornerRadius: 14)
+                        .fill(reduceTransparency ? AnyShapeStyle(ReelStyle.soft) : AnyShapeStyle(.ultraThinMaterial))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 14)
+                                .fill(ReelStyle.ivory.opacity(0.055))
+                        }
+                } else {
+                    RoundedRectangle(cornerRadius: 14)
+                        .fill(
+                            LinearGradient(
+                                colors: [ReelStyle.action, Color(red: 0.53, green: 0.02, blue: 0.07)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                }
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: 14)
+                    .strokeBorder(
+                        secondary ? ReelStyle.ivory.opacity(0.13) : ReelStyle.accent.opacity(0.4),
+                        lineWidth: 1
+                    )
+            }
             .contentShape(Rectangle())
             .saturation(isEnabled ? 1 : 0)
             .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.45)
@@ -85,7 +145,7 @@ struct ReelField: View {
     @Binding var text: String
     var multiline = false
     var identifier = ""
-    var fieldBackground = ReelStyle.surface
+    var fieldBackground = ReelStyle.soft
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
@@ -95,6 +155,10 @@ struct ReelField: View {
                 .lineLimit(multiline ? 3...6 : 1...1)
                 .padding(15)
                 .background(fieldBackground, in: RoundedRectangle(cornerRadius: 14))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 14)
+                        .strokeBorder(ReelStyle.ivory.opacity(0.08), lineWidth: 1)
+                }
                 .accessibilityLabel(Text(title))
                 .accessibilityIdentifier(identifier)
         }

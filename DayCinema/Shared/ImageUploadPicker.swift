@@ -7,6 +7,7 @@ import UIKit
 struct ImageUploadPicker: View {
     let onImage: (Data) throws -> Void
     let onError: (Error) -> Void
+    var flatBackground = false
     @State private var photo: PhotosPickerItem?
     @State private var loading = false
     #if os(iOS)
@@ -57,7 +58,7 @@ struct ImageUploadPicker: View {
             if loading { ProgressView("이미지를 가져오는 중") }
         }
         .padding(18)
-        .background(ReelStyle.sceneSectionSurface, in: RoundedRectangle(cornerRadius: 18))
+        .modifier(ReelGlassSurface(cornerRadius: 18, flat: flatBackground))
         #if os(iOS)
         .fullScreenCover(isPresented: $showingCamera, onDismiss: handleCameraResult) {
             CameraCaptureView { result in

@@ -223,7 +223,7 @@ private struct SceneThumbnail: View {
         }
         .frame(width: 218, alignment: .leading)
         .padding(14)
-        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 22))
+        .modifier(ReelGlassSurface(cornerRadius: 22))
     }
 }
 

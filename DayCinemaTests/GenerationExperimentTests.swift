@@ -18,6 +18,16 @@ struct GenerationExperimentTests {
         #expect(restored.mood == "차분함")
     }
 
+    @Test("새 장면의 구도는 비어 있고 저장된 구도는 유지")
+    func sceneFramingDefaultsToEmptyAndPreservesSavedValue() throws {
+        #expect(SceneContent().framing.isEmpty)
+        var scene = SceneContent()
+        scene.framing = "상반신, 정면"
+        let data = try JSONEncoder().encode(scene)
+        let restored = try JSONDecoder().decode(SceneContent.self, from: data)
+        #expect(restored.framing == "상반신, 정면")
+    }
+
     @Test("기준 캐릭터 없이는 장면 생성 금지")
     func sceneRequiresCharacter() throws {
         let experiment = GenerationExperiment()

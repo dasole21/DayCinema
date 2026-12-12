@@ -43,7 +43,7 @@ struct SceneEditorView: View {
                                 title: "장면 제목", placeholder: "예: 퇴근길 작은 위로", text: content.title,
                                 identifier: "scene-title", fieldBackground: ReelStyle.soft)
                                 .padding(18)
-                                .background(ReelStyle.sceneSectionSurface, in: RoundedRectangle(cornerRadius: 18))
+                                .modifier(ReelGlassSurface(cornerRadius: 18, flat: true))
                         }
                         if imageMethod == .character && allowsCharacterMode {
                             VStack(alignment: .leading, spacing: 20) {
@@ -76,35 +76,22 @@ struct SceneEditorView: View {
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("scene-choose-character")
                                 SceneGenerationFields(content: content)
-                                if diary.character(for: scene) == nil {
-                                    Text("이 장면의 주인공을 선택하면 이미지를 만들 수 있어요.")
-                                        .font(.footnote)
-                                        .foregroundStyle(.secondary)
-                                }
-                                if !scene.content.isReady {
-                                    Text("어디에서 무슨 일이 있었는지 적어 주세요.")
-                                        .font(.footnote)
-                                        .foregroundStyle(.secondary)
-                                }
                                 Button(scene.image == nil ? "이 장면 이미지 만들기" : "이미지 다시 만들기", systemImage: "sparkles") {
                                     store.perform { generation = try store.sceneInput(diaryID: diaryID, sceneID: sceneID) }
                                 }
                                 .buttonStyle(ReelButtonStyle(secondary: scene.candidate != nil))
                                 .disabled(!supportsGeneration || !scene.content.isReady || diary.character(for: scene) == nil)
                                 .accessibilityIdentifier("generate-scene-image")
-                                Text("만들어진 이미지는 기준 캐릭터와 비교한 뒤 사용해 주세요. 기존 이미지는 새 장면을 확정할 때까지 유지돼요.")
-                                    .font(.footnote)
-                                    .foregroundStyle(.secondary)
                             }
                             .padding(18)
-                            .background(ReelStyle.sceneSectionSurface, in: RoundedRectangle(cornerRadius: 18))
+                            .modifier(ReelGlassSurface(cornerRadius: 18, flat: true))
                         }
                         if imageMethod == .photo {
                             ImageUploadPicker(
                                 onImage: { data in
                                     try store.stageUploadedSceneImage(data, diaryID: diaryID, sceneID: sceneID)
                                     comparing = true
-                                }, onError: { store.errorMessage = $0.localizedDescription })
+                                }, onError: { store.errorMessage = $0.localizedDescription }, flatBackground: true)
                         }
                         if scene.candidate != nil || scene.image != nil {
                             VStack(alignment: .leading, spacing: 12) {
@@ -194,7 +181,7 @@ private struct SceneImageMethodPicker: View {
             }
         }
         .padding(18)
-        .background(ReelStyle.sceneSectionSurface, in: RoundedRectangle(cornerRadius: 18))
+        .modifier(ReelGlassSurface(cornerRadius: 18, flat: true))
     }
 
     private func methodButton(_ title: LocalizedStringKey, icon: String, method: SceneImageMethod) -> some View {
@@ -228,9 +215,6 @@ private struct SceneGenerationFields: View {
             ReelField(
                 title: "이 장면의 의상", placeholder: "비워두면 주인공의 기본 의상을 사용해요", text: $content.outfit,
                 multiline: true, identifier: "scene-outfit", fieldBackground: ReelStyle.soft)
-            Text("장면 의상을 입력하면 이 장면에만 적용돼요. 비워두면 각 주인공의 기본 의상을 사용해요.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
             DisclosureGroup("장면 자세히 설정") {
                 VStack(spacing: 18) {
                     ReelField(title: "시간대", placeholder: "예: 해 질 무렵", text: $content.time)
@@ -267,7 +251,7 @@ private struct ScenePlaybackFields: View {
             .background(ReelStyle.soft, in: RoundedRectangle(cornerRadius: 14))
         }
         .padding(18)
-        .background(ReelStyle.sceneSectionSurface, in: RoundedRectangle(cornerRadius: 18))
+        .modifier(ReelGlassSurface(cornerRadius: 18, flat: true))
     }
 }
 

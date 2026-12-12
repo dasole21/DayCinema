@@ -85,7 +85,7 @@ struct DayCinemaHomeView: View {
                                 .font(.subheadline)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(15)
-                                .background(ReelStyle.soft, in: RoundedRectangle(cornerRadius: 16))
+                                .modifier(ReelGlassSurface(cornerRadius: 16))
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("setup-character")
@@ -192,7 +192,7 @@ struct DayCinemaHomeView: View {
                 Button("\(selectedDay.displayTitle) 기록하기", systemImage: "plus") {
                     store.perform { openEditor(try store.beginNewDiary(on: selectedDay), isNew: true) }
                 }
-                .buttonStyle(ReelButtonStyle())
+                .buttonStyle(ArchivePrimaryButtonStyle())
                 .disabled(store.loadingMonth != nil)
                 .accessibilityIdentifier("new-diary")
                 .padding(.horizontal, 24)
@@ -279,7 +279,7 @@ private struct ArchiveDayRecords: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(24)
-                .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 20))
+                .modifier(ReelGlassSurface(cornerRadius: 20))
                 .accessibilityIdentifier("archive-empty-cinema")
             } else {
                 LazyVStack(spacing: 16) {
@@ -315,7 +315,7 @@ private struct ArchiveDayRecords: View {
                             }
                             .padding(.horizontal, 16)
                         }
-                        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 22))
+                        .modifier(ReelGlassSurface(cornerRadius: 22, flat: true))
                     }
                 }
             }
@@ -377,6 +377,5 @@ struct DiaryPoster: View {
             }
         }
         .padding(16)
-        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 24))
     }
 }

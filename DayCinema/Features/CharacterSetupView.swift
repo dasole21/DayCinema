@@ -259,7 +259,7 @@ private struct ReferencePhotoSlot: View {
             Spacer(minLength: 0)
         }
         .padding(14)
-        .background(ReelStyle.surface, in: RoundedRectangle(cornerRadius: 18))
+        .modifier(ReelGlassSurface(cornerRadius: 18))
         .accessibilityIdentifier("reference-\(angle.rawValue)")
         .fileImporter(isPresented: $importing, allowedContentTypes: [.image]) { result in
             if case .success(let url) = result {
