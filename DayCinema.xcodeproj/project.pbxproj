@@ -366,20 +366,20 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphone*]" = AppIcon;
-				"INFOPLIST_FILE[sdk=macosx*]" = "Configuration/macOS-Info.plist";
-				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.lifestyle";
-				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphone*]" = DayCinemaMac.icns;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "DayCinema/DayCinema-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 6DTD8U3GTS;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphone*]" = DayCinemaMac.icns;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = LaunchScreen.storyboard;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=xros*]" = LaunchScreen.storyboard;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=xrsimulator*]" = LaunchScreen.storyboard;
 				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_FILE[sdk=macosx*]" = "Configuration/macOS-Info.plist";
+				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSCameraUsageDescription = "장면과 주인공에 사용할 사진을 촬영합니다.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "장면에 목소리를 녹음해 하루의 기록과 함께 재생합니다.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -394,7 +394,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kangdasol.daycinema;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -415,20 +415,20 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphone*]" = AppIcon;
-				"INFOPLIST_FILE[sdk=macosx*]" = "Configuration/macOS-Info.plist";
-				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.lifestyle";
-				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphone*]" = DayCinemaMac.icns;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "DayCinema/DayCinema-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 6DTD8U3GTS;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=iphone*]" = DayCinemaMac.icns;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = LaunchScreen.storyboard;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=xros*]" = LaunchScreen.storyboard;
 				"EXCLUDED_SOURCE_FILE_NAMES[sdk=xrsimulator*]" = LaunchScreen.storyboard;
 				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_FILE[sdk=macosx*]" = "Configuration/macOS-Info.plist";
+				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSCameraUsageDescription = "장면과 주인공에 사용할 사진을 촬영합니다.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "장면에 목소리를 녹음해 하루의 기록과 함께 재생합니다.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -443,7 +443,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kangdasol.daycinema;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
