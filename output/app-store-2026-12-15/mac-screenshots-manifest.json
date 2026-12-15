@@ -1,0 +1,89 @@
+{
+  "created": "2026-12-15",
+  "source_commit": "4302113f2dc66840f384bd7e6e03c74e420ba15c",
+  "capture": "Actual native macOS app using an isolated temporary library and separate capture bundle ID. No source changes.",
+  "processing": "Welcome and calendar client area cropped to 16:10. Native editor sheets proportionally fitted on a dark 1440x900 canvas. JPEG originals retained under raw-mac.",
+  "limitations": "Captured Mac environment reports image generation unavailable; scene screenshots show the photo option. Store upload has not been performed.",
+  "files": [
+    {
+      "path": "en-US/mac/01-welcome.png",
+      "width": 1440,
+      "height": 900,
+      "format": "PNG RGB, no alpha",
+      "bytes": 165234,
+      "sha256": "2a0c87a0f6b2a6dfac9a9c657da82e5d8a4264774027262457c4c77c447e7f98"
+    },
+    {
+      "path": "en-US/mac/02-calendar.png",
+      "width": 1440,
+      "height": 900,
+      "format": "PNG RGB, no alpha",
+      "bytes": 296557,
+      "sha256": "668fcf3431ded0bfae2b99d574082e053edc44c695329eb3af708707cea7bc52"
+    },
+    {
+      "path": "en-US/mac/03-diary.png",
+      "width": 1440,
+      "height": 900,
+      "format": "PNG RGB, no alpha",
+      "bytes": 111437,
+      "sha256": "fecc8960e38e54d043e9adbc23a0b63c992448127709f5217ea313263bf9cb5f"
+    },
+    {
+      "path": "en-US/mac/04-scene.png",
+      "width": 1440,
+      "height": 900,
+      "format": "PNG RGB, no alpha",
+      "bytes": 140171,
+      "sha256": "371e0cfc52a8813fc582caa56a271756e2cd208fcefe7960e36b8b6e40d6a5d5"
+    },
+    {
+      "path": "en-US/mac/05-narration.png",
+      "width": 1440,
+      "height": 900,
+      "format": "PNG RGB, no alpha",
+      "bytes": 118199,
+      "sha256": "7264460871e488583d9b55edbf793fe50354c22535fcee80004c0e7a08fa8d7c"
+    },
+    {
+      "path": "ko-KR/mac/01-welcome.png",
+      "width": 1440,
+      "height": 900,
+      "format": "PNG RGB, no alpha",
+      "bytes": 162478,
+      "sha256": "60cc36f3b83af58af95335c42729d7f9a78b9e8374bcb940888be27616e6d3e8"
+    },
+    {
+      "path": "ko-KR/mac/02-calendar.png",
+      "width": 1440,
+      "height": 900,
+      "format": "PNG RGB, no alpha",
+      "bytes": 276689,
+      "sha256": "cae0cf9899ae3c747007e826ba7acac5a9e9073fab9cef18b9d5fe17e96be2b0"
+    },
+    {
+      "path": "ko-KR/mac/03-diary.png",
+      "width": 1440,
+      "height": 900,
+      "format": "PNG RGB, no alpha",
+      "bytes": 108561,
+      "sha256": "829820b56a3a9b09b70b78e0cf3213ea9a4f980d7e14120c9eee6ca28d8628a4"
+    },
+    {
+      "path": "ko-KR/mac/04-scene.png",
+      "width": 1440,
+      "height": 900,
+      "format": "PNG RGB, no alpha",
+      "bytes": 124440,
+      "sha256": "7e91628fb8789954dfdd2e1987b8c453cdbfdc933607fb3c057a9ea80c5202ff"
+    },
+    {
+      "path": "ko-KR/mac/05-narration.png",
+      "width": 1440,
+      "height": 900,
+      "format": "PNG RGB, no alpha",
+      "bytes": 106744,
+      "sha256": "8524c78caf53c383ac08c73bf29651385f877799554cb2a4914f61a3903e7c5a"
+    }
+  ]
+}
